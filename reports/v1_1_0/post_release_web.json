@@ -1,0 +1,241 @@
+{
+ "repo": {
+  "full_name": "evangel2022/Bionic-Hand-Lab",
+  "private": false,
+  "visibility": "public",
+  "default_branch": "main",
+  "html_url": "https://github.com/evangel2022/Bionic-Hand-Lab",
+  "description": "Bionic Hand Lab v1.1.0 \u2014 interactive 17T/31T assembly showcase on a real CRAFT five-finger hand. PRESET ANIMATION, not physics-verified; P1.5/P2 PASS, P3-R4 BLOCKED.",
+  "homepage": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0",
+  "topics": [
+   "bionic-hand",
+   "dexterous-manipulation",
+   "gear-assembly",
+   "mujoco",
+   "robotics",
+   "threejs",
+   "visualization"
+  ],
+  "size": 0,
+  "pushed_at": "2026-12-25T15:42:43Z"
+ },
+ "commit_sha": "7b28bbf4bdb5c23cdbcaa8e0ec254b66373ec11d",
+ "tag_object": {
+  "ref": "refs/tags/v1.1.0",
+  "node_id": "REF_kwDOWg3zLbByZWZzL3RhZ3MvdjEuMS4w",
+  "url": "https://api.github.com/repos/evangel2022/Bionic-Hand-Lab/git/refs/tags/v1.1.0",
+  "object": {
+   "sha": "5b1469f56378faf3b18168b034e09fe3c604bfc7",
+   "type": "tag",
+   "url": "https://api.github.com/repos/evangel2022/Bionic-Hand-Lab/git/tags/5b1469f56378faf3b18168b034e09fe3c604bfc7"
+  }
+ },
+ "tag_commit": "7b28bbf4bdb5c23cdbcaa8e0ec254b66373ec11d",
+ "tree_count": 1039,
+ "truncated": false,
+ "readme": {
+  "bytes": 26019,
+  "banner": true,
+  "cover": true,
+  "gif": true,
+  "video": true,
+  "preset": true,
+  "p15": true,
+  "p2": true,
+  "p3blocked": true,
+  "author": true,
+  "release_url": true
+ },
+ "release": {
+  "name": "Bionic Hand Lab v1.1.0",
+  "tag": "v1.1.0",
+  "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0",
+  "draft": false,
+  "prerelease": false,
+  "publishedAt": "2026-12-25T15:45:44Z",
+  "assets": [
+   {
+    "name": "Bionic-Hand-Lab-v1.1.0-Release-Notes.md",
+    "size": 10358,
+    "digest": "sha256:9dbe4569006ddf9d2af0c18c3efca762cf9d351aab68a51ae62e11e7cf3b9e1f",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/Bionic-Hand-Lab-v1.1.0-Release-Notes.md"
+   },
+   {
+    "name": "Bionic-Hand-Lab-v1.1.0.SHA256SUMS.txt",
+    "size": 94,
+    "digest": "sha256:86800b7770191224938f3c25b71bdb63ded1645e0e4380ffe2782c159ed31c09",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/Bionic-Hand-Lab-v1.1.0.SHA256SUMS.txt"
+   },
+   {
+    "name": "Bionic-Hand-Lab-v1.1.0.zip",
+    "size": 230005504,
+    "digest": "sha256:31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/Bionic-Hand-Lab-v1.1.0.zip"
+   },
+   {
+    "name": "HISTORICAL_ARTIFACTS_SHA256.txt",
+    "size": 1420,
+    "digest": "sha256:54b8d1f40975cca0b8d43d06bd4a11ed5e28a2ce61086256df506436685b36cd",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/HISTORICAL_ARTIFACTS_SHA256.txt"
+   },
+   {
+    "name": "INSTALL_AND_USER_GUIDE.md",
+    "size": 9927,
+    "digest": "sha256:58e951da6d1989cf7d2012a7300e2ec69740d68027286e7d7e7b74d0a3eaefe6",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/INSTALL_AND_USER_GUIDE.md"
+   },
+   {
+    "name": "V1_1_0_SHA256_MANIFEST.txt",
+    "size": 10454,
+    "digest": "sha256:9690b1e608cd4ad27e226583cb7385f3e804c80f00f48e52683655e2f6a37fce",
+    "url": "https://github.com/evangel2022/Bionic-Hand-Lab/releases/download/v1.1.0/V1_1_0_SHA256_MANIFEST.txt"
+   }
+  ]
+ },
+ "links": {
+  "README.md": {
+   "local_links": 90,
+   "missing_in_remote_tree": []
+  },
+  "README.zh-CN.md": {
+   "local_links": 85,
+   "missing_in_remote_tree": []
+  }
+ },
+ "web": {
+  "https://github.com/evangel2022/Bionic-Hand-Lab": {
+   "status": 200,
+   "bytes": 381204
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0": {
+   "status": 200,
+   "bytes": 159029
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/README.zh-CN.md": {
+   "error": "IncompleteRead(268184 bytes read)"
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/V1_1_0_ACCEPTANCE_REPORT.md": {
+   "status": 200,
+   "bytes": 251239
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/v1_1_0_banner.png": {
+   "status": 200,
+   "bytes": 175875
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/p3-animation-v1.1.0.mp4": {
+   "error": "[WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002"
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/V1_1_0_LICENSE_AUDIT.md": {
+   "error": "<urlopen error [WinError 10060] \u7531\u4e8e\u8fde\u63a5\u65b9\u5728\u4e00\u6bb5\u65f6\u95f4\u540e\u6ca1\u6709\u6b63\u786e\u7b54\u590d\u6216\u8fde\u63a5\u7684\u4e3b\u673a\u6ca1\u6709\u53cd\u5e94\uff0c\u8fde\u63a5\u5c1d\u8bd5\u5931\u8d25\u3002>"
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/p3-animation-v1.1.0-en.srt": {
+   "error": "[WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002"
+  }
+ },
+ "web_retry": {
+  "https://github.com/evangel2022/Bionic-Hand-Lab": {
+   "error": "IncompleteRead(327680 bytes read)",
+   "attempts": [
+    {
+     "error": "IncompleteRead(268184 bytes read)"
+    },
+    {
+     "error": "IncompleteRead(326608 bytes read)"
+    },
+    {
+     "error": "IncompleteRead(327680 bytes read)"
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0": {
+   "status": 200,
+   "bytes": 159029,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 159029
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/README.zh-CN.md": {
+   "status": 200,
+   "bytes": 364802,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 364802
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/V1_1_0_ACCEPTANCE_REPORT.md": {
+   "status": 200,
+   "bytes": 251240,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 251240
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/v1_1_0_banner.png": {
+   "status": 200,
+   "bytes": 175870,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 175870
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/p3-animation-v1.1.0.mp4": {
+   "status": 200,
+   "bytes": 179069,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 179069
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/V1_1_0_LICENSE_AUDIT.md": {
+   "status": 200,
+   "bytes": 217094,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 217094
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/media/p3-animation-v1.1.0-en.srt": {
+   "status": 200,
+   "bytes": 206787,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 206787
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/blob/main/docs/V1_1_0_PUBLIC_RELEASE_NOTES.md": {
+   "status": 200,
+   "bytes": 246087,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 246087
+    }
+   ]
+  },
+  "https://github.com/evangel2022/Bionic-Hand-Lab/tree/main/reports/v1_1_0": {
+   "status": 200,
+   "bytes": 249943,
+   "attempts": [
+    {
+     "status": 200,
+     "bytes": 249943
+    }
+   ]
+  }
+ }
+}

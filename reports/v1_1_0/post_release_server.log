@@ -1,0 +1,13 @@
+INFO:     Started server process [23872]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8793 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65112 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65116 - "GET /animation/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65117 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65118 - "GET /api/meta HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65119 - "GET /assets/gears/gear_z31.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65120 - "GET /docs/media/p3-animation-v1.1.0.mp4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65121 - "GET /docs/V1_1_0_ACCEPTANCE_REPORT.md HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65122 - "GET /animation/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65123 - "GET /animation/ HTTP/1.1" 200 OK

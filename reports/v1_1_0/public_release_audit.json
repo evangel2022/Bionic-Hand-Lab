@@ -1,8 +1,8 @@
 {
  "generated_at": null,
  "staged": {
-  "files": 939,
-  "total_mb": 330.6,
+  "files": 947,
+  "total_mb": 330.7,
   "largest": [
    {
     "file": "docs/media/p3-animation-v1.1.0.mp4",
@@ -56,7 +56,7 @@
   "over_100mb": []
  },
  "secret_scan": {
-  "text_files_scanned": 547,
+  "text_files_scanned": 554,
   "patterns": {
    "github_token": 0,
    "aws_access_key": 0,
@@ -70,7 +70,7 @@
   },
   "findings": {},
   "emails": {
-   "evangel2022@163.com": 104
+   "evangel2022@163.com": 107
   },
   "other_emails": {},
   "self_reference_notes": "scanner pattern files excluded from scan"
@@ -133,8 +133,8 @@
  "git": {
   "remote": "origin\thttps://github.com/evangel2022/Bionic-Hand-Lab.git (fetch)\norigin\thttps://github.com/evangel2022/Bionic-Hand-Lab.git (push)",
   "branch": "main",
-  "log": "",
-  "tags": ""
+  "log": "7b28bbf v1.1.0: Bionic Hand Lab showcase, research archive and public release",
+  "tags": "v1.1.0"
  },
  "release_meta": {
   "package": "Bionic-Hand-Lab-v1.1.0",

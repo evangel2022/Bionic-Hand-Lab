@@ -1,9 +1,9 @@
 {
  "schema": "bhl.v1_1_0.sensitive_scan.v1",
- "generated_at": "2026-12-25T23:37:57+08:00",
+ "generated_at": "2026-12-26T00:23:47+08:00",
  "scope": "all files staged for the initial public v1.1.0 Git commit; >6 MB binary media not string-scanned (known provenance)",
- "staged_files": 939,
- "staged_total_mb": 330.6,
+ "staged_files": 947,
+ "staged_total_mb": 330.7,
  "largest_files": [
   {
    "file": "docs/media/p3-animation-v1.1.0.mp4",
@@ -63,7 +63,7 @@
  },
  "findings": {},
  "emails": {
-  "evangel2022@163.com": 104
+  "evangel2022@163.com": 107
  },
  "other_emails": {},
  "forbidden_staged_files": [],

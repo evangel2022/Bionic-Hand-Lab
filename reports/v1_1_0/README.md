@@ -39,3 +39,13 @@
 ## Honest boundary
 
 P3 real grasp/assembly remains **BLOCKED**. Grasp = settled static MuJoCo contact snapshot; pin retract/lift/attitude/carry/insertion/release/drive are preset choreography; transmission is a kinematic 17T drive; residual hand–31T soft overlap 2.85 mm; not force closure/dynamic validation; not a P3 physics pass.
+
+## Public release (2026-12-25/26) — `PUBLIC_RELEASED`
+
+- **Public repo:** https://github.com/evangel2022/Bionic-Hand-Lab — public, default branch `main`.
+- **Release commit:** `7b28bbf4bdb5c23cdbcaa8e0ec254b66373ec11d`; annotated tag `v1.1.0` (`5b1469f5…` → commit `7b28bbf4…`).
+- **GitHub Release:** https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0 — `Bionic Hand Lab v1.1.0`, 6 assets initially + post-release verification report.
+- **Release ZIP:** 230,005,504 bytes; SHA-256 `31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697`; downloaded from Release in 110 verified 2 MiB ranges (555 s), SHA matches local & GitHub asset digest; extracted 541 files, inner 540/540 checksums OK; runtime from downloaded extract on port 8793 passed (`post_release_verification.json`, `post_release_server.log`).
+- **Public docs:** `docs/V1_1_0_PUBLIC_RELEASE_AUDIT.md`, `docs/V1_1_0_SENSITIVE_SCAN_REPORT.md`, `docs/V1_1_0_CONSUMER_INSTALL_TEST.md`, `docs/V1_1_0_PUBLIC_RELEASE_NOTES.md`, `docs/V1_1_0_PUBLIC_RELEASE_VERIFICATION.md`; raw `security_audit.json`, `public_release_audit.json`, `post_release_web.json`.
+- **Post-release docs commit:** this README + verification reports (docs-only) on top of the release commit; tag and Release remain at `7b28bbf4…`.
+- **Final state:** `PUBLIC_RELEASED`; old archives preserved locally; real-physics verdict unchanged.

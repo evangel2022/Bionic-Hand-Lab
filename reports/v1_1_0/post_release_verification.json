@@ -1,0 +1,46 @@
+{
+ "downloaded_zip": "<LOCAL_TEMP>\\bhl110_postrelease\\Bionic-Hand-Lab-v1.1.0.zip",
+ "expected_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "local_zip": "<REPO_ROOT>/release/Bionic-Hand-Lab-v1.1.0.zip",
+ "downloaded_bytes": 230005504,
+ "downloaded_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "sha_matches_expected": true,
+ "sha_matches_local": true,
+ "bytes_match_local": true,
+ "zip_testzip": null,
+ "zip_entries": 603,
+ "extract_dir": "<LOCAL_TEMP>\\bhl110_dlverify_cfsnnms8",
+ "extracted_files": 541,
+ "inner_manifest_files": 540,
+ "inner_manifest_mismatches": 0,
+ "runtime_python": "clean consumer-test venv (reused)",
+ "runtime": {
+  "health_ok": true,
+  "animation": {
+   "status": 200,
+   "bytes": 14910
+  },
+  "legacy": {
+   "status": 200,
+   "bytes": 12864
+  },
+  "meta": {
+   "status": 200,
+   "bytes": 52400
+  },
+  "gear": {
+   "status": 200,
+   "bytes": 938776
+  },
+  "video": {
+   "status": 200,
+   "bytes": 45030190
+  },
+  "acceptance": {
+   "status": 200,
+   "bytes": 10435
+  },
+  "version_1_1_0": true
+ },
+ "ok": true
+}
