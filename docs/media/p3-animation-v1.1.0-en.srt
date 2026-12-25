@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:02,800
+A fixed five-finger hand. A 31T gear. Forty-eight millimetres. A mechanically grounded, preset 3D assembly film.
+
+2
+00:00:03,000 --> 00:00:06,800
+17T pinion seated on shaft A. 31T gear staged on an elevated locating nest. The CRAFT hand waits at open home.
+
+3
+00:00:07,000 --> 00:00:11,300
+The open hand turns toward the 31T nest — fingers approach straight and open, clearing the seated 17T pinion.
+
+4
+00:00:11,500 --> 00:00:15,300
+Five fingers close around the tooth rim. This is a settled static contact snapshot — staged, not a physics-validated grasp.
+
+5
+00:00:15,500 --> 00:00:19,300
+The locating pin withdraws twelve millimetres. Its travel rail and pointer make the release visible.
+
+6
+00:00:19,500 --> 00:00:24,800
+The 31T gear clears the nest and is drawn toward the assembly zone.
+
+7
+00:00:25,000 --> 00:00:31,300
+A preset in-hand attitude move: tilt, roll and yaw — choreography, not a proven physical reorientation.
+
+8
+00:00:31,500 --> 00:00:37,300
+The hand swings the gear above the assembly area.
+
+9
+00:00:37,500 --> 00:00:43,800
+Above shaft B, the 31T gear turns to the exact mesh phase: one hundred seventy-four point one nine degrees.
+
+10
+00:00:44,000 --> 00:00:50,800
+The hand lowers the gear. Teeth meet at forty-eight millimetres; insertion reaches eight point five millimetres.
+
+11
+00:00:51,000 --> 00:00:57,300
+Fingers open and the hand withdraws. Both gears remain seated and meshed.
+
+12
+00:00:57,500 --> 00:01:07,300
+17T turns 180°; 31T responds by −98.71°. The ratio is exactly −17/31. A kinematic display — not a measured hand-driven test.
+
+13
+00:01:07,500 --> 00:01:14,800
+Seventeen and thirty-one teeth. Forty-eight millimetres. An assembly story told honestly.
+
+14
+00:01:15,000 --> 00:01:18,800
+Real assets. Real geometry. Preset motion — disclosed, not disguised. Real physics status unchanged: P1.5 PASS, P2 PASS, P3-R4 BLOCKED.

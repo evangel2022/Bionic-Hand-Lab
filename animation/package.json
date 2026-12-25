@@ -1,0 +1,14 @@
+{
+  "name": "bionic-hand-lab-p3-animation",
+  "private": true,
+  "version": "1.0.0-p3-animation",
+  "description": "Bionic Hand Lab — preset 17T/31T assembly animation (Three.js). Not a physics-verified demonstration.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4177",
+    "test": "node --test tests/*.test.mjs",
+    "ui-test": "node tests/ui-regression.mjs"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "captured_at": "2026-12-25T21:06:57+08:00",
+  "files": {
+    "release/Bionic-Hand-Lab-v0.3.0-p2.zip": {
+      "sha256": "f1c63054b1b98c5a58a46c470f7cfa5f682e2db758cb132b8b25307c9a7dd49a",
+      "bytes": 114450625
+    },
+    "experiments/p2_formal_20.json": {
+      "sha256": "6803c95cef6e6b41f785baf62c48d506a525776bb35777de90ebd3f182b79d68",
+      "bytes": 22116
+    },
+    "experiments/p2_failures.json": {
+      "sha256": "58bbfe3db63f00fecf260b9921399de01179aaca3810b26d8ef809754957b4ef",
+      "bytes": 7529
+    },
+    "experiments/p2_geometry.json": {
+      "sha256": "065bae637c43977e5fc4f2449ffcfded7c4e3152a5d1d9cb586d64deaf72a9c1",
+      "bytes": 5267
+    },
+    "runs/latest_p2.json": {
+      "sha256": "741116f2fd8e48faced151fe684b2c754503f86cc79a1b6dc51e5b7ca0a36530",
+      "bytes": 1178037
+    },
+    "runs/latest_p15.json": {
+      "sha256": "bf68ccd50e951dce52226f6b9d97d45e0e60a36f195617876813c23e1b8386b7",
+      "bytes": 860653
+    },
+    "docs/P2_REPORT.md": {
+      "sha256": "42c80fafb9832102427b102add524f66a1e6864f13785d7591c84cc2bf248f03",
+      "bytes": 17973
+    },
+    "docs/P1_5_REPORT.md": {
+      "sha256": "a791ed11b51349b1f361ddda0524f36928bbf2ae42e01d9d288451fe0509ef42",
+      "bytes": 23108
+    },
+    "docs/V1_1_FINAL_ACCEPTANCE.md": {
+      "sha256": "c49ba84b3bc52b22b6dc7a221f6452b98bf5335b98360139d15ac00ab0c468d9",
+      "bytes": 12322
+    },
+    "simulation/p2.py": {
+      "sha256": "3a2c9e664deef009da137a16dd340aa318db30d099c5fb3283545252cb75a63e",
+      "bytes": 38999
+    },
+    "simulation/p15.py": {
+      "sha256": "28caa15b8c9321fc5b112adcaed2c5bc0aa4a64ca0ff55454a9e4224caa840fa",
+      "bytes": 38865
+    },
+    "tests/test_p2.py": {
+      "sha256": "58773741d9be9281badaa56d0e03e96f585b6a0501bf7b310d52d048a01a1a32",
+      "bytes": 7817
+    },
+    "tests/test_p15.py": {
+      "sha256": "b0160f0cb9a56e59ed4cdeb0957af850d3d19d89d04fe7e34a85687d58bb0cdf",
+      "bytes": 9006
+    },
+    "web/dist/index.html": {
+      "sha256": "d86527799880c562729f1bb904ab0dfb9417f3238788652c4c5cce4083e3465f",
+      "bytes": 12864
+    }
+  }
+}

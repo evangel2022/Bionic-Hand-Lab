@@ -1,0 +1,40 @@
+Bionic Hand Lab
+Copyright (c) 2026 Lei Meng <evangel2022@163.com>
+
+This repository contains original project code, simulation models, reports and
+generated media, plus third-party assets that remain under their own licenses.
+
+Project-original work (simulation code, P2 fixture/workcell, in-house 17T/31T
+parametric gear design, tools, UI, documentation, screenshots and videos)
+is licensed under the Apache License, Version 2.0 (see LICENSE), except
+documentation which is CC BY 4.0 (see docs/LICENSE). Original project work is
+copyright (c) 2026 Lei Meng.
+
+Third-party components:
+
+1. CRAFT Hand (MJCF, meshes, related source assets) under assets/hand/:
+   MIT License, Copyright (c) 2026 Leo Lin / CRAFT Hand project.
+   The original license text is preserved at
+   assets/hand/CRAFT-hand-MJCF/LICENSE.
+   Source: https://github.com/craft-hand/CRAFT-Hand (see assets/LICENSES.md).
+   Not relicensed under Apache-2.0.
+
+2. Poly Haven models, HDRI and textures under assets/polyhaven/:
+   CC0 1.0 Universal (public domain dedication). Authors, source URLs and
+   SHA-256 are recorded in assets/manifest.json and assets/LICENSES.md.
+   Courtesy credit: Poly Haven contributors. Not relicensed under Apache-2.0.
+
+3. Poly Haven preview thumbnails / candidate images under assets/gallery/:
+   Poly Haven website content, not CC0; see assets/LICENSES.md §3.
+   Do not redistribute these previews standalone.
+
+4. Python packages and browser libraries used at build/run time
+   (MuJoCo, NumPy, SciPy, trimesh, FastAPI, Uvicorn, pytest, Pillow,
+   imageio-ffmpeg, Vite, Three.js, Playwright-core, etc.) are not vendored
+   here except where present in node_modules or the local virtual environment.
+   They remain under their respective licenses; see docs/THIRD_PARTY_LICENSES.md.
+
+No git commit, tag, push or GitHub Release has been created for this work.
+Publication and redistribution decisions remain with the copyright holder.
+
+Contact: Lei Meng <evangel2022@163.com>

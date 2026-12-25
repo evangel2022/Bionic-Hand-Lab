@@ -1,0 +1,102 @@
+{
+ "checked_on": "2026-12-25",
+ "validator": "_research/validate_gltf.py (JSON parse + URI existence + accessor triangle count)",
+ "models": [
+  {
+   "gltf": "assets/polyhaven/models/adjustable_wrench/adjustable_wrench_1k.gltf",
+   "nodes": 3,
+   "meshes": 3,
+   "materials": 1,
+   "images": 3,
+   "triangles": 5390,
+   "referenced_uris": [
+    "adjustable_wrench.bin",
+    "textures/adjustable_wrench_nor_gl_1k.jpg",
+    "textures/adjustable_wrench_diff_1k.jpg",
+    "textures/adjustable_wrench_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  },
+  {
+   "gltf": "assets/polyhaven/models/bench_vice_01/bench_vice_01_1k.gltf",
+   "nodes": 16,
+   "meshes": 4,
+   "materials": 1,
+   "images": 3,
+   "triangles": 2864,
+   "referenced_uris": [
+    "bench_vice_01.bin",
+    "textures/bench_vice_01_nor_gl_1k.jpg",
+    "textures/bench_vice_01_diff_1k.jpg",
+    "textures/bench_vice_01_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  },
+  {
+   "gltf": "assets/polyhaven/models/flathead_screwdriver/flathead_screwdriver_1k.gltf",
+   "nodes": 1,
+   "meshes": 1,
+   "materials": 1,
+   "images": 3,
+   "triangles": 2300,
+   "referenced_uris": [
+    "flathead_screwdriver.bin",
+    "textures/flathead_screwdriver_nor_gl_1k.jpg",
+    "textures/flathead_screwdriver_diff_1k.jpg",
+    "textures/flathead_screwdriver_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  },
+  {
+   "gltf": "assets/polyhaven/models/metal_tool_chest/metal_tool_chest_1k.gltf",
+   "nodes": 7,
+   "meshes": 7,
+   "materials": 1,
+   "images": 3,
+   "triangles": 13360,
+   "referenced_uris": [
+    "metal_tool_chest.bin",
+    "textures/metal_tool_chest_nor_gl_1k.jpg",
+    "textures/metal_tool_chest_diff_1k.jpg",
+    "textures/metal_tool_chest_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  },
+  {
+   "gltf": "assets/polyhaven/models/metal_toolbox/metal_toolbox_1k.gltf",
+   "nodes": 6,
+   "meshes": 6,
+   "materials": 1,
+   "images": 3,
+   "triangles": 14228,
+   "referenced_uris": [
+    "metal_toolbox.bin",
+    "textures/metal_toolbox_nor_gl_1k.jpg",
+    "textures/metal_toolbox_diff_1k.jpg",
+    "textures/metal_toolbox_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  },
+  {
+   "gltf": "assets/polyhaven/models/plastic_crate_03/plastic_crate_03_1k.gltf",
+   "nodes": 1,
+   "meshes": 1,
+   "materials": 1,
+   "images": 3,
+   "triangles": 21740,
+   "referenced_uris": [
+    "plastic_crate_03.bin",
+    "textures/plastic_crate_03_nor_gl_1k.jpg",
+    "textures/plastic_crate_03_diff_1k.jpg",
+    "textures/plastic_crate_03_arm_1k.jpg"
+   ],
+   "missing_uris": [],
+   "valid": true
+  }
+ ]
+}

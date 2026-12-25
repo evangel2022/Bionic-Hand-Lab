@@ -1,0 +1,38 @@
+{
+ "schema": "bhl.p3r1_thresholds.v1",
+ "frozen_at": "2026-12-25T21:16:32+08:00",
+ "stage": "R1/R2 screening only (not P3 formal acceptance)",
+ "kinematic_prefilter": {
+  "samples": 15000,
+  "pad_annulus_mm": [
+   36,
+   46
+  ],
+  "z_tolerance_mm": 10,
+  "min_pads": 3,
+  "min_non_thumb_pads": 2,
+  "min_coverage": 0.55,
+  "hub_annulus_mm": [
+   14,
+   23
+  ],
+  "hub_min_coverage": 0.4
+ },
+ "dynamic_success_criteria": {
+  "hand_contacts_after_retract": 3,
+  "nest_contacts_after_retract_max": 5,
+  "tilt_after_retract_deg_max": 25,
+  "lift_hand_contacts_min": 3,
+  "lift_nest_contacts": 0,
+  "lift_other_fixture_contacts": 0,
+  "lift_z_min_mm": 56,
+  "lift_tilt_deg_max": 20,
+  "guide_contacts_at_lift": 0
+ },
+ "stricter_transportability_for_usable": {
+  "tilt_deg_max": 15,
+  "distance_to_B_mm_max": 12,
+  "free_lift": true
+ },
+ "note": "Criteria set before dynamic screening; no threshold was relaxed after observing failures. R1 failed even the loose screening thresholds; the stricter transportability target had 0 usable candidates."
+}

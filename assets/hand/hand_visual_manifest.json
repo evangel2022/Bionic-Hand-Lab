@@ -1,0 +1,829 @@
+{
+  "schema": "bionic-hand-lab/hand-visual-manifest/v1",
+  "generated_by": "tools/build_hand_assets.py",
+  "source": {
+    "name": "CRAFT Hand (CRAFT-hand-MJCF)",
+    "repo": "https://github.com/craft-hand/CRAFT-hand-MJCF.git",
+    "commit": "473ea3e",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Leo Lin",
+    "xml": "assets/hand/CRAFT-hand-MJCF/craft_hand.xml",
+    "license_file": "assets/hand/CRAFT-hand-MJCF/LICENSE"
+  },
+  "units": "m",
+  "coordinate_frames": {
+    "part_glb": "pivot-local: vertex = base_rest_position - pivot_base_m. Node translation = pivot (or pivot - parent pivot in hand_rig). Rotation about `axis` (right-hand rule, base frame at rest) reproduces the MuJoCo hinge.",
+    "hand_rest.glb": "base-relative rest coordinates, all 21 parts assembled at q=0; apply the mount transform to place in the workcell.",
+    "hand_rest_mounted.glb": "lead's workcell frame: p_world = R_x(+90 deg) @ p_base + [0,-0.03,0.17]. Drop straight into scene.",
+    "hand_rig.glb": "base-frame hierarchy; node names = body names; node.translation = pivot relative to parent pivot; rest rotations identity. For a joint angle q (rad): node.quaternion.setFromAxisAngle(axis, q). For the mounted world, set the root (base) node to translation [0,-0.03,0.17] and quaternion [0.7071068, 0.7071068, 0, 0] (x,y,z,w) = R_x(+90 deg)."
+  },
+  "mount": {
+    "pos_m": [
+      0.0,
+      -0.03,
+      0.17
+    ],
+    "quat_wxyz": [
+      0.7071068,
+      0.7071068,
+      0.0,
+      0.0
+    ],
+    "formula": "p_world = R_x(+90) @ p_base + pos"
+  },
+  "materials": {
+    "gunmetal": {
+      "label": "Gunmetal (satin dark titanium)",
+      "color_hex": "#555C66",
+      "baseColorFactor_linear": [
+        0.090655,
+        0.107156,
+        0.132868,
+        1.0
+      ],
+      "metallicFactor": 0.86,
+      "roughnessFactor": 0.42,
+      "mujoco_rgba": [
+        0.32,
+        0.34,
+        0.38,
+        1.0
+      ],
+      "doubleSided": false,
+      "category_bodies": [
+        "base"
+      ]
+    },
+    "satin_titanium": {
+      "label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "baseColorFactor_linear": [
+        0.583687,
+        0.610629,
+        0.650607,
+        1.0
+      ],
+      "metallicFactor": 0.9,
+      "roughnessFactor": 0.34,
+      "mujoco_rgba": [
+        0.72,
+        0.74,
+        0.78,
+        1.0
+      ],
+      "doubleSided": false,
+      "category_bodies": [
+        "index3",
+        "middle3",
+        "ring3",
+        "pinky3",
+        "thumb3"
+      ]
+    },
+    "graphite_polymer": {
+      "label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "baseColorFactor_linear": [
+        0.034365,
+        0.039682,
+        0.049683,
+        1.0
+      ],
+      "metallicFactor": 0.05,
+      "roughnessFactor": 0.72,
+      "mujoco_rgba": [
+        0.16,
+        0.17,
+        0.19,
+        1.0
+      ],
+      "doubleSided": false,
+      "category_bodies": [
+        "index2",
+        "middle2",
+        "ring2",
+        "pinky2",
+        "thumb2"
+      ]
+    },
+    "orange_accent": {
+      "label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "baseColorFactor_linear": [
+        1.0,
+        0.144359,
+        0.010336,
+        1.0
+      ],
+      "metallicFactor": 0.35,
+      "roughnessFactor": 0.42,
+      "mujoco_rgba": [
+        0.9,
+        0.28,
+        0.05,
+        1.0
+      ],
+      "doubleSided": false,
+      "category_bodies": [
+        "index1",
+        "middle1",
+        "ring1",
+        "pinky1",
+        "thumbmcp"
+      ]
+    },
+    "soft_black_rubber": {
+      "label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "baseColorFactor_linear": [
+        0.010336,
+        0.010979,
+        0.012335,
+        1.0
+      ],
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.93,
+      "mujoco_rgba": [
+        0.055,
+        0.057,
+        0.06,
+        1.0
+      ],
+      "doubleSided": false,
+      "category_bodies": [
+        "index4",
+        "middle4",
+        "ring4",
+        "pinky4",
+        "thumb4"
+      ]
+    }
+  },
+  "material_assignment": {
+    "base": "gunmetal",
+    "index1": "orange_accent",
+    "index2": "graphite_polymer",
+    "index3": "satin_titanium",
+    "index4": "soft_black_rubber",
+    "middle1": "orange_accent",
+    "middle2": "graphite_polymer",
+    "middle3": "satin_titanium",
+    "middle4": "soft_black_rubber",
+    "ring1": "orange_accent",
+    "ring2": "graphite_polymer",
+    "ring3": "satin_titanium",
+    "ring4": "soft_black_rubber",
+    "pinky1": "orange_accent",
+    "pinky2": "graphite_polymer",
+    "pinky3": "satin_titanium",
+    "pinky4": "soft_black_rubber",
+    "thumbmcp": "orange_accent",
+    "thumb2": "graphite_polymer",
+    "thumb3": "satin_titanium",
+    "thumb4": "soft_black_rubber"
+  },
+  "parts": [
+    {
+      "body": "base",
+      "parent": null,
+      "joint": null,
+      "qpos_adr": null,
+      "pivot_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "range_deg": null,
+      "material_category": "gunmetal",
+      "material_label": "Gunmetal (satin dark titanium)",
+      "color_hex": "#555C66",
+      "color_hint": "#555C66",
+      "file": "assets/hand/web/parts/base.glb",
+      "glb_part": "assets/hand/web/parts/base.glb",
+      "glb_part_vertices": 88637,
+      "glb_part_triangles": 177966,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/base.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "index1",
+      "parent": "base",
+      "joint": "index_1",
+      "qpos_adr": 0,
+      "pivot_base_m": [
+        -0.008969,
+        -0.092739,
+        -0.068253
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_deg": [
+        -10.0,
+        45.0
+      ],
+      "material_category": "orange_accent",
+      "material_label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "color_hint": "#FF6A1A",
+      "file": "assets/hand/web/parts/index1.glb",
+      "glb_part": "assets/hand/web/parts/index1.glb",
+      "glb_part_vertices": 4084,
+      "glb_part_triangles": 8208,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/index1.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "index2",
+      "parent": "index1",
+      "joint": "index_2",
+      "qpos_adr": 1,
+      "pivot_base_m": [
+        -0.0139,
+        -0.0821,
+        -0.0862
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        120.0
+      ],
+      "material_category": "graphite_polymer",
+      "material_label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "color_hint": "#34383F",
+      "file": "assets/hand/web/parts/index2.glb",
+      "glb_part": "assets/hand/web/parts/index2.glb",
+      "glb_part_vertices": 11163,
+      "glb_part_triangles": 22438,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/index2.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "index3",
+      "parent": "index2",
+      "joint": "index_3",
+      "qpos_adr": 2,
+      "pivot_base_m": [
+        -0.016077,
+        -0.086888,
+        -0.131325
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "satin_titanium",
+      "material_label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "color_hint": "#C9CDD3",
+      "file": "assets/hand/web/parts/index3.glb",
+      "glb_part": "assets/hand/web/parts/index3.glb",
+      "glb_part_vertices": 5074,
+      "glb_part_triangles": 10260,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/index3.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "index4",
+      "parent": "index3",
+      "joint": "index_4",
+      "qpos_adr": 3,
+      "pivot_base_m": [
+        -0.0161,
+        -0.0869,
+        -0.1547
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "soft_black_rubber",
+      "material_label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "color_hint": "#1A1B1D",
+      "file": "assets/hand/web/parts/index4.glb",
+      "glb_part": "assets/hand/web/parts/index4.glb",
+      "glb_part_vertices": 5919,
+      "glb_part_triangles": 11946,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/index4.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "middle1",
+      "parent": "base",
+      "joint": "middle_1",
+      "qpos_adr": 4,
+      "pivot_base_m": [
+        0.012,
+        -0.0927,
+        -0.0783
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "material_category": "orange_accent",
+      "material_label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "color_hint": "#FF6A1A",
+      "file": "assets/hand/web/parts/middle1.glb",
+      "glb_part": "assets/hand/web/parts/middle1.glb",
+      "glb_part_vertices": 4084,
+      "glb_part_triangles": 8208,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/middle1.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "middle2",
+      "parent": "middle1",
+      "joint": "middle_2",
+      "qpos_adr": 5,
+      "pivot_base_m": [
+        0.0085,
+        -0.0821,
+        -0.0962
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "material_category": "graphite_polymer",
+      "material_label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "color_hint": "#34383F",
+      "file": "assets/hand/web/parts/middle2.glb",
+      "glb_part": "assets/hand/web/parts/middle2.glb",
+      "glb_part_vertices": 11163,
+      "glb_part_triangles": 22438,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/middle2.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "middle3",
+      "parent": "middle2",
+      "joint": "middle_3",
+      "qpos_adr": 6,
+      "pivot_base_m": [
+        0.0107,
+        -0.0859,
+        -0.142
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "satin_titanium",
+      "material_label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "color_hint": "#C9CDD3",
+      "file": "assets/hand/web/parts/middle3.glb",
+      "glb_part": "assets/hand/web/parts/middle3.glb",
+      "glb_part_vertices": 5074,
+      "glb_part_triangles": 10260,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/middle3.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "middle4",
+      "parent": "middle3",
+      "joint": "middle_4",
+      "qpos_adr": 7,
+      "pivot_base_m": [
+        0.0107,
+        -0.0859,
+        -0.164
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "soft_black_rubber",
+      "material_label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "color_hint": "#1A1B1D",
+      "file": "assets/hand/web/parts/middle4.glb",
+      "glb_part": "assets/hand/web/parts/middle4.glb",
+      "glb_part_vertices": 5919,
+      "glb_part_triangles": 11946,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/middle4.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "ring1",
+      "parent": "base",
+      "joint": "ring_1",
+      "qpos_adr": 8,
+      "pivot_base_m": [
+        0.033,
+        -0.0927,
+        -0.0683
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "material_category": "orange_accent",
+      "material_label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "color_hint": "#FF6A1A",
+      "file": "assets/hand/web/parts/ring1.glb",
+      "glb_part": "assets/hand/web/parts/ring1.glb",
+      "glb_part_vertices": 4084,
+      "glb_part_triangles": 8208,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/ring1.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "ring2",
+      "parent": "ring1",
+      "joint": "ring_2",
+      "qpos_adr": 9,
+      "pivot_base_m": [
+        0.0293,
+        -0.0821,
+        -0.0862
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "material_category": "graphite_polymer",
+      "material_label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "color_hint": "#34383F",
+      "file": "assets/hand/web/parts/ring2.glb",
+      "glb_part": "assets/hand/web/parts/ring2.glb",
+      "glb_part_vertices": 11163,
+      "glb_part_triangles": 22438,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/ring2.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "ring3",
+      "parent": "ring2",
+      "joint": "ring_3",
+      "qpos_adr": 10,
+      "pivot_base_m": [
+        0.0301,
+        -0.0859,
+        -0.132
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "satin_titanium",
+      "material_label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "color_hint": "#C9CDD3",
+      "file": "assets/hand/web/parts/ring3.glb",
+      "glb_part": "assets/hand/web/parts/ring3.glb",
+      "glb_part_vertices": 5074,
+      "glb_part_triangles": 10260,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/ring3.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "ring4",
+      "parent": "ring3",
+      "joint": "ring_4",
+      "qpos_adr": 11,
+      "pivot_base_m": [
+        0.0315,
+        -0.0859,
+        -0.154
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "soft_black_rubber",
+      "material_label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "color_hint": "#1A1B1D",
+      "file": "assets/hand/web/parts/ring4.glb",
+      "glb_part": "assets/hand/web/parts/ring4.glb",
+      "glb_part_vertices": 5919,
+      "glb_part_triangles": 11946,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/ring4.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "pinky1",
+      "parent": "base",
+      "joint": "pinky_1",
+      "qpos_adr": 12,
+      "pivot_base_m": [
+        0.054,
+        -0.0927,
+        -0.0583
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "material_category": "orange_accent",
+      "material_label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "color_hint": "#FF6A1A",
+      "file": "assets/hand/web/parts/pinky1.glb",
+      "glb_part": "assets/hand/web/parts/pinky1.glb",
+      "glb_part_vertices": 4084,
+      "glb_part_triangles": 8208,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/pinky1.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "pinky2",
+      "parent": "pinky1",
+      "joint": "pinky_2",
+      "qpos_adr": 13,
+      "pivot_base_m": [
+        0.0574,
+        -0.0821,
+        -0.0762
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "material_category": "graphite_polymer",
+      "material_label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "color_hint": "#34383F",
+      "file": "assets/hand/web/parts/pinky2.glb",
+      "glb_part": "assets/hand/web/parts/pinky2.glb",
+      "glb_part_vertices": 11163,
+      "glb_part_triangles": 22438,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/pinky2.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "pinky3",
+      "parent": "pinky2",
+      "joint": "pinky_3",
+      "qpos_adr": 14,
+      "pivot_base_m": [
+        0.0525,
+        -0.0859,
+        -0.122
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "satin_titanium",
+      "material_label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "color_hint": "#C9CDD3",
+      "file": "assets/hand/web/parts/pinky3.glb",
+      "glb_part": "assets/hand/web/parts/pinky3.glb",
+      "glb_part_vertices": 5074,
+      "glb_part_triangles": 10260,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/pinky3.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "pinky4",
+      "parent": "pinky3",
+      "joint": "pinky_4",
+      "qpos_adr": 15,
+      "pivot_base_m": [
+        0.0525,
+        -0.0859,
+        -0.144
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "soft_black_rubber",
+      "material_label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "color_hint": "#1A1B1D",
+      "file": "assets/hand/web/parts/pinky4.glb",
+      "glb_part": "assets/hand/web/parts/pinky4.glb",
+      "glb_part_vertices": 5919,
+      "glb_part_triangles": 11946,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/pinky4.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "thumbmcp",
+      "parent": "base",
+      "joint": "thumb_mcp",
+      "qpos_adr": 16,
+      "pivot_base_m": [
+        0.006,
+        -0.092,
+        -0.029
+      ],
+      "axis": [
+        -0.570771,
+        0.0,
+        -0.821109
+      ],
+      "range_deg": [
+        -170.0,
+        0.0
+      ],
+      "material_category": "orange_accent",
+      "material_label": "Signal orange anodised accent",
+      "color_hex": "#FF6A1A",
+      "color_hint": "#FF6A1A",
+      "file": "assets/hand/web/parts/thumbmcp.glb",
+      "glb_part": "assets/hand/web/parts/thumbmcp.glb",
+      "glb_part_vertices": 3369,
+      "glb_part_triangles": 6778,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/ThumbMCP.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "thumb2",
+      "parent": "thumbmcp",
+      "joint": "thumb_2",
+      "qpos_adr": 17,
+      "pivot_base_m": [
+        -0.013,
+        -0.1,
+        -0.022
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "material_category": "graphite_polymer",
+      "material_label": "Graphite polymer",
+      "color_hex": "#34383F",
+      "color_hint": "#34383F",
+      "file": "assets/hand/web/parts/thumb2.glb",
+      "glb_part": "assets/hand/web/parts/thumb2.glb",
+      "glb_part_vertices": 10734,
+      "glb_part_triangles": 21580,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/thumb2.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "thumb3",
+      "parent": "thumb2",
+      "joint": "thumb_3",
+      "qpos_adr": 18,
+      "pivot_base_m": [
+        -0.034,
+        -0.098,
+        -0.063
+      ],
+      "axis": [
+        -0.469484,
+        -0.819099,
+        0.329638
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "satin_titanium",
+      "material_label": "Satin titanium",
+      "color_hex": "#C9CDD3",
+      "color_hint": "#C9CDD3",
+      "file": "assets/hand/web/parts/thumb3.glb",
+      "glb_part": "assets/hand/web/parts/thumb3.glb",
+      "glb_part_vertices": 4760,
+      "glb_part_triangles": 9632,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/thumb3.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    },
+    {
+      "body": "thumb4",
+      "parent": "thumb3",
+      "joint": "thumb_4",
+      "qpos_adr": 19,
+      "pivot_base_m": [
+        -0.047,
+        -0.096,
+        -0.081
+      ],
+      "axis": [
+        -0.477878,
+        -0.836287,
+        0.268806
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "material_category": "soft_black_rubber",
+      "material_label": "Soft black fingertip rubber",
+      "color_hex": "#1A1B1D",
+      "color_hint": "#1A1B1D",
+      "file": "assets/hand/web/parts/thumb4.glb",
+      "glb_part": "assets/hand/web/parts/thumb4.glb",
+      "glb_part_vertices": 5511,
+      "glb_part_triangles": 11130,
+      "source_stl": "assets/hand/CRAFT-hand-MJCF/meshes/thumb4.stl",
+      "scale": "1.0 (GLB is in metres; source STL is in mm)"
+    }
+  ],
+  "combined": {
+    "rest_base_frame": {
+      "file": "assets/hand/web/hand_rest.glb"
+    },
+    "rest_mounted": {
+      "file": "assets/hand/web/hand_rest_mounted.glb"
+    },
+    "rig_base_frame": {
+      "file": "assets/hand/web/hand_rig.glb"
+    }
+  },
+  "threejs_usage": {
+    "static": "loader.load('assets/hand/web/hand_rest_mounted.glb', g => scene.add(g.scene))",
+    "posable": "loader.load('assets/hand/web/hand_rig.glb', g => { scene.add(g.scene); applyPose(g.scene, ctrlDeg); })",
+    "applyPose": "for each body (except base): node = gltf.scene.getObjectByName(body); node.quaternion.setFromAxisAngle(new THREE.Vector3(...axis), THREE.MathUtils.degToRad(q)); q = qpos_deg[parts[i].qpos_adr]. All nodes share the base-frame axes at rest; rotations are local and compose down the hierarchy. For hand_rig.glb the root 'base' node must carry the mount transform in the workcell.",
+    "materials": "GLBs contain glTF 2.0 metallic-roughness materials (no textures); PBR factors are embedded per material, so no extra setup is needed. The GEOMETRY IS PRESERVED (all source triangles); normals are smooth vertex normals generated on export. Model shadows optional.",
+    "stl_fallback": "If GLB loading is not available, every part is also served from assets/hand/CRAFT-hand-MJCF/meshes/<body>.stl in mm; scale 0.001 and rotate the raw vertex (x,y,z) -> (x,-z,y) to get base-frame coordinates, then apply the pivot/mount transforms above. STL has no normals/material; use the material hints in this manifest."
+  },
+  "license": "CRAFT Hand geometry: MIT, (c) 2026 Leo Lin; original LICENSE kept at assets/hand/CRAFT-hand-MJCF/LICENSE. Materials and derived proxies generated for Bionic Hand Lab."
+}

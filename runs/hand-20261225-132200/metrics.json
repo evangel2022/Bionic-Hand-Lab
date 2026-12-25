@@ -1,0 +1,143 @@
+{
+  "schema": "bhl.metrics.v1",
+  "run_id": "hand-20261225-132200",
+  "mode": "dexterity",
+  "created_at": "2026-12-25T13:22:00+08:00",
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.8.1",
+    "dt": 0.001,
+    "dt_ms": 1.0,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 80,
+    "cone": "pyramidal",
+    "sample_hz": 60,
+    "gravity_m_s2": 9.81
+  },
+  "summary": {
+    "verdict": "partial",
+    "headline": "Contact grasp and arbor-guided lift: peak 8.6 mm, held 6.9 mm mean; free transport not achieved",
+    "metrics": {
+      "lift_peak_mm": 8.55,
+      "lift_hold_mean_mm": 6.907,
+      "lift_gain_mm": 8.552,
+      "hold_contact_fraction": 1.0,
+      "max_hand_contact_force_n": 9.899,
+      "first_contact_s": 1.284,
+      "final_seat_offset_mm": 0.141,
+      "final_lift_mm": -0.001,
+      "dt_ms": 1.0,
+      "duration_s": 8.0,
+      "finite": true,
+      "pin_clearance_at_peak_mm": -1.45
+    },
+    "checks": [
+      {
+        "id": "grasp_contact",
+        "label": "Real hand–gear contact during closure",
+        "status": "pass",
+        "value": "first contact at 1.28 s"
+      },
+      {
+        "id": "lift",
+        "label": "Contact lift ≥ 5 mm",
+        "status": "pass",
+        "value": "peak 8.55 mm; hold mean 6.91 mm; gain 8.55 mm"
+      },
+      {
+        "id": "hold",
+        "label": "Grasp held through 1.4 s hold window",
+        "status": "pass",
+        "value": "hand contact in 100% of hold frames"
+      },
+      {
+        "id": "seat",
+        "label": "Part returned near nest centre after release",
+        "status": "pass",
+        "value": "final offset 0.14 mm, lift -0.00 mm"
+      },
+      {
+        "id": "free_lift",
+        "label": "Free lift clear of locating pin",
+        "status": "not_achieved",
+        "value": "pin top z=28.0 mm; gear hub bottom at peak 26.55 mm"
+      },
+      {
+        "id": "transport",
+        "label": "In-hand transport to shaft / insertion / second gear",
+        "status": "not_achieved",
+        "value": "not implemented in this P0/P1 milestone"
+      }
+    ],
+    "stats": {
+      "wall_seconds": 2.58,
+      "frames": 481,
+      "steps": 8000,
+      "hand_contact_frames": 270
+    }
+  },
+  "acceptance": {
+    "stage_scope": "Hand dexterity / contact grasp & arbor-guided lift (P1 partial)",
+    "full_v11_assembly": "not_claimed",
+    "note": "The gear is lifted while the locating pin remains partially engaged. No free lift, shaft insertion, second gear, lock or hand-driven meshing is claimed."
+  },
+  "stages": [
+    {
+      "id": "approach",
+      "label": "Approach",
+      "start_s": 0.0,
+      "end_s": 0.9,
+      "status": "pass"
+    },
+    {
+      "id": "pre_grasp",
+      "label": "Pre-Grasp & Contact",
+      "start_s": 0.9,
+      "end_s": 1.8,
+      "status": "pass"
+    },
+    {
+      "id": "lift",
+      "label": "Contact Lift",
+      "start_s": 1.8,
+      "end_s": 2.8,
+      "status": "pass"
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "start_s": 2.8,
+      "end_s": 4.2,
+      "status": "pass"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "start_s": 4.2,
+      "end_s": 5.4,
+      "status": "pass"
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "start_s": 5.4,
+      "end_s": 6.4,
+      "status": "pass"
+    },
+    {
+      "id": "retreat",
+      "label": "Retreat",
+      "start_s": 6.4,
+      "end_s": 7.4,
+      "status": "pass"
+    },
+    {
+      "id": "settle",
+      "label": "Settle",
+      "start_s": 7.4,
+      "end_s": 8.0,
+      "status": "pass"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "bhl.p3r4_collar_invalid.v1",
+ "collar_radii_mm": [
+  18.599999999999998,
+  20.400000000000002
+ ],
+ "collar_z_mm": [
+  42.5,
+  55.0
+ ],
+ "gear_center_mm": [
+  48.0,
+  87.41,
+  49.99
+ ],
+ "collar_contact_count": 114,
+ "collar_geom_names": 32,
+ "cause": "31T collision ring pieces span r=3.13-28.5 mm at z=+/-7 mm: a solid disc, not a narrow hub. Any collar inside r=28.5 mm intersects the disc at rest. Hub/web gripping or low hub collars are geometrically impossible.",
+ "result": "collar experiment invalid / abandoned; default P3_COLLAR=False"
+}

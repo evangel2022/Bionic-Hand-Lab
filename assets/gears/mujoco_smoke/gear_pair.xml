@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="gear_pair_smoke">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.0002" gravity="0 0 0" integrator="implicitfast" cone="pyramidal" impratio="1" iterations="80" ls_iterations="40" />
+  <asset>
+    <mesh name="g17_tooth_00" file="../collision/gear_z17_tooth_00.stl" />
+    <mesh name="g17_tooth_01" file="../collision/gear_z17_tooth_01.stl" />
+    <mesh name="g17_tooth_02" file="../collision/gear_z17_tooth_02.stl" />
+    <mesh name="g17_tooth_03" file="../collision/gear_z17_tooth_03.stl" />
+    <mesh name="g17_tooth_04" file="../collision/gear_z17_tooth_04.stl" />
+    <mesh name="g17_tooth_05" file="../collision/gear_z17_tooth_05.stl" />
+    <mesh name="g17_tooth_06" file="../collision/gear_z17_tooth_06.stl" />
+    <mesh name="g17_tooth_07" file="../collision/gear_z17_tooth_07.stl" />
+    <mesh name="g17_tooth_08" file="../collision/gear_z17_tooth_08.stl" />
+    <mesh name="g17_tooth_09" file="../collision/gear_z17_tooth_09.stl" />
+    <mesh name="g17_tooth_10" file="../collision/gear_z17_tooth_10.stl" />
+    <mesh name="g17_tooth_11" file="../collision/gear_z17_tooth_11.stl" />
+    <mesh name="g17_tooth_12" file="../collision/gear_z17_tooth_12.stl" />
+    <mesh name="g17_tooth_13" file="../collision/gear_z17_tooth_13.stl" />
+    <mesh name="g17_tooth_14" file="../collision/gear_z17_tooth_14.stl" />
+    <mesh name="g17_tooth_15" file="../collision/gear_z17_tooth_15.stl" />
+    <mesh name="g17_tooth_16" file="../collision/gear_z17_tooth_16.stl" />
+    <mesh name="g17_ring_00" file="../collision/gear_z17_ring_00.stl" />
+    <mesh name="g17_ring_01" file="../collision/gear_z17_ring_01.stl" />
+    <mesh name="g17_ring_02" file="../collision/gear_z17_ring_02.stl" />
+    <mesh name="g17_ring_03" file="../collision/gear_z17_ring_03.stl" />
+    <mesh name="g17_ring_04" file="../collision/gear_z17_ring_04.stl" />
+    <mesh name="g17_ring_05" file="../collision/gear_z17_ring_05.stl" />
+    <mesh name="g17_ring_06" file="../collision/gear_z17_ring_06.stl" />
+    <mesh name="g17_ring_07" file="../collision/gear_z17_ring_07.stl" />
+    <mesh name="g17_ring_08" file="../collision/gear_z17_ring_08.stl" />
+    <mesh name="g17_ring_09" file="../collision/gear_z17_ring_09.stl" />
+    <mesh name="g17_ring_10" file="../collision/gear_z17_ring_10.stl" />
+    <mesh name="g17_ring_11" file="../collision/gear_z17_ring_11.stl" />
+    <mesh name="g17_ring_12" file="../collision/gear_z17_ring_12.stl" />
+    <mesh name="g17_ring_13" file="../collision/gear_z17_ring_13.stl" />
+    <mesh name="g17_ring_14" file="../collision/gear_z17_ring_14.stl" />
+    <mesh name="g17_ring_15" file="../collision/gear_z17_ring_15.stl" />
+    <mesh name="g17_ring_16" file="../collision/gear_z17_ring_16.stl" />
+    <mesh name="g17_ring_17" file="../collision/gear_z17_ring_17.stl" />
+    <mesh name="g17_ring_18" file="../collision/gear_z17_ring_18.stl" />
+    <mesh name="g17_ring_19" file="../collision/gear_z17_ring_19.stl" />
+    <mesh name="g17_ring_20" file="../collision/gear_z17_ring_20.stl" />
+    <mesh name="g17_ring_21" file="../collision/gear_z17_ring_21.stl" />
+    <mesh name="g17_ring_22" file="../collision/gear_z17_ring_22.stl" />
+    <mesh name="g17_ring_23" file="../collision/gear_z17_ring_23.stl" />
+    <mesh name="g31_tooth_00" file="../collision/gear_z31_tooth_00.stl" />
+    <mesh name="g31_tooth_01" file="../collision/gear_z31_tooth_01.stl" />
+    <mesh name="g31_tooth_02" file="../collision/gear_z31_tooth_02.stl" />
+    <mesh name="g31_tooth_03" file="../collision/gear_z31_tooth_03.stl" />
+    <mesh name="g31_tooth_04" file="../collision/gear_z31_tooth_04.stl" />
+    <mesh name="g31_tooth_05" file="../collision/gear_z31_tooth_05.stl" />
+    <mesh name="g31_tooth_06" file="../collision/gear_z31_tooth_06.stl" />
+    <mesh name="g31_tooth_07" file="../collision/gear_z31_tooth_07.stl" />
+    <mesh name="g31_tooth_08" file="../collision/gear_z31_tooth_08.stl" />
+    <mesh name="g31_tooth_09" file="../collision/gear_z31_tooth_09.stl" />
+    <mesh name="g31_tooth_10" file="../collision/gear_z31_tooth_10.stl" />
+    <mesh name="g31_tooth_11" file="../collision/gear_z31_tooth_11.stl" />
+    <mesh name="g31_tooth_12" file="../collision/gear_z31_tooth_12.stl" />
+    <mesh name="g31_tooth_13" file="../collision/gear_z31_tooth_13.stl" />
+    <mesh name="g31_tooth_14" file="../collision/gear_z31_tooth_14.stl" />
+    <mesh name="g31_tooth_15" file="../collision/gear_z31_tooth_15.stl" />
+    <mesh name="g31_tooth_16" file="../collision/gear_z31_tooth_16.stl" />
+    <mesh name="g31_tooth_17" file="../collision/gear_z31_tooth_17.stl" />
+    <mesh name="g31_tooth_18" file="../collision/gear_z31_tooth_18.stl" />
+    <mesh name="g31_tooth_19" file="../collision/gear_z31_tooth_19.stl" />
+    <mesh name="g31_tooth_20" file="../collision/gear_z31_tooth_20.stl" />
+    <mesh name="g31_tooth_21" file="../collision/gear_z31_tooth_21.stl" />
+    <mesh name="g31_tooth_22" file="../collision/gear_z31_tooth_22.stl" />
+    <mesh name="g31_tooth_23" file="../collision/gear_z31_tooth_23.stl" />
+    <mesh name="g31_tooth_24" file="../collision/gear_z31_tooth_24.stl" />
+    <mesh name="g31_tooth_25" file="../collision/gear_z31_tooth_25.stl" />
+    <mesh name="g31_tooth_26" file="../collision/gear_z31_tooth_26.stl" />
+    <mesh name="g31_tooth_27" file="../collision/gear_z31_tooth_27.stl" />
+    <mesh name="g31_tooth_28" file="../collision/gear_z31_tooth_28.stl" />
+    <mesh name="g31_tooth_29" file="../collision/gear_z31_tooth_29.stl" />
+    <mesh name="g31_tooth_30" file="../collision/gear_z31_tooth_30.stl" />
+    <mesh name="g31_ring_00" file="../collision/gear_z31_ring_00.stl" />
+    <mesh name="g31_ring_01" file="../collision/gear_z31_ring_01.stl" />
+    <mesh name="g31_ring_02" file="../collision/gear_z31_ring_02.stl" />
+    <mesh name="g31_ring_03" file="../collision/gear_z31_ring_03.stl" />
+    <mesh name="g31_ring_04" file="../collision/gear_z31_ring_04.stl" />
+    <mesh name="g31_ring_05" file="../collision/gear_z31_ring_05.stl" />
+    <mesh name="g31_ring_06" file="../collision/gear_z31_ring_06.stl" />
+    <mesh name="g31_ring_07" file="../collision/gear_z31_ring_07.stl" />
+    <mesh name="g31_ring_08" file="../collision/gear_z31_ring_08.stl" />
+    <mesh name="g31_ring_09" file="../collision/gear_z31_ring_09.stl" />
+    <mesh name="g31_ring_10" file="../collision/gear_z31_ring_10.stl" />
+    <mesh name="g31_ring_11" file="../collision/gear_z31_ring_11.stl" />
+    <mesh name="g31_ring_12" file="../collision/gear_z31_ring_12.stl" />
+    <mesh name="g31_ring_13" file="../collision/gear_z31_ring_13.stl" />
+    <mesh name="g31_ring_14" file="../collision/gear_z31_ring_14.stl" />
+    <mesh name="g31_ring_15" file="../collision/gear_z31_ring_15.stl" />
+    <mesh name="g31_ring_16" file="../collision/gear_z31_ring_16.stl" />
+    <mesh name="g31_ring_17" file="../collision/gear_z31_ring_17.stl" />
+    <mesh name="g31_ring_18" file="../collision/gear_z31_ring_18.stl" />
+    <mesh name="g31_ring_19" file="../collision/gear_z31_ring_19.stl" />
+    <mesh name="g31_ring_20" file="../collision/gear_z31_ring_20.stl" />
+    <mesh name="g31_ring_21" file="../collision/gear_z31_ring_21.stl" />
+    <mesh name="g31_ring_22" file="../collision/gear_z31_ring_22.stl" />
+    <mesh name="g31_ring_23" file="../collision/gear_z31_ring_23.stl" />
+  </asset>
+  <worldbody>
+    <body name="gear1" pos="0 0 0">
+      <joint name="q1" type="hinge" axis="0 0 1" damping="0.02" armature="0.01" frictionloss="0" />
+      <geom name="g17_tooth_00" type="mesh" mesh="g17_tooth_00" pos="0.017645591 -0.000000000 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_01" type="mesh" mesh="g17_tooth_01" pos="0.016454024 0.006374323 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_02" type="mesh" mesh="g17_tooth_02" pos="0.013040249 0.011887758 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_03" type="mesh" mesh="g17_tooth_03" pos="0.007865317 0.015795685 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_04" type="mesh" mesh="g17_tooth_04" pos="0.001628130 0.017570318 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_05" type="mesh" mesh="g17_tooth_05" pos="-0.004828945 0.016971982 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_06" type="mesh" mesh="g17_tooth_06" pos="-0.010633844 0.014081486 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_07" type="mesh" mesh="g17_tooth_07" pos="-0.015002584 0.009289207 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_08" type="mesh" mesh="g17_tooth_08" pos="-0.017345141 0.003242369 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_09" type="mesh" mesh="g17_tooth_09" pos="-0.017345141 -0.003242369 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_10" type="mesh" mesh="g17_tooth_10" pos="-0.015002584 -0.009289207 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_11" type="mesh" mesh="g17_tooth_11" pos="-0.010633844 -0.014081486 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_12" type="mesh" mesh="g17_tooth_12" pos="-0.004828945 -0.016971982 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_13" type="mesh" mesh="g17_tooth_13" pos="0.001628130 -0.017570318 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_14" type="mesh" mesh="g17_tooth_14" pos="0.007865317 -0.015795685 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_15" type="mesh" mesh="g17_tooth_15" pos="0.013040249 -0.011887758 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_tooth_16" type="mesh" mesh="g17_tooth_16" pos="0.016454024 -0.006374323 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="1" />
+      <geom name="g17_ring_00" type="mesh" mesh="g17_ring_00" pos="0.010961104 0.001443057 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_01" type="mesh" mesh="g17_ring_01" pos="0.010214123 0.004230828 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_02" type="mesh" mesh="g17_ring_02" pos="0.008771066 0.006730276 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_03" type="mesh" mesh="g17_ring_03" pos="0.006730276 0.008771066 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_04" type="mesh" mesh="g17_ring_04" pos="0.004230828 0.010214123 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_05" type="mesh" mesh="g17_ring_05" pos="0.001443057 0.010961104 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_06" type="mesh" mesh="g17_ring_06" pos="-0.001443057 0.010961104 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_07" type="mesh" mesh="g17_ring_07" pos="-0.004230828 0.010214123 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_08" type="mesh" mesh="g17_ring_08" pos="-0.006730276 0.008771066 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_09" type="mesh" mesh="g17_ring_09" pos="-0.008771066 0.006730276 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_10" type="mesh" mesh="g17_ring_10" pos="-0.010214123 0.004230828 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_11" type="mesh" mesh="g17_ring_11" pos="-0.010961104 0.001443057 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_12" type="mesh" mesh="g17_ring_12" pos="-0.010961104 -0.001443057 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_13" type="mesh" mesh="g17_ring_13" pos="-0.010214123 -0.004230828 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_14" type="mesh" mesh="g17_ring_14" pos="-0.008771066 -0.006730276 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_15" type="mesh" mesh="g17_ring_15" pos="-0.006730276 -0.008771066 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_16" type="mesh" mesh="g17_ring_16" pos="-0.004230828 -0.010214123 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_17" type="mesh" mesh="g17_ring_17" pos="-0.001443057 -0.010961104 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_18" type="mesh" mesh="g17_ring_18" pos="0.001443057 -0.010961104 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_19" type="mesh" mesh="g17_ring_19" pos="0.004230828 -0.010214123 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_20" type="mesh" mesh="g17_ring_20" pos="0.006730276 -0.008771066 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_21" type="mesh" mesh="g17_ring_21" pos="0.008771066 -0.006730276 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_22" type="mesh" mesh="g17_ring_22" pos="0.010214123 -0.004230828 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+      <geom name="g17_ring_23" type="mesh" mesh="g17_ring_23" pos="0.010961104 -0.001443057 0.000000000" density="7850" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.62 0.65 0.68 1" group="2" />
+    </body>
+    <body name="gear2" pos="0.048 0 0" quat="0.050649168839 0 0 0.998716507171">
+      <joint name="q2" type="hinge" axis="0 0 1" damping="0.02" armature="0.01" frictionloss="0" />
+      <geom name="g31_tooth_00" type="mesh" mesh="g31_tooth_00" pos="0.031451609 0.000000000 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_01" type="mesh" mesh="g31_tooth_01" pos="0.030807792 0.006331162 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_02" type="mesh" mesh="g31_tooth_02" pos="0.028902701 0.012403126 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_03" type="mesh" mesh="g31_tooth_03" pos="0.025814331 0.017967304 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_04" type="mesh" mesh="g31_tooth_04" pos="0.021669118 0.022795899 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_05" type="mesh" mesh="g31_tooth_05" pos="0.016636769 0.026691227 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_06" type="mesh" mesh="g31_tooth_06" pos="0.010923309 0.029493813 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_07" type="mesh" mesh="g31_tooth_07" pos="0.004762647 0.031088919 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_08" type="mesh" mesh="g31_tooth_08" pos="-0.001592998 0.031411241 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_09" type="mesh" mesh="g31_tooth_09" pos="-0.007883425 0.030447583 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_10" type="mesh" mesh="g31_tooth_10" pos="-0.013851105 0.028237397 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_11" type="mesh" mesh="g31_tooth_11" pos="-0.019251718 0.024871169 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_12" type="mesh" mesh="g31_tooth_12" pos="-0.023864164 0.020486712 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_13" type="mesh" mesh="g31_tooth_13" pos="-0.027499608 0.015263527 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_14" type="mesh" mesh="g31_tooth_14" pos="-0.030009215 0.009415452 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_15" type="mesh" mesh="g31_tooth_15" pos="-0.031290241 0.003181906 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_16" type="mesh" mesh="g31_tooth_16" pos="-0.031290241 -0.003181906 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_17" type="mesh" mesh="g31_tooth_17" pos="-0.030009215 -0.009415452 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_18" type="mesh" mesh="g31_tooth_18" pos="-0.027499608 -0.015263527 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_19" type="mesh" mesh="g31_tooth_19" pos="-0.023864164 -0.020486712 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_20" type="mesh" mesh="g31_tooth_20" pos="-0.019251718 -0.024871169 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_21" type="mesh" mesh="g31_tooth_21" pos="-0.013851105 -0.028237397 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_22" type="mesh" mesh="g31_tooth_22" pos="-0.007883425 -0.030447583 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_23" type="mesh" mesh="g31_tooth_23" pos="-0.001592998 -0.031411241 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_24" type="mesh" mesh="g31_tooth_24" pos="0.004762647 -0.031088919 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_25" type="mesh" mesh="g31_tooth_25" pos="0.010923309 -0.029493813 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_26" type="mesh" mesh="g31_tooth_26" pos="0.016636769 -0.026691227 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_27" type="mesh" mesh="g31_tooth_27" pos="0.021669118 -0.022795899 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_28" type="mesh" mesh="g31_tooth_28" pos="0.025814331 -0.017967304 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_29" type="mesh" mesh="g31_tooth_29" pos="0.028902701 -0.012403126 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_tooth_30" type="mesh" mesh="g31_tooth_30" pos="0.030807792 -0.006331162 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="1" />
+      <geom name="g31_ring_00" type="mesh" mesh="g31_ring_00" pos="0.020974769 0.002761381 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_01" type="mesh" mesh="g31_ring_01" pos="0.019545373 0.008095959 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_02" type="mesh" mesh="g31_ring_02" pos="0.016783992 0.012878810 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_03" type="mesh" mesh="g31_ring_03" pos="0.012878810 0.016783992 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_04" type="mesh" mesh="g31_ring_04" pos="0.008095959 0.019545373 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_05" type="mesh" mesh="g31_ring_05" pos="0.002761381 0.020974769 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_06" type="mesh" mesh="g31_ring_06" pos="-0.002761381 0.020974769 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_07" type="mesh" mesh="g31_ring_07" pos="-0.008095959 0.019545373 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_08" type="mesh" mesh="g31_ring_08" pos="-0.012878810 0.016783992 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_09" type="mesh" mesh="g31_ring_09" pos="-0.016783992 0.012878810 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_10" type="mesh" mesh="g31_ring_10" pos="-0.019545373 0.008095959 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_11" type="mesh" mesh="g31_ring_11" pos="-0.020974769 0.002761381 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_12" type="mesh" mesh="g31_ring_12" pos="-0.020974769 -0.002761381 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_13" type="mesh" mesh="g31_ring_13" pos="-0.019545373 -0.008095959 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_14" type="mesh" mesh="g31_ring_14" pos="-0.016783992 -0.012878810 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_15" type="mesh" mesh="g31_ring_15" pos="-0.012878810 -0.016783992 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_16" type="mesh" mesh="g31_ring_16" pos="-0.008095959 -0.019545373 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_17" type="mesh" mesh="g31_ring_17" pos="-0.002761381 -0.020974769 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_18" type="mesh" mesh="g31_ring_18" pos="0.002761381 -0.020974769 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_19" type="mesh" mesh="g31_ring_19" pos="0.008095959 -0.019545373 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_20" type="mesh" mesh="g31_ring_20" pos="0.012878810 -0.016783992 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_21" type="mesh" mesh="g31_ring_21" pos="0.016783992 -0.012878810 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_22" type="mesh" mesh="g31_ring_22" pos="0.019545373 -0.008095959 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+      <geom name="g31_ring_23" type="mesh" mesh="g31_ring_23" pos="0.020974769 -0.002761381 0.000000000" density="8800" friction="0.6 0.005 0.0001" solref="0.004 1" solimp="0.9 0.95 0.001" contype="1" conaffinity="1" condim="3" rgba="0.72 0.50 0.26 1" group="2" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="q1_vel" joint="q1" kv="2.0" ctrlrange="-1.5 1.5" />
+  </actuator>
+</mujoco>

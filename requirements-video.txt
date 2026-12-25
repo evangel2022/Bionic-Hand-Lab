@@ -1,0 +1,7 @@
+# The final media capture does NOT require a Python Playwright package:
+# tools/capture_media.cjs uses the Node `playwright-core` dev dependency
+# already installed under web/node_modules and the system Google Chrome.
+#
+# This file is kept only for optional standalone Python browser automation.
+-r requirements.txt
+playwright==1.58.0

@@ -1,0 +1,35 @@
+{
+ "version": "1.1.0",
+ "release_zip": "release\\Bionic-Hand-Lab-v1.1.0.zip",
+ "release_bytes": 230005504,
+ "release_mb": 219.35,
+ "release_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "release_files": 540,
+ "release_smoke_ok": true,
+ "video": {
+  "file": "docs/media/p3-animation-v1.1.0.mp4",
+  "sha256": "1f033532adb8c08dfd729c71d782ec6579bc33f4248b5b69794fe7d9ad29819a",
+  "bytes": 45030190,
+  "mb": 42.94,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_s": 79.0,
+  "codec": "H.264 High",
+  "pix_fmt": "yuv420p (tv, bt470bg)"
+ },
+ "tests": {
+  "node": 20,
+  "ui": 60,
+  "pytest": 76,
+  "audit": "OK 130/130 required, 0 broken links, 81/81 asset hashes"
+ },
+ "manifest_entries": 98,
+ "preserved": {
+  "p2_zip": "f1c63054b1b98c5a58a46c470f7cfa5f682e2db758cb132b8b25307c9a7dd49a",
+  "p3r2_zip": "ab5732ec08bfbc29087a3c6048b38b33176b783ae0e1d3ce57299e717a63c19a",
+  "p3r4_zip": "be73ba1391cf20044ecaa8f1f347fd04ff8be95531e40a368ecdc961e8ad9786",
+  "v1_0_zip": "b623ef7fe40281e5b52e5988f7dc9c0633867b63bb9f61b6376533aefb38a340",
+  "v1_0_video": "477b67192c85f9568fe2327cd5ed105db73cebc402217a891ce19742aa1fc7b4"
+ }
+}

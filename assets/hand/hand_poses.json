@@ -1,0 +1,893 @@
+{
+  "schema": "bionic-hand-lab/hand-poses/v1",
+  "generated_by": "tools/build_hand_assets.py",
+  "frame": "world = workcell frame of the target mount: p_world = R_x(+90) @ p_base + [0, -0.03, 0.17]",
+  "mount": {
+    "pos_m": [
+      0.0,
+      -0.03,
+      0.17
+    ],
+    "quat_wxyz": [
+      0.7071068,
+      0.7071068,
+      0.0,
+      0.0
+    ]
+  },
+  "units": {
+    "angles": "deg",
+    "positions": "m",
+    "clearances": "mm"
+  },
+  "actuator_order": [
+    "index_1",
+    "index_2",
+    "index_3",
+    "middle_1",
+    "middle_2",
+    "middle_3",
+    "ring_1",
+    "ring_2",
+    "ring_3",
+    "pinky_1",
+    "pinky_2",
+    "pinky_3",
+    "thumb_mcp",
+    "thumb_2",
+    "thumb_3"
+  ],
+  "qpos_order": [
+    "index_1",
+    "index_2",
+    "index_3",
+    "index_4",
+    "middle_1",
+    "middle_2",
+    "middle_3",
+    "middle_4",
+    "ring_1",
+    "ring_2",
+    "ring_3",
+    "ring_4",
+    "pinky_1",
+    "pinky_2",
+    "pinky_3",
+    "pinky_4",
+    "thumb_mcp",
+    "thumb_2",
+    "thumb_3",
+    "thumb_4"
+  ],
+  "coupling": {
+    "index_4": "index_3",
+    "middle_4": "middle_3",
+    "ring_4": "ring_3",
+    "pinky_4": "pinky_3",
+    "thumb_4": "thumb_3"
+  },
+  "passive_joints": [
+    "index_4",
+    "middle_4",
+    "ring_4",
+    "pinky_4",
+    "thumb_4"
+  ],
+  "tip_pad_radius_m": {
+    "index": 0.008,
+    "middle": 0.008,
+    "ring": 0.008,
+    "pinky": 0.008,
+    "thumb": 0.0092
+  },
+  "workspace_assumptions": {
+    "table_z_m": 0.0,
+    "gear_17T": {
+      "teeth": 17,
+      "od_mm": 38.0,
+      "rim_radius_m": 0.019,
+      "center_world_m": [
+        0.012,
+        0.098
+      ],
+      "thickness_m": 0.01,
+      "top_z_m": 0.02,
+      "bottom_z_m": 0.01
+    },
+    "gear_31T": {
+      "teeth": 31,
+      "od_mm": 66.0,
+      "rim_radius_m": 0.033,
+      "center_world_m": [
+        0.012,
+        0.092
+      ],
+      "thickness_m": 0.01,
+      "top_z_m": 0.02,
+      "bottom_z_m": 0.01
+    },
+    "contact_datum": "Grasp poses are solved so the three tip-pad spheres are tangent to the gear TOP RIM circle (radius R at z=0.020). If your gear's rim top is at z=0.020 and it spans z 0.010..0.020, the contacts are exact. For a different rim-top height delta, lower/raise the mount z by -delta (the hand geometry is unchanged); e.g. rim top 0.010 -> mount z=0.160."
+  },
+  "ordering": [
+    "rest",
+    "open",
+    "pre_grasp_17T",
+    "grasp_17T",
+    "pre_grasp_31T",
+    "grasp_31T",
+    "pinch"
+  ],
+  "poses": {
+    "rest": {
+      "description": "Neutral rest pose, all joints at 0 deg; fingers extended, thumb fully abducted.",
+      "gear": null,
+      "ctrl_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qpos_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.009,
+          0.14106,
+          0.08659
+        ],
+        "middle": [
+          0.0122,
+          0.15106,
+          0.08659
+        ],
+        "ring": [
+          0.033,
+          0.14106,
+          0.08659
+        ],
+        "pinky": [
+          0.054,
+          0.13106,
+          0.08659
+        ],
+        "thumb": [
+          -0.05677,
+          0.06353,
+          0.08327
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.00902,
+          0.14793,
+          0.08586
+        ],
+        "middle": [
+          0.01218,
+          0.15793,
+          0.08586
+        ],
+        "ring": [
+          0.03298,
+          0.14793,
+          0.08586
+        ],
+        "pinky": [
+          0.05398,
+          0.13793,
+          0.08586
+        ],
+        "thumb": [
+          -0.0608,
+          0.06869,
+          0.08709
+        ]
+      },
+      "min_pad_z_m": 0.08327,
+      "min_pad_bottom_z_m": 0.07407
+    },
+    "open": {
+      "description": "Spread/open hand: fingers fanned about the palm normal (index +8, ring -8, pinky -16), thumb abducted at 0 deg, no flexion.",
+      "gear": null,
+      "ctrl_deg": [
+        8.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -8.0,
+        0.0,
+        0.0,
+        -16.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qpos_deg": [
+        8.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -8.0,
+        0.0,
+        0.0,
+        0.0,
+        -16.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.02331,
+          0.14005,
+          0.08659
+        ],
+        "middle": [
+          0.0122,
+          0.15106,
+          0.08659
+        ],
+        "ring": [
+          0.0473,
+          0.14006,
+          0.08659
+        ],
+        "pinky": [
+          0.08232,
+          0.12708,
+          0.08659
+        ],
+        "thumb": [
+          -0.05677,
+          0.06353,
+          0.08327
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.02429,
+          0.14685,
+          0.08586
+        ],
+        "middle": [
+          0.01218,
+          0.15793,
+          0.08586
+        ],
+        "ring": [
+          0.04823,
+          0.14686,
+          0.08586
+        ],
+        "pinky": [
+          0.08419,
+          0.13369,
+          0.08586
+        ],
+        "thumb": [
+          -0.0608,
+          0.06869,
+          0.08709
+        ]
+      },
+      "min_pad_z_m": 0.08327,
+      "min_pad_bottom_z_m": 0.07407
+    },
+    "pre_grasp_17T": {
+      "description": "Tripod pre-grasp above the 17T gear: pads 37-38 mm from the gear axis, ~20 mm above grasp height, 10 mm radial clearance; ring/pinky splayed (+X) and curled clear.",
+      "gear": "17T",
+      "ctrl_deg": [
+        8.0,
+        5.6,
+        45.1,
+        -25.0,
+        6.5,
+        47.1,
+        -40.0,
+        80.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -117.1,
+        82.9,
+        80.5
+      ],
+      "qpos_deg": [
+        8.0,
+        5.6,
+        45.1,
+        45.1,
+        -25.0,
+        6.5,
+        47.1,
+        47.1,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -117.1,
+        82.9,
+        80.5,
+        80.5
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.02,
+          0.11648,
+          0.04401
+        ],
+        "middle": [
+          0.04401,
+          0.11647,
+          0.04401
+        ],
+        "ring": [
+          0.0334,
+          0.03878,
+          0.05937
+        ],
+        "pinky": [
+          0.0544,
+          0.02878,
+          0.05937
+        ],
+        "thumb": [
+          0.01124,
+          0.05978,
+          0.03932
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.01982,
+          0.11508,
+          0.03725
+        ],
+        "middle": [
+          0.04315,
+          0.11468,
+          0.03739
+        ],
+        "ring": [
+          0.03461,
+          0.04025,
+          0.066
+        ],
+        "pinky": [
+          0.05561,
+          0.03025,
+          0.066
+        ],
+        "thumb": [
+          0.00634,
+          0.0619,
+          0.0447
+        ]
+      },
+      "min_pad_z_m": 0.03932,
+      "min_pad_bottom_z_m": 0.03012,
+      "gear_clearance_mm": {
+        "thumb": 18.06,
+        "index": 21.98,
+        "middle": 21.98
+      },
+      "gear_contact": {
+        "gear": "17T",
+        "center_world_m": [
+          0.012,
+          0.098,
+          0.015
+        ],
+        "rim_top_z_m": 0.02,
+        "note": "clearance = distance(pad sphere centre, gear rim) - pad radius; 0 = tangent, >0 = gap, <0 = overlap (m). Values in gear_clearance_mm. Contact azimuths (world XY, deg): 17T thumb 270 / index 150 / middle 30; 31T thumb 240 / index 150 / middle 30 (thumb approaches from the left, clear of the gear body)."
+      }
+    },
+    "grasp_17T": {
+      "description": "Three-finger (thumb + index + middle) tripod grasp on the 17T gear rim: contact azimuths 270/150/30 deg; ring/pinky splayed (+X) and curled clear.",
+      "gear": "17T",
+      "ctrl_deg": [
+        0.9,
+        32.6,
+        23.7,
+        -19.4,
+        30.5,
+        32.4,
+        -40.0,
+        80.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -115.4,
+        77.2,
+        56.7
+      ],
+      "qpos_deg": [
+        0.9,
+        32.6,
+        23.7,
+        23.7,
+        -19.4,
+        30.5,
+        32.4,
+        32.4,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -115.4,
+        77.2,
+        56.7,
+        56.7
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.01014,
+          0.11086,
+          0.0246
+        ],
+        "middle": [
+          0.03423,
+          0.11082,
+          0.02458
+        ],
+        "ring": [
+          0.0334,
+          0.03878,
+          0.05937
+        ],
+        "pinky": [
+          0.0544,
+          0.02878,
+          0.05937
+        ],
+        "thumb": [
+          0.01115,
+          0.0714,
+          0.02506
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.01017,
+          0.11134,
+          0.01771
+        ],
+        "middle": [
+          0.03376,
+          0.10955,
+          0.01781
+        ],
+        "ring": [
+          0.03461,
+          0.04025,
+          0.066
+        ],
+        "pinky": [
+          0.05561,
+          0.03025,
+          0.066
+        ],
+        "thumb": [
+          0.00739,
+          0.07748,
+          0.02755
+        ]
+      },
+      "min_pad_z_m": 0.02458,
+      "min_pad_bottom_z_m": 0.01586,
+      "gear_clearance_mm": {
+        "thumb": -0.06,
+        "index": 0.05,
+        "middle": 0.09
+      },
+      "gear_contact": {
+        "gear": "17T",
+        "center_world_m": [
+          0.012,
+          0.098,
+          0.015
+        ],
+        "rim_top_z_m": 0.02,
+        "note": "clearance = distance(pad sphere centre, gear rim) - pad radius; 0 = tangent, >0 = gap, <0 = overlap (m). Values in gear_clearance_mm. Contact azimuths (world XY, deg): 17T thumb 270 / index 150 / middle 30; 31T thumb 240 / index 150 / middle 30 (thumb approaches from the left, clear of the gear body)."
+      }
+    },
+    "pre_grasp_31T": {
+      "description": "Wide tripod pre-grasp above the 31T gear: pads ~50 mm from the gear axis, ~20 mm above grasp height; thumb approaches from the left (240 deg), ring/pinky splayed (+X) and curled clear.",
+      "gear": "31T",
+      "ctrl_deg": [
+        16.3,
+        4.9,
+        41.6,
+        -32.4,
+        6.8,
+        39.2,
+        -40.0,
+        80.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -82.4,
+        64.7,
+        87.4
+      ],
+      "qpos_deg": [
+        16.3,
+        4.9,
+        41.6,
+        41.6,
+        -32.4,
+        6.8,
+        39.2,
+        39.2,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -82.4,
+        64.7,
+        87.4,
+        87.4
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.03219,
+          0.11753,
+          0.04608
+        ],
+        "middle": [
+          0.05617,
+          0.11753,
+          0.04609
+        ],
+        "ring": [
+          0.0334,
+          0.03878,
+          0.05937
+        ],
+        "pinky": [
+          0.0544,
+          0.02878,
+          0.05937
+        ],
+        "thumb": [
+          -0.01412,
+          0.04675,
+          0.042
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.03207,
+          0.11705,
+          0.03919
+        ],
+        "middle": [
+          0.05607,
+          0.11742,
+          0.03918
+        ],
+        "ring": [
+          0.03461,
+          0.04025,
+          0.066
+        ],
+        "pinky": [
+          0.05561,
+          0.03025,
+          0.066
+        ],
+        "thumb": [
+          -0.01455,
+          0.04761,
+          0.04952
+        ]
+      },
+      "min_pad_z_m": 0.042,
+      "min_pad_bottom_z_m": 0.0328,
+      "gear_clearance_mm": {
+        "thumb": 20.03,
+        "index": 23.7,
+        "middle": 23.7
+      },
+      "gear_contact": {
+        "gear": "31T",
+        "center_world_m": [
+          0.012,
+          0.092,
+          0.015
+        ],
+        "rim_top_z_m": 0.02,
+        "note": "clearance = distance(pad sphere centre, gear rim) - pad radius; 0 = tangent, >0 = gap, <0 = overlap (m). Values in gear_clearance_mm. Contact azimuths (world XY, deg): 17T thumb 270 / index 150 / middle 30; 31T thumb 240 / index 150 / middle 30 (thumb approaches from the left, clear of the gear body)."
+      }
+    },
+    "grasp_31T": {
+      "description": "Three-finger tripod grasp on the 31T gear rim: contact azimuths thumb 240 / index 150 / middle 30 deg (thumb approaches from the left, clear of the gear body); ring/pinky splayed (+X) and curled clear.",
+      "gear": "31T",
+      "ctrl_deg": [
+        10.3,
+        37.0,
+        15.5,
+        -28.2,
+        34.6,
+        21.1,
+        -40.0,
+        80.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -92.1,
+        75.5,
+        69.4
+      ],
+      "qpos_deg": [
+        10.3,
+        37.0,
+        15.5,
+        15.5,
+        -28.2,
+        34.6,
+        21.1,
+        21.1,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -92.1,
+        75.5,
+        69.4,
+        69.4
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          -0.02235,
+          0.11173,
+          0.02451
+        ],
+        "middle": [
+          0.04627,
+          0.1118,
+          0.02455
+        ],
+        "ring": [
+          0.0334,
+          0.03878,
+          0.05937
+        ],
+        "pinky": [
+          0.0544,
+          0.02878,
+          0.05937
+        ],
+        "thumb": [
+          -0.00861,
+          0.05624,
+          0.02401
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          -0.02272,
+          0.1136,
+          0.01787
+        ],
+        "middle": [
+          0.04666,
+          0.11257,
+          0.0177
+        ],
+        "ring": [
+          0.03461,
+          0.04025,
+          0.066
+        ],
+        "pinky": [
+          0.05561,
+          0.03025,
+          0.066
+        ],
+        "thumb": [
+          -0.01122,
+          0.06129,
+          0.02902
+        ]
+      },
+      "min_pad_z_m": 0.02401,
+      "min_pad_bottom_z_m": 0.01481,
+      "gear_clearance_mm": {
+        "thumb": -0.0,
+        "index": 0.01,
+        "middle": 0.0
+      },
+      "gear_contact": {
+        "gear": "31T",
+        "center_world_m": [
+          0.012,
+          0.092,
+          0.015
+        ],
+        "rim_top_z_m": 0.02,
+        "note": "clearance = distance(pad sphere centre, gear rim) - pad radius; 0 = tangent, >0 = gap, <0 = overlap (m). Values in gear_clearance_mm. Contact azimuths (world XY, deg): 17T thumb 270 / index 150 / middle 30; 31T thumb 240 / index 150 / middle 30 (thumb approaches from the left, clear of the gear body)."
+      }
+    },
+    "pinch": {
+      "description": "Tip-to-tip pinch between thumb and index pads (~0.9 mm pad gap); middle/ring/pinky splayed (+X) and curled clear.",
+      "gear": null,
+      "ctrl_deg": [
+        -9.99,
+        20.02,
+        47.99,
+        -45.0,
+        70.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        -119.17,
+        58.82,
+        40.19
+      ],
+      "qpos_deg": [
+        -9.99,
+        20.02,
+        47.99,
+        47.99,
+        -45.0,
+        70.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -40.0,
+        80.0,
+        100.0,
+        100.0,
+        -119.17,
+        58.82,
+        40.19,
+        40.19
+      ],
+      "ctrl_values_for": "15 position actuators, order actuator_order. Send data.ctrl in RADIANS (deg2rad of ctrl_deg). In craft_hand_sim.xml the ctrlrange metadata is normalised to the degree-like joint ranges (thumb_mcp [-170,0], index_1 [-10,45]); the ORIGINAL source stores [-45,45] verbatim (native rad), so it is numerically non-binding and does NOT cap opposition at 45 deg in MuJoCo. Only a tool that clamps ctrlrange as if it were degrees would cap it at 45 deg.",
+      "pad_world_m": {
+        "index": [
+          0.002,
+          0.10071,
+          0.03004
+        ],
+        "middle": [
+          0.01627,
+          0.05229,
+          0.0568
+        ],
+        "ring": [
+          0.0334,
+          0.03878,
+          0.05937
+        ],
+        "pinky": [
+          0.0544,
+          0.02878,
+          0.05937
+        ],
+        "thumb": [
+          0.00113,
+          0.08261,
+          0.02972
+        ]
+      },
+      "tip_world_m": {
+        "index": [
+          0.00134,
+          0.09711,
+          0.02419
+        ],
+        "middle": [
+          0.01677,
+          0.05282,
+          0.06367
+        ],
+        "ring": [
+          0.03461,
+          0.04025,
+          0.066
+        ],
+        "pinky": [
+          0.05561,
+          0.03025,
+          0.066
+        ],
+        "thumb": [
+          -0.00271,
+          0.08908,
+          0.03063
+        ]
+      },
+      "min_pad_z_m": 0.02972,
+      "min_pad_bottom_z_m": 0.02052,
+      "pinch": {
+        "thumb_index_pad_separation_mm": 18.13,
+        "surface_gap_mm": 0.93
+      }
+    }
+  },
+  "notes": [
+    "ctrl_deg has 15 values in actuator_order; qpos_deg has 20 values in qpos_order (followers = driver).",
+    "grasp_17T / grasp_31T are 3-finger precision (thumb + index + middle) tripods; ring & pinky are tucked out of the way.",
+    "thumb_mcp values of -82..-119 deg are inside the joint's native [-170, 0] range. The source actuator declares ctrlrange [-45, 45] as if degrees; MuJoCo stores that verbatim as native radians, so it is non-binding and the original can also command the full range in pure MuJoCo. The derived XML normalises ctrlrange to the degree-like joint range (thumb_mcp [-170, 0]) so that tooling which clamps against ctrlrange cannot accidentally cap opposition at 45 deg. data.ctrl must be in radians.",
+    "pinch closes thumb and index pads to 0.5 mm nominal surface gap (17.7 mm centre distance).",
+    "For pure position control, set data.ctrl to ctrl_deg and step until convergence; alternatively set qpos_deg directly."
+  ]
+}

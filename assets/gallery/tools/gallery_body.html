@@ -1,0 +1,445 @@
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">B</span>BIONIC HAND LAB <small>/ ASSET CURATION</small></a>
+  <nav aria-label="Project documents">
+    <a href="../manifest.json">manifest.json</a>
+    <a href="../LICENSES.md">licenses</a>
+    <a href="../../docs/ASSET_SELECTION_REPORT.md">selection report</a>
+  </nav>
+</header>
+
+<div class="subnav" id="subnav" aria-label="Section navigation">
+  <a href="#selected">01 · Selected</a>
+  <a href="#candidates">02 · Candidates</a>
+  <a href="#hand">03 · Hand</a>
+  <a href="#gears">04 · Gears</a>
+  <a href="#provenance">05 · Provenance</a>
+  <span class="spacer"></span>
+  <span class="date">DOWNLOADED 2026-12-25 · CC0-1.0</span>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Task-1 · Asset scouting · Poly Haven × CRAFT Hand × parametric gears</p>
+      <h1>The workcell,<em>sourced in the open.</em></h1>
+      <p class="lede">Eight CC0 assets and a five-finger MIT hand — curated for a <strong>modern precision lab</strong>. Every file was fetched from its publisher at 1k, checked against the API manifest, and rendered locally so you can see exactly what ships. <strong>No stock photos, no dead links, no missing textures.</strong></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#selected">Explore the selected assets <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#candidates">See what was rejected</a>
+      </div>
+    </div>
+    <aside class="receipt" aria-label="Download receipt">
+      <div class="receipt-head"><span class="t">Download receipt</span><span class="d">2026-12-25</span></div>
+      <table>
+        <tr><td>Workcell models</td><td>6 × glTF 1k</td></tr>
+        <tr><td>Environment HDRI</td><td>1 × .hdr 1k</td></tr>
+        <tr><td>PBR metal texture</td><td>5 maps · 1k</td></tr>
+        <tr><td>Payload</td><td>{{TOTAL_FILES}} files · {{TOTAL_MB}} MB</td></tr>
+        <tr><td>MD5 vs Poly Haven API</td><td class="ok">36 / 36 ✓</td></tr>
+        <tr><td>SHA-256 recorded</td><td class="ok">36 / 36</td></tr>
+        <tr><td>glTF URI validation</td><td class="ok">6 / 6 pass</td></tr>
+        <tr><td>License</td><td>CC0-1.0</td></tr>
+      </table>
+      <p class="receipt-foot">Poly Haven public API → dl.polyhaven.org · 1k variants only. CRAFT Hand (MIT) is preserved separately under <span class="mono">assets/hand/</span>.</p>
+    </aside>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ 01 SELECTED ============ -->
+<section class="sec" id="selected">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">01 — Selected downloads</p>
+        <h2>Eight assets. <em>One coherent lab.</em></h2>
+      </div>
+      <p>Poly Haven 1k payloads, downloaded 2026-12-25. A bright wind-tunnel workshop HDRI sets the light; a red tool chest, bench vice, two hand tools and a parts crate dress the workcell; a worn diamond-plate steel set grounds the bench. <strong>Actual renders below come from the downloaded glTF files</strong> — not marketing images.</p>
+    </div>
+
+    <!-- HDRI -->
+    <article class="feature reveal">
+      <div class="feature-img">
+        <img src="hdri_aerodynamics_workshop_equirect.png" alt="Tone-mapped equirectangular view of the Aerodynamics Workshop HDRI: a bright industrial lab with red epoxy floor, white walls, large windows and a wind tunnel" data-zoom="hdri_aerodynamics_workshop_equirect.png" data-caption="Aerodynamics Workshop — tone-mapped locally from the downloaded 1k .hdr (1024 × 512 equirectangular, exposure 0.5, ACES-style filmic curve). This is the actual image data, not the CDN preview." loading="lazy">
+        <span class="badge badge-render"><i></i>Actual .hdr · tone-mapped locally</span>
+        <div class="cap"><span>1024 × 512 equirectangular · Radiance RGBE</span><span>Click to enlarge ⤢</span></div>
+      </div>
+      <div class="feature-info">
+        <div class="tagrow"><span class="chip">HDRI · 1k</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">1 file · 1,488,808 B</span></div>
+        <h3>Aerodynamics Workshop</h3>
+        <p class="by">Oliksiy Yakovlyev · Poly Haven · published 2018-11-19</p>
+        <p>Chosen from 10 HDRI candidates for a reason: it is the only one that reads as a <b>working, modern, clean lab</b> — a wind-tunnel rig, curved steel ceiling with fluorescent fill, white walls, warm daylight through windows, and a red epoxy floor that ties directly into the selected red tool chest and crate.</p>
+        <ul class="whylist">
+          <li><b>Lighting story:</b> warm key from the windows (camera right/front) + cool fluorescent fill — clean reflections on satin metal, soft readable shadows.</li>
+          <li><b>Palette:</b> red floor bounce, white/steel walls, yellow equipment accents — complements graphite + titanium + orange in the hand/gears.</li>
+          <li><b>Context:</b> machinery and workbenches already in frame; stronger lab identity than a white studio, less chaotic than the heavy machine halls.</li>
+        </ul>
+        <dl class="factgrid">
+          <div><dt>Resolution</dt><dd>1024 × 512 · 1k</dd></div>
+          <div><dt>Format</dt><dd>Radiance .hdr</dd></div>
+          <div><dt>Published</dt><dd>2018-11-19</dd></div>
+          <div><dt>Source</dt><dd>a/aerodynamics_workshop</dd></div>
+        </dl>
+        <div class="card-links">
+          <a href="https://polyhaven.com/a/aerodynamics_workshop" target="_blank" rel="noopener">Source page ↗</a>
+          <button type="button" data-zoom="hdri_aerodynamics_workshop_equirect.png" data-caption="Aerodynamics Workshop — actual 1k .hdr tone-mapped locally.">Actual HDRI</button>
+          <button type="button" data-zoom="candidates_hdri/aerodynamics_workshop.png" data-caption="Aerodynamics Workshop — official Poly Haven preview with material spheres (curation reference only).">Official preview</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- models -->
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Workcell models — 1k glTF</h3>
+        <span class="note">Rendered from the downloaded glTF · 1000 × 720 · click any image to enlarge</span>
+      </div>
+      <div class="grid">
+{{MODEL_CARDS}}
+      </div>
+    </div>
+
+    <!-- texture -->
+    <article class="tex-feature reveal" id="asset-metal_plate">
+      <div>
+        <div class="tex-img" data-zoom="texture_metal_plate_maps.png" data-caption="metal_plate — the 5 downloaded 1k PBR maps (diffuse, OpenGL normal, roughness, metalness, AO), decoded directly from the JPG files.">
+          <img src="texture_metal_plate_maps.png" alt="metal_plate PBR maps: diffuse, normal, roughness, metalness and ambient occlusion tiles decoded from the downloaded JPGs" loading="lazy">
+          <span class="badge badge-render"><i></i>Decoded from the 5 downloaded JPGs</span>
+        </div>
+        <div class="block-head" style="margin:16px 0 0">
+          <span class="note">1024 × 1024 each · tileable · JPG · 5 maps</span>
+          <button class="mono tiny" type="button" style="background:none;border:0;border-bottom:1px solid var(--line2);color:var(--muted);cursor:pointer;padding:2px 0" data-zoom="previews/metal_plate.png" data-caption="Metal Plate — official Poly Haven preview with material sphere (curation reference only).">See official material preview ↗</button>
+        </div>
+      </div>
+      <div class="feature-info">
+        <div class="tagrow"><span class="chip">PBR texture · 1k</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 3,688,481 B</span></div>
+        <h3>Metal Plate</h3>
+        <p class="by">Rob Tuytel · Poly Haven · published 2018-06-20</p>
+        <p>Worn diamond-plate steel: dark, oily highlights, chipped green paint and rust. Selected out of three metal texture candidates as the darkest and most unmistakably industrial surface — good for the workbench base, floor inlay or platform trim.</p>
+        <div class="callout"><b>Honest limitation:</b> Poly Haven's metal category has <b>no clean brushed / machined metal set</b> (searched the full 878-texture catalogue). This is dark <i>worn diamond plate</i>, not a pristine brushed finish. Keep it on background surfaces; precision machine parts use the procedural satin-titanium / graphite materials authored for the hand and gears.</div>
+        <dl class="factgrid">
+          <div><dt>Maps</dt><dd>diff · nor_gl · rough · metal · ao</dd></div>
+          <div><dt>Normal</dt><dd>OpenGL (+Y) tangent space</dd></div>
+          <div><dt>Color space</dt><dd>diff sRGB; rest linear</dd></div>
+          <div><dt>Published</dt><dd>2018-06-20</dd></div>
+        </dl>
+        <div class="card-links">
+          <a href="https://polyhaven.com/a/metal_plate" target="_blank" rel="noopener">Source page ↗</a>
+          <button type="button" data-zoom="texture_metal_plate_maps.png" data-caption="metal_plate — actual map sheet decoded from the downloaded JPGs.">PBR maps</button>
+          <button type="button" data-zoom="candidates_textures/metal_plate.png" data-caption="Metal Plate — official Poly Haven preview sphere (curation reference only).">Official preview</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 02 CANDIDATES ============ -->
+<section class="sec" id="candidates" style="background:linear-gradient(180deg,var(--bg2),var(--bg))">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">02 — Candidate comparison</p>
+        <h2>What we looked at,<br><em>and why it lost.</em></h2>
+      </div>
+      <p>Eleven Poly Haven props, ten HDRIs and three metal textures were reviewed from local previews before any payload was fetched. Only the six models, one HDRI and one texture below were downloaded — <strong>the rejected candidates cost zero bandwidth</strong> and are documented, not discarded silently.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Models — 11 reviewed, 6 downloaded</h3>
+        <span class="note">Contact sheet · local thumbnails · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="models_candidates_contact.png" data-caption="Model candidate pool — 11 Poly Haven props reviewed; selected items highlighted. Rejected items were not downloaded.">
+        <img src="models_candidates_contact.png" alt="Contact sheet of 11 Poly Haven model candidates; six selected items highlighted with orange borders" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <div class="scroll-x">
+        <table class="data">
+          <thead><tr><th>Prop / Poly Haven id</th><th>Author</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody>
+{{CANDIDATE_TABLE}}
+          </tbody>
+        </table>
+      </div>
+      <p class="mono tiny" style="color:var(--dim);margin:12px 0 0">Pre-existing raw candidate sheet also kept at <a href="candidates_polyhaven_contact.png" target="_blank">candidates_polyhaven_contact.png</a> · 11 originals in <a href="candidates_polyhaven/" target="_blank">candidates_polyhaven/</a>.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>HDRI — 10 reviewed, 1 downloaded</h3>
+        <span class="note">Contact sheet · local previews · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="hdri_candidates_contact.png" data-caption="HDRI candidates — 10 Poly Haven 1k environments evaluated for a modern precision lab; aerodynamics_workshop selected.">
+        <img src="hdri_candidates_contact.png" alt="Contact sheet of ten HDRI candidates with aerodynamics_workshop highlighted as selected" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);max-width:92ch;margin:0">Runner-up: <b style="color:var(--ink)">Machine Shop 02</b> (spacious, clean machine hall) — kept as fallback, not downloaded. Rejected: <i>Empty Workshop</i> (rustic brick shed), the other machine halls/foundry (heavy industrial, darker), <i>University Workshop</i> (wood-dominated carpentry), and the white/green studios (no lab identity or period look). All ten were inspected at 640 × 400 before selection.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Texture — 3 reviewed, 1 downloaded</h3>
+        <span class="note">Contact sheet · local previews · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="texture_candidates_contact.png" data-caption="Texture candidates — metal_plate, metal_plate_02 and blue_metal_plate; metal_plate selected as the darkest industrial metal.">
+        <img src="texture_candidates_contact.png" alt="Contact sheet of three metal texture candidates on preview spheres with metal_plate highlighted as selected" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);max-width:92ch;margin:0"><b style="color:var(--ink)">Metal Plate 02</b> is heavily rusted/corroded sheet; <b style="color:var(--ink)">Blue Metal Plate</b> is scratched <i>painted</i> blue steel, not a dark metal. Neither fits a graphite/steel/orange precision-lab palette as well as the dark diamond plate. No clean brushed-metal set exists in the category — accepted as a documented limitation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 HAND ============ -->
+<section class="sec" id="hand">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">03 — Hand selection</p>
+        <h2>Five fingers,<br><em>MIT, and a real MJCF.</em></h2>
+      </div>
+      <p>Five open-source anthropomorphic hands were checked against primary sources (GitHub files at pinned commits, paper and OSF records) on 2026-12-25. The brief's shorthand on two candidates did not survive verification — both corrections are recorded below. <strong>CRAFT Hand is the only candidate that is five-fingered, fully articulated, MIT-licensed with a ready MuJoCo model, and in scope for a lightweight lab hand.</strong></p>
+    </div>
+
+    <div class="hand-hero reveal">
+      <div class="hand-pick">
+        <div class="k">Selected · anthropomorphic dexterous hand</div>
+        <h3>CRAFT Hand</h3>
+        <p>Five-finger tendon-driven hand from a UC Irvine + University of Illinois Urbana-Champaign collaboration: rigid PLA links with soft TPU joints, motors behind the wrist driving tendons. The project provides an MJCF with meshes (20 STL parts) ready to load in MuJoCo, and an MIT Python API for position/velocity/current control and calibration.</p>
+        <div class="pills"><span class="pill">5 fingers</span><span class="pill">20 finger joints</span><span class="pill">15 actuators + 5 coupled</span><span class="pill">MIT</span><span class="pill">MJCF + 20 STLs</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Local: <span class="mono" style="color:var(--accent2)">assets/hand/CRAFT-hand-MJCF/</span> @ <span class="mono">473ea3ef6158</span> (2026-06-04) · MIT © 2026 Leo Lin preserved in <span class="mono">LICENSE</span>. Hand task owns the mechanical audit and collision proxies.</p>
+        <div class="card-links" style="border-top-color:rgba(255,255,255,.14)">
+          <a href="https://github.com/craft-hand/CRAFT-hand-MJCF" target="_blank" rel="noopener">CRAFT-hand-MJCF ↗</a>
+          <a href="https://github.com/craft-hand/CRAFT-Hand_API" target="_blank" rel="noopener">CRAFT-Hand_API ↗</a>
+          <a href="https://ics.uci.edu/2026/09/21/uc-irvine-researchers-develop-open-source-3d-printed-robotic-hand-with-human-like-dexterity/" target="_blank" rel="noopener">UC Irvine announcement ↗</a>
+        </div>
+      </div>
+      <dl class="hand-facts">
+        <div><dt>Verified fingers</dt><dd>5<small>thumb, index, middle, ring, pinky — 4 joints each in the MJCF</small></dd></div>
+        <div><dt>Joints in MJCF</dt><dd>20<small>15 position actuators + 5 equality-coupled distal joints</small></dd></div>
+        <div><dt>License</dt><dd>MIT<small>both MJCF and API repositories; root LICENSE © 2026 Leo Lin</small></dd></div>
+        <div><dt>Simulation ready</dt><dd>MuJoCo<small>craft_hand.xml + 20 STL meshes, loaded by the hand task</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="scroll-x reveal">
+      <table class="data">
+        <thead><tr><th>Candidate</th><th>Fingers · DoF</th><th>License verification (2026-12-25)</th><th>Fit / verdict</th></tr></thead>
+        <tbody>
+          <tr class="is-sel">
+            <td><a href="https://github.com/craft-hand/CRAFT-hand-MJCF" target="_blank" rel="noopener">CRAFT Hand ↗</a><div class="mono tiny">craft-hand/CRAFT-hand-MJCF · CRAFT-Hand_API</div></td>
+            <td><b>5 fingers</b> · 20 joints<div class="mono tiny">15 active + 5 coupled passive</div></td>
+            <td><span class="v v-sel">MIT — verified</span><div class="tiny" style="margin-top:5px">MJCF LICENSE: MIT © 2026 Leo Lin; API LICENSE: MIT. Pinned 473ea3ef6158 / ae6e05583af8.</div></td>
+            <td><b style="color:#fff">Selected.</b> Anthropomorphic five-finger, 15 active DoF, soft joints, MIT MJCF + meshes ready for MuJoCo; matches lab scale, dexterity target and open-source story.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/leap-hand/LEAP_Hand_API" target="_blank" rel="noopener">LEAP Hand ↗</a><div class="mono tiny">CMU · leap-hand/LEAP_Hand_API @ b0d00c881d01</div></td>
+            <td>4 fingers · 16 DoF</td>
+            <td><span class="v v-rej">Non-commercial / inconsistent</span><div class="tiny" style="margin-top:5px">README: "Code: MIT; CAD: CC BY-NC-SA". Root LICENSE file: <b>CC BY-NC 4.0</b>. Unresolved conflict; non-commercial terms.</div></td>
+            <td><b>Rejected.</b> Only four fingers; licence conflict and non-commercial restriction rule out a clean open lab asset. <span class="mono tiny">(Brief said "MIT" — corrected.)</span></td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/pollen-robotics/AmazingHand" target="_blank" rel="noopener">Pollen Robotics AmazingHand ↗</a><div class="mono tiny">pollen-robotics/AmazingHand @ 3e8241074df3</div></td>
+            <td>4 fingers · 8 DoF<div class="mono tiny">2 phalanges per finger</div></td>
+            <td><span class="v v-rej">Apache-2.0 + CC BY 4.0</span><div class="tiny" style="margin-top:5px">Code Apache-2.0; mechanical design CC BY 4.0. Permissive, but attribution + separate terms for CAD.</div></td>
+            <td><b>Rejected.</b> Four fingers, two phalanges and 8 DoF — an expressive low-cost hand, not the five-finger dexterous morphology this lab needs.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9041201/" target="_blank" rel="noopener">HRI Hand ↗</a><div class="mono tiny">HardwareX 2020 · OSF DOI 10.17605/OSF.IO/SFPB2</div></td>
+            <td>5 fingers · 15 DoF<div class="mono tiny">6 linear motors · underactuated</div></td>
+            <td><span class="v v-rej">MIT</span><div class="tiny" style="margin-top:5px">Paper, OSF project and GitHub firmware/ROS repos (`hj26-park/...`) all MIT.</div></td>
+            <td><b>Rejected.</b> Five fingers, but underactuated four-bar coupling with only 6 motors; URDF/ROS only (no MuJoCo model); 570 g; lower dexterity and more integration work.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand" target="_blank" rel="noopener">Shadow Dexterous Hand ↗</a><div class="mono tiny">Shadow Robot Company · Menagerie E3M5 / sr_common</div></td>
+            <td>5 fingers · 24 joints<div class="mono tiny">Menagerie E3M5 table</div></td>
+            <td><span class="v v-rej">Mixed · proprietary hardware</span><div class="tiny" style="margin-top:5px">Menagerie MJCF <b>Apache-2.0</b>; `sr_common` URDF <b>BSD-3-Clause</b>; ROS drivers <b>GPL-2.0</b>; hardware/design not open.</div></td>
+            <td><b>Rejected.</b> Commercial hardware, multi-licence stack and 24-joint scope; overkill and not an open hardware design. <span class="mono tiny">(Brief said "license restrictions" — MJCF itself is permissive; see note.)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="claimbox reveal">
+      <h4>Claim checks — what verification changed</h4>
+      <ul>
+        <li><b>CRAFT Hand is genuinely five-fingered and MIT.</b> Local <code>craft_hand.xml</code> contains 20 named finger joints (index/middle/ring/pinky/thumb, 4 each), 15 position actuators and 5 equality constraints coupling the distal joint of each finger/thumb — matching the "15 active + 5 coupled passive" brief. GitHub reports MIT for both <code>CRAFT-hand-MJCF</code> and <code>CRAFT-Hand_API</code>; the local LICENSE (© 2026 Leo Lin) is preserved.</li>
+        <li><b>LEAP Hand is not cleanly MIT.</b> The brief described LEAP as MIT; its README does say "Code: MIT License", but the repository root <code>LICENSE</code> is <b>CC BY-NC 4.0</b> and the README calls the CAD CC BY-NC-SA. Until upstream resolves this, it is unusable as an unencumbered lab asset.</li>
+        <li><b>Shadow Hand's simulation model is permissively licensed.</b> The brief said "license restrictions"; the MuJoCo Menagerie <code>shadow_hand</code> MJCF is Apache-2.0 and <code>sr_common</code> is BSD-3-Clause. Restrictions come from the commercial hardware, the GPL-2.0 ROS packages and the non-open design — not a blanket ban on the MJCF. Rejected on hardware openness, mixed terms and scope.</li>
+        <li><b>HRI Hand and AmazingHand are genuinely open</b> (MIT; Apache-2.0 + CC BY 4.0) — they lose on morphology/DoF (4 fingers; 6-motor underactuation; no ready MuJoCo model), not on licence.</li>
+      </ul>
+      <p class="mono tiny" style="color:var(--dim);margin:14px 0 0">Evidence snapshots: <span style="color:var(--muted)">_research/research_raw/</span> · commit SHAs pinned 2026-12-25 · full matrix in <a href="../../docs/ASSET_SELECTION_REPORT.md">docs/ASSET_SELECTION_REPORT.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 GEARS ============ -->
+<section class="sec" id="gears" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">04 — Gear sourcing outcome</p>
+        <h2>No ready pair.<br><em>So we generate it.</em></h2>
+      </div>
+      <p>We searched for a ready-made, openly licensed <strong>17T / 31T module-2 precision involute pair</strong> matching the lab's exact bore, hub, backlash and collision-output requirements. Nothing suitable surfaced — the gear-cad task therefore owns a parametric CAD generator (<span class="mono">tools/generate_gears.py</span> → <span class="mono">assets/gears/</span>) rather than a third-party download.</p>
+    </div>
+
+    <div class="gear-grid">
+      <div class="panel reveal">
+        <h3>Search log &amp; findings</h3>
+        <ul class="searchlog">
+          <li><span class="q">Query · "module 2 spur gear 17 teeth 31 teeth 20 degree involute pair CAD download"</span><span class="no">No open-licensed exact pair.</span> Results were stock catalog pages, a generic parametric generator and unrelated parts.</li>
+          <li><span class="q">KHK stock gears · SS2-17 / SS2-31</span><b>SS2-17 is real</b> (module 2, 17T, 20°, S45C, JIS N8) — a commercial catalog part, not a redistributable CAD pair. The SS2-31 catalog page returned <b>HTTP 410</b> and could not be confirmed. KHK CAD is delivered through PARTcommunity, whose <a href="https://www.cadenas.de/terms-of-use-3d-cad-models" target="_blank" rel="noopener">Terms of Use §8</a> prohibit copies and passing data to third parties.</li>
+          <li><span class="q">Parametric generators · FreeCAD InvoluteGearFeature (LGPL-2.1), iplayfast/GearWorkBench (LGPL-2.1), GrabCAD generator</span><span class="no">Generators, not a ready pair.</span> FreeCAD's feature and GearWorkBench are parametric tools (not fixed assets); the GrabCAD generator is account-gated and carries no clear open licence for redistribution. Reviewed as prior art only — no code copied.</li>
+          <li><span class="q">Spec mismatch even where stock gears exist</span>Stock gears do not provide our combination of 10 mm face, 5.2 / 6.2 mm bores, keyway/flat, hubs, bevels, lightening spokes, ~0.04 mm backlash per flank, and convex per-tooth collision pieces for MuJoCo.</li>
+        </ul>
+        <p class="gear-note">Evidence is web-search based (2026-12-25), not an exhaustive audit of every CAD library. Links: <a href="https://catalog.khkgears.us/printitem/spur-gears/spur-gears-ss/ss2-17" target="_blank" rel="noopener">KHK SS2-17</a> · <a href="https://www.khkgears.co.jp/khk_products/stock_gears_cad_download/" target="_blank" rel="noopener">KHK CAD data</a> · <a href="https://www.cadenas.de/terms-of-use-3d-cad-models" target="_blank" rel="noopener">PARTcommunity terms</a> · <a href="https://github.com/iplayfast/GearWorkBench" target="_blank" rel="noopener">GearWorkBench</a> · <a href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/InvoluteGearFeature.py" target="_blank" rel="noopener">FreeCAD InvoluteGearFeature</a>.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Parametric path — what it guarantees</h3>
+        <p>Generating the pair in-repo gives exact control over tooth phase, centre distance and contact ratio, keeps the project free of third-party CAD terms, and produces simulation-ready outputs in one deterministic build.</p>
+        <dl class="gear-spec">
+          <div><dt>Teeth</dt><dd>17T drive · 31T driven</dd></div>
+          <div><dt>Module / PA</dt><dd>2.0 mm · 20°</dd></div>
+          <div><dt>Centre distance</dt><dd>48.0 mm</dd></div>
+          <div><dt>Face width</dt><dd>10 mm</dd></div>
+          <div><dt>Bores</dt><dd>5.2 mm / 6.2 mm</dd></div>
+          <div><dt>Backlash</dt><dd>~0.04 mm per flank</dd></div>
+          <div><dt>Outputs</dt><dd>STL · GLB · spec JSON</dd></div>
+          <div><dt>Collision</dt><dd>per-tooth convex pieces</dd></div>
+        </dl>
+        <p style="font-size:12.5px;color:var(--dim)">Owned by gear-cad (task-2): <span class="mono">tools/generate_gears.py</span>, <span class="mono">assets/gears/</span>, <span class="mono">docs/GEAR_GEOMETRY_AUDIT.md</span>, <span class="mono">docs/GEAR_COLLISION_DESIGN.md</span>. No third-party gear geometry or code is incorporated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 PROVENANCE ============ -->
+<section class="sec" id="provenance">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">05 — Provenance &amp; integrity</p>
+        <h2>Every byte,<br><em>accounted for.</em></h2>
+      </div>
+      <p>Downloads ran through the Poly Haven public API on 2026-12-25 (Asia/Shanghai). Every file's <strong>MD5 matched the API manifest</strong>; every file's <strong>SHA-256 is recorded</strong>; every glTF opens with all referenced URIs present. The machine-readable record is <a href="../manifest.json">assets/manifest.json</a>; licence details are in <a href="../LICENSES.md">assets/LICENSES.md</a>.</p>
+    </div>
+
+    <div class="integrity-grid reveal">
+      <div class="stat"><div class="l">Payload</div><div class="n">{{TOTAL_MB}}<em>MB</em></div><p>{{TOTAL_FILES}} files across 8 assets · all 1k · well under the ~120 MB budget.</p></div>
+      <div class="stat"><div class="l">Checksums</div><div class="n">36<em>/36</em></div><p>MD5 matched Poly Haven's API for every file; SHA-256 recorded per file in the manifest.</p></div>
+      <div class="stat"><div class="l">glTF validation</div><div class="n">6<em>/6</em></div><p>All buffer and texture URIs resolve; 1 material + 3 images per model; 59,882 triangles across six models.</p></div>
+      <div class="stat"><div class="l">Rights</div><div class="n">CC0<em>1.0</em></div><p>Public-domain dedication on all 8 Poly Haven assets. CRAFT Hand MIT licence preserved separately.</p></div>
+    </div>
+
+    <div class="prov-cols">
+      <div class="prov-card reveal">
+        <h4>How the visuals were made</h4>
+        <ul>
+          <li><b>Actual glTF renders</b> — <code>assets/gallery/tools/render_gltf.py</code>, a small NumPy software rasterizer: loads the downloaded glTF with trimesh, transforms geometry into world space, applies the vertex normals + UVs + diffuse texture, directional key/fill shading, z-buffer, 1000 × 720 PNG. <b>No normal or ARM maps are used in these previews</b> — they are diffuse-textured geometry previews, not full PBR beauty renders.</li>
+          <li><b>HDRI tone-map</b> — the downloaded 1k .hdr was read as float32 with OpenCV, exposure 0.5, ACES-style filmic curve and sRGB gamma → <code>hdri_aerodynamics_workshop_equirect.png</code>. This is the real HDR data, not the CDN preview.</li>
+          <li><b>PBR map sheet</b> — the five downloaded JPGs decoded and labelled; <code>texture_metal_plate_maps.png</code>.</li>
+          <li><b>Contact sheets</b> — Pillow layouts of local previews (candidate comparisons) and actual renders (models). Poly Haven CDN previews are used only for identification (see LICENSES §3).</li>
+        </ul>
+      </div>
+      <div class="prov-card reveal">
+        <h4>Runtime notes at a glance</h4>
+        <ul>
+          <li><b>glTF layout:</b> keep each <code>models/&lt;id&gt;/</code> directory intact — <code>&lt;id&gt;_1k.gltf</code>, <code>&lt;id&gt;.bin</code>, <code>textures/*.jpg</code> with relative URIs. Serve the directory for three.js/GLTFLoader.</li>
+          <li><b>Units:</b> metres, Y-up; world bounds recorded per model (tool chest 0.685 × 0.652 × 0.407 m; vice 0.200 × 0.285 × 0.396 m; wrench 0.068 × 0.254 × 0.031 m; screwdriver 0.030 × 0.261 × 0.030 m; crate 0.481 × 0.266 × 0.265 m; toolbox 0.400 × 0.305 × 0.271 m).</li>
+          <li><b>MuJoCo:</b> does not load .gltf directly — convert visuals to OBJ/STL/GLB/MJCF or reserve glTF for web. Use simplified convex/capsule collision; never the 21.7k-tri crate lattice.</li>
+          <li><b>HDRI:</b> environment/IBL light probe and look reference; MuJoCo's renderer does not consume .hdr directly. Warm key camera-right/front, cool ceiling fill, red floor bounce. 1k is soft for hero backplates — 2k/4k remain available upstream.</li>
+          <li><b>Texture:</b> diff sRGB; nor_gl is OpenGL +Y; rough/metal/AO linear. No packed ARM downloaded for this texture — combine channels. Worn diamond plate for background surfaces only.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prov-card reveal" style="margin-bottom:6px">
+      <h4>Provenance files &amp; reproduction</h4>
+      <ul style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));display:grid;gap:7px">
+        <li><code>assets/polyhaven/provenance/api/</code> — raw Poly Haven <code>info_{id}.json</code> + <code>files_{id}.json</code> for all 8 selected assets</li>
+        <li><code>assets/polyhaven/provenance/download_log.json</code> — 36 entries: local path, URL, bytes, MD5 check, SHA-256</li>
+        <li><code>assets/polyhaven/provenance/gltf_validation.json</code> — URI + triangle validation for 6 glTFs</li>
+        <li><code>assets/polyhaven/provenance/model_bounds.json</code> — world-space bounds from trimesh</li>
+        <li><code>assets/gallery/tools/</code> — renderer, gallery image/sheet builders, candidate sheet, manifest builder</li>
+        <li><code>_research/research_raw/</code> — pinned README / LICENSE snapshots for the hand candidates</li>
+      </ul>
+      <p style="margin-top:12px;font-size:12px;color:var(--dim)">Download date: <b style="color:var(--muted)">2026-12-25</b> · API: <span class="mono">api.polyhaven.com/files/{id}</span> · source site: <a href="https://polyhaven.com" target="_blank" rel="noopener">polyhaven.com</a> · license page: <a href="https://polyhaven.com/license" target="_blank" rel="noopener">polyhaven.com/license</a> · public API archived snapshots included above.</p>
+    </div>
+
+    <details class="checks">
+      <summary>
+        <span class="left"><span class="plus">+</span><span><b>SHA-256 checksum explorer</b> — all {{TOTAL_FILES}} downloaded files</span></span>
+        <span class="meta">full SHA-256 · bytes · MD5 ✓ vs API</span>
+      </summary>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Asset</th><th>Local path (under assets/polyhaven/)</th><th>Bytes</th><th>SHA-256</th><th>MD5 ✓</th></tr></thead>
+          <tbody>
+{{CHECKSUM_TABLE}}
+          </tbody>
+        </table>
+      </div>
+      <div class="foot">Source URLs for every row are in assets/manifest.json → assets[*].files[*].download_url · MD5 compared against the Poly Haven files API · SHA-256 computed locally 2026-12-25.</div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="#top"><span class="mark">B</span>BIONIC HAND LAB <small>/ ASSET CURATION</small></a>
+      <p>Task-1 deliverable by asset-scout. Visual gallery for the open-source Bionic Hand Lab workcell: Poly Haven CC0 workshop assets, CRAFT Hand (MIT) and the parametric 17T/31T gear drive. Preview thumbnails remain Poly Haven website content — curation use only. Assets downloaded 2026-12-25.</p>
+    </div>
+    <div class="foot-links">
+      <a href="../manifest.json">Manifest</a>
+      <a href="../LICENSES.md">Licenses</a>
+      <a href="../../docs/ASSET_SELECTION_REPORT.md">Report</a>
+      <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven CC0 ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="" alt="">
+    <div class="cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Lightbox
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  function openLb(src,cap){ lbImg.src=src; lbImg.alt=cap||''; lbCap.textContent=cap||''; lb.classList.add('open'); document.body.classList.add('lb-open'); }
+  function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lb-open'); }
+  document.querySelectorAll('[data-zoom]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); openLb(el.getAttribute('data-zoom'), el.getAttribute('data-caption')); });
+  });
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+
+  // Reveal on scroll
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){ items.forEach(function(el){el.classList.add('in');}); }
+  else {
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // Scroll-spy for subnav
+  var links=Array.prototype.slice.call(document.querySelectorAll('.subnav a[href^="#"]'));
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y=window.scrollY+120, best=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) best=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===best); });
+  }
+  window.addEventListener('scroll',spy,{passive:true}); spy();
+})();
+</script>

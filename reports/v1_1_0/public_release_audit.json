@@ -1,0 +1,163 @@
+{
+ "generated_at": null,
+ "staged": {
+  "files": 939,
+  "total_mb": 330.6,
+  "largest": [
+   {
+    "file": "docs/media/p3-animation-v1.1.0.mp4",
+    "mb": 42.94
+   },
+   {
+    "file": "docs/media/p3-animation-demo.mp4",
+    "mb": 19.18
+   },
+   {
+    "file": "docs/media/v1_1_0_demo.gif",
+    "mb": 11.07
+   },
+   {
+    "file": "assets/hand/CRAFT-hand-MJCF/meshes/base.stl",
+    "mb": 8.49
+   },
+   {
+    "file": "assets/hand/web/hand_rig.glb",
+    "mb": 8.21
+   },
+   {
+    "file": "assets/hand/web/hand_rest.glb",
+    "mb": 8.21
+   },
+   {
+    "file": "assets/hand/web/hand_rest_mounted.glb",
+    "mb": 8.21
+   },
+   {
+    "file": "docs/media/p2-demo.mp4",
+    "mb": 5.62
+   },
+   {
+    "file": "docs/media/bionic-hand-lab-demo.mp4",
+    "mb": 5.19
+   },
+   {
+    "file": "docs/media/p15-demo.mp4",
+    "mb": 4.73
+   },
+   {
+    "file": "assets/hand/web/parts/base.glb",
+    "mb": 4.07
+   },
+   {
+    "file": "assets/gears/gear_z31.stl",
+    "mb": 1.9
+   }
+  ],
+  "over_100mb": []
+ },
+ "secret_scan": {
+  "text_files_scanned": 547,
+  "patterns": {
+   "github_token": 0,
+   "aws_access_key": 0,
+   "private_key_block": 0,
+   "secret_assignment": 0,
+   "user_home_path": 0,
+   "repo_abs_path": 0,
+   "ssh_private_meta": 0,
+   "db_url": 0,
+   "emails": 0
+  },
+  "findings": {},
+  "emails": {
+   "evangel2022@163.com": 104
+  },
+  "other_emails": {},
+  "self_reference_notes": "scanner pattern files excluded from scan"
+ },
+ "forbidden_staged": [],
+ "readme_links": {
+  "README.md": {
+   "total_local": 90,
+   "broken": []
+  },
+  "README.zh-CN.md": {
+   "total_local": 85,
+   "broken": []
+  }
+ },
+ "gitignore_checks": {
+  "captures/": true,
+  "web/screenshots/": true,
+  "release/Bionic-Hand-Lab-v1.1.0/": true,
+  "release/Bionic-Hand-Lab-v1.1.0.zip": true,
+  "release/Bionic-Hand-Lab-v0.3.0-p2/": true,
+  "reports/p3_animation/release/": true,
+  "reports/p3_continuation/release/": true,
+  "reports/v1_1_0/video/p3-animation-v1.1.0.mp4": true,
+  "assets/hand/CRAFT-hand-MJCF/.git/": true,
+  "web/node_modules/": true,
+  ".venv/": true
+ },
+ "licences": {
+  "LICENSE": {
+   "exists": true,
+   "bytes": 11358
+  },
+  "NOTICE": {
+   "exists": true,
+   "bytes": 1965
+  },
+  "docs/LICENSE": {
+   "exists": true,
+   "bytes": 497
+  },
+  "docs/THIRD_PARTY_LICENSES.md": {
+   "exists": true,
+   "bytes": 3138
+  },
+  "assets/LICENSES.md": {
+   "exists": true,
+   "bytes": 14067
+  },
+  "assets/hand/CRAFT-hand-MJCF/LICENSE": {
+   "exists": true,
+   "bytes": 1085
+  },
+  "assets/hand/CRAFT-hand-MJCF/LICENSE.txt": {
+   "exists": true,
+   "bytes": 1085
+  },
+  "craft_mit_text": true
+ },
+ "git": {
+  "remote": "origin\thttps://github.com/evangel2022/Bionic-Hand-Lab.git (fetch)\norigin\thttps://github.com/evangel2022/Bionic-Hand-Lab.git (push)",
+  "branch": "main",
+  "log": "",
+  "tags": ""
+ },
+ "release_meta": {
+  "package": "Bionic-Hand-Lab-v1.1.0",
+  "version": "1.1.0",
+  "zip": "release\\Bionic-Hand-Lab-v1.1.0.zip",
+  "zip_bytes": 230005504,
+  "zip_mb": 219.35,
+  "zip_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+  "package_files_excl_sha": 540,
+  "created_at": "2026-12-25T23:07:03+08:00",
+  "consumer_allowlist": true,
+  "excluded": [
+   ".venv",
+   "node_modules",
+   "caches",
+   "render frames",
+   "logs",
+   ".git",
+   "tests/",
+   "reports/",
+   "*.zip archives",
+   "raw research evidence"
+  ],
+  "wall_seconds": 9.3
+ }
+}

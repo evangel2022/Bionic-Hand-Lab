@@ -1,0 +1,114 @@
+{
+  "schema": "bhl.p15_geometry.v1",
+  "created_at": "2026-12-25T18:48:25+08:00",
+  "source_run": "p15-20261225-184825",
+  "before_p15": {
+    "fixture": "fixed locating pin, rigidly part of world body",
+    "pin_diameter_mm": 4.8,
+    "pin_top_z_mm": 28.0,
+    "pin_engaged_length_above_hub_bottom_mm": 9.999999999999998,
+    "pedestal": "solid cylinder r=9.5 mm, top z=18.0 mm (no guide bore; pin cannot retract)",
+    "p0_p1_hand_free_lift_peak_mm": 8.55,
+    "p0_p1_hub_bottom_at_peak_mm": 26.55,
+    "p0_p1_pin_top_mm": 28.0,
+    "p0_p1_pin_clearance_at_peak_mm": -1.45,
+    "p0_p1_result": "arbor-guided lift only; pin remains engaged; free transport not achieved"
+  },
+  "after_p15": {
+    "fixture": "retractable locating pin on Z slide joint + annular guide pedestal; fixed transfer target region",
+    "gear_bore_diameter_mm": 5.2,
+    "gear_bore_radius_mm": 2.6,
+    "pin_diameter_mm": 4.8,
+    "pin_radius_mm": 2.4,
+    "initial_radial_clearance_bore_minus_pin_mm": 0.2,
+    "pin_guide_bore_inner_radius_mm": 3.6,
+    "pin_guide_radial_clearance_mm": 1.2,
+    "pedestal": "annular ring, 16 boxes; inner r=3.6 mm, outer r=9.5 mm, top z=18.0 mm",
+    "pin_mass_kg": 0.03,
+    "pin_slide_axis": "+Z; travel command 0 -> -12 mm",
+    "pin_servo": "position, kp=20000 N/m, kv=180 N·s/m, force limit 100 N, ctrlrange -12..0 mm",
+    "pin_contact": "priority=1, friction mu=0.005 (PTFE / linear-bearing-like locating pin); gear mass/inertia/friction unchanged",
+    "pin_top_extended_mm": 28.0,
+    "pin_top_retracted_mm": 16.0,
+    "pin_retracted_span_z_mm": [
+      6.0,
+      16.0
+    ],
+    "retracted_pin_bottom_above_table_mm": 6.0,
+    "pin_travel_mm": 12.0,
+    "pin_top_below_hub_bottom_at_rest_mm": 2.0,
+    "target_region_xy_m": [
+      0.0228,
+      0.0652
+    ],
+    "target_region_radius_mm": 8.0,
+    "target_region_z_range_mm": [
+      30.0,
+      41.0
+    ],
+    "target_offset_from_nest_center_mm": 16.75
+  },
+  "measured_on_production_run": {
+    "pin_travel_measured_mm": 12.014,
+    "pin_top_min_mm": 15.986,
+    "pin_top_at_grasp_mm": 27.983,
+    "gear_hub_bottom_at_grasp_mm": 23.616,
+    "gear_hub_bottom_at_release_mm": 22.261,
+    "pin_clearance_at_grasp_mm": -4.367,
+    "pin_clearance_at_release_mm": 6.274999999999999,
+    "gear_lift_at_grasp_mm": 5.616,
+    "gear_lift_at_release_mm": 4.261,
+    "gear_max_lift_during_retract_mm": 5.616,
+    "gear_rise_during_retract_mm": 0.0,
+    "gear_drop_during_retract_mm": -1.355,
+    "pin_contact_frames_during_retract": 12,
+    "retract_window_frames": 68,
+    "pin_force_max_n": 1.452,
+    "pin_up_force_max_n": 0.0481,
+    "pin_up_force_mean_n": 0.0015,
+    "gear_weight_n": 0.1982,
+    "pin_up_force_max_fraction_of_weight": 0.243,
+    "lift_verify_min_lift_mm": 11.579,
+    "lift_verify_min_pin_clearance_mm": 13.593,
+    "lift_verify_contact_frames": [
+      24,
+      0,
+      0,
+      0
+    ],
+    "lift_peak_mm": 14.83,
+    "lift_peak_time_s": 5.617,
+    "hold_mean_lift_mm": 12.763,
+    "hold_min_hand_contacts": 15,
+    "hold_min_hand_force_n": 12.944,
+    "hold_max_gear_speed_m_s": 0.0009,
+    "hold_target_distance_max_mm": 3.17,
+    "final_gear_center_mm": [
+      20.48,
+      67.63,
+      37.28
+    ],
+    "final_horizontal_offset_from_nest_mm": 13.39,
+    "final_lift_mm": 12.279,
+    "final_pin_clearance_mm": 14.293,
+    "final_hand_contacts": 15,
+    "final_fixture_contacts": {
+      "nest": 0,
+      "pin": 0,
+      "table": 0
+    }
+  },
+  "hand_vs_fixture_min_clearance_m": {
+    "grasp_3.85": 0.0082,
+    "retract_mid_4.20": 0.008,
+    "pin_released_4.96": 0.0077,
+    "lift_peak_5.60": 0.0079,
+    "target_hold_10.41": 0.0066
+  },
+  "notes": [
+    "Hand-vs-fixture clearances are kinematic distances from replaying recorded hand/pin qpos; negative would mean overlap.",
+    "The pin guide bore is separate from the gear bore: the gear hub rests on the annular pedestal top; the pin passes through the guide bore below.",
+    "Pin friction was made low with a priority contact on the pin (mu=0.005, PTFE/linear-bearing-like); gear mass, inertia, geometry, friction and collision meshes are unchanged from P0/P1.",
+    "The measured pin-contact upward component during retraction is <0.05 N (<25% of the 0.198 N gear weight) and the gear never rises above its pre-retract lift; it drops ~1.3 mm as the pin leaves."
+  ]
+}

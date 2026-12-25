@@ -1,0 +1,223 @@
+{
+  "schema": "bhl.p15_failures.v1",
+  "created_at": "2026-12-25T18:49:22+08:00",
+  "note": "Five fault-injection runs exercise the same production state machine and guards. Faults alter model/controller parameters only (gains, pin command channel, pin contact friction, actuator force limit); no object state is written. None of these are counted as formal success trials. Detection must be followed by RECOVERY and/or SAFE_ABORT.",
+  "summary": {
+    "total": 5,
+    "detected": 5,
+    "safe_exit": 5,
+    "pass": 5,
+    "all_pass": true,
+    "no_false_success": true
+  },
+  "cases": [
+    {
+      "id": "grasp_failure",
+      "label": "抓取失败 (grasp below guard)",
+      "description": "Hand servo gains detuned to kp=0.1 N·m/rad. Grasp/lift does not form; VERIFY_GRASP fails; pin command must never be sent.",
+      "injected_fault": {
+        "kind": "grasp_low_gain",
+        "kp": 0.1
+      },
+      "expected_code": "GRASP_VERIFY_FAILED",
+      "run_id": "p15-fault-grasp_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: GRASP_VERIFY_FAILED: hand contact/force/lift below guard; pin NEVER commanded to retract",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": false,
+      "pin_travel_mm": 0.015,
+      "pin_top_min_mm": 27.985,
+      "lift_peak_mm": 0.0,
+      "pin_contacts_after_release": 0,
+      "state_path": [
+        "IDLE",
+        "APPROACH",
+        "GRASP",
+        "VERIFY_GRASP",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: GRASP_VERIFY_FAILED: hand contact/force/lift below guard; pin NEVER commanded to retract",
+      "frames": 275,
+      "final_pos_mm": [
+        12.0,
+        78.0,
+        25.0
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "pin_retract_failure",
+      "label": "定位销回缩失败 (retract command lost)",
+      "description": "Retract command channel dead: the pin servo holds its extended position. VERIFY_PIN_RELEASE fails on stroke; safe abort.",
+      "injected_fault": {
+        "kind": "pin_command_lost"
+      },
+      "expected_code": "PIN_RELEASE_VERIFY_FAILED",
+      "run_id": "p15-fault-pin_retract_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: PIN_RELEASE_VERIFY_FAILED: pin stroke/contact/grip guard not met",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": false,
+      "pin_travel_mm": 0.038,
+      "pin_top_min_mm": 27.96,
+      "lift_peak_mm": 8.898,
+      "pin_contacts_after_release": 22,
+      "state_path": [
+        "IDLE",
+        "APPROACH",
+        "GRASP",
+        "VERIFY_GRASP",
+        "RETRACT_LOCATING_PIN",
+        "VERIFY_PIN_RELEASE",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: PIN_RELEASE_VERIFY_FAILED: pin stroke/contact/grip guard not met",
+      "frames": 314,
+      "final_pos_mm": [
+        12.21,
+        77.83,
+        29.93
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "abnormal_pin_contact",
+      "label": "回缩时异常接触 (high-friction pin drag)",
+      "description": "Pin contact friction raised to mu=0.25 (priority contact). During retraction, upward pin force/drag exceeds the guard; abort at retract.",
+      "injected_fault": {
+        "kind": "pin_friction",
+        "mu": 0.25
+      },
+      "expected_code": "ABNORMAL_PIN_CONTACT",
+      "run_id": "p15-fault-abnormal_pin_contact",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: ABNORMAL_PIN_CONTACT: upward pin force 0.173 N > 0.12 N",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "pin_top_min_mm": 15.985,
+      "lift_peak_mm": 7.047,
+      "pin_contacts_after_release": 0,
+      "state_path": [
+        "IDLE",
+        "APPROACH",
+        "GRASP",
+        "VERIFY_GRASP",
+        "RETRACT_LOCATING_PIN",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: ABNORMAL_PIN_CONTACT: upward pin force 0.173 N > 0.12 N",
+      "frames": 290,
+      "final_pos_mm": [
+        13.59,
+        77.8,
+        26.18
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "lift_failure",
+      "label": "抬升超时/抓取不足 (grip force lost at lift)",
+      "description": "Hand actuator force limits collapse at LIFT start (grip-loss fault). Pin released correctly; free-lift guard fails; RECOVERY then SAFE_ABORT.",
+      "injected_fault": {
+        "kind": "lift_weak"
+      },
+      "expected_code": "FREE_LIFT_VERIFY_FAILED",
+      "run_id": "p15-fault-lift_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: FREE_LIFT_VERIFY_FAILED: lift timeout or grip/free-clearance guard not met",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "pin_top_min_mm": 15.985,
+      "lift_peak_mm": 8.898,
+      "pin_contacts_after_release": 0,
+      "state_path": [
+        "IDLE",
+        "APPROACH",
+        "GRASP",
+        "VERIFY_GRASP",
+        "RETRACT_LOCATING_PIN",
+        "VERIFY_PIN_RELEASE",
+        "LIFT",
+        "VERIFY_FREE_CLEARANCE",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: FREE_LIFT_VERIFY_FAILED: lift timeout or grip/free-clearance guard not met",
+      "frames": 437,
+      "final_pos_mm": [
+        13.16,
+        81.12,
+        24.93
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "transport_grip_loss",
+      "label": "自由搬运中抓取丢失 (grip force lost in transport)",
+      "description": "Hand actuator force limits collapse at FREE_TRANSPORT start. Transport monitor detects contact-force/lift loss; RECOVERY then SAFE_ABORT.",
+      "injected_fault": {
+        "kind": "transport_grip_loss"
+      },
+      "expected_code": "TRANSPORT_GRIP_LOST",
+      "run_id": "p15-fault-transport_grip_loss",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: TRANSPORT_GRIP_LOST at t=8.47s (hand_ncon=6, lift=6.5 mm)",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "pin_top_min_mm": 15.985,
+      "lift_peak_mm": 14.83,
+      "pin_contacts_after_release": 0,
+      "state_path": [
+        "IDLE",
+        "APPROACH",
+        "GRASP",
+        "VERIFY_GRASP",
+        "RETRACT_LOCATING_PIN",
+        "VERIFY_PIN_RELEASE",
+        "LIFT",
+        "VERIFY_FREE_CLEARANCE",
+        "FREE_TRANSPORT",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: TRANSPORT_GRIP_LOST at t=8.47s (hand_ncon=6, lift=6.5 mm)",
+      "frames": 608,
+      "final_pos_mm": [
+        52.6,
+        87.35,
+        7.0
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    }
+  ],
+  "wall_seconds": 8.34
+}

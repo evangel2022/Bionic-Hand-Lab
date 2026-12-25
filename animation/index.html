@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080c" />
+    <meta name="description" content="Bionic Hand Lab v1.1.0 — a preset, interactive 17T/31T gear assembly demonstration built on the real CRAFT hand and gear assets. Not a physics-verified assembly." />
+    <title>Bionic Hand Lab v1.1.0 — 17T / 31T Assembly · P3-ANIMATION</title>
+    <link rel="icon" type="image/svg+xml" href="/animation/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Interactive preset 3D animation: a CRAFT five-finger hand picks up a 31T gear, lifts and reorients it, transports it to shaft B, meshes it with the 17T pinion at 48 mm, releases it, and demonstrates the 17T/31T transmission."></canvas>
+      <div class="atmos" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="labels" aria-hidden="true"></div>
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <circle cx="20" cy="20" r="13.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+              <circle cx="20" cy="20" r="8.2" fill="none" stroke="currentColor" stroke-width="4.6" stroke-dasharray="2.6 2.55"/>
+              <circle cx="20" cy="20" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">BIONIC <span>HAND</span> LAB</div>
+            <div class="brand-sub" data-i18n="brandSub">PRECISION DEXTEROUS ASSEMBLY · 17T / 31T</div>
+          </div>
+        </div>
+        <div class="top-badges">
+          <span class="pill pill-cyan"><i class="led"></i> P3-ANIMATION</span>
+          <span class="pill pill-amber" data-i18n="presetBadge">PRESET ANIMATION · NOT PHYSICS-VERIFIED</span>
+          <span class="pill pill-ghost hide-sm" data-i18n="versionBadge">v1.0 · 72.0 s · 12 stages</span>
+        </div>
+          <div class="top-actions">
+            <button id="btnCinema" class="cinema-btn" data-i18n-title="cinemaTitle" title="Cinema mode — clean presentation view">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 5v14M16 5v14M3.5 9.5h17M3.5 14.5h17"/></svg>
+              <span data-i18n="cinema">CINEMA</span>
+            </button>
+            <div class="lang-switch" role="group" aria-label="Language">
+            <button id="langEn" class="lang-btn active" data-lang="en">EN</button>
+            <button id="langZh" class="lang-btn" data-lang="zh">中文</button>
+          </div>
+          <button id="btnInfo" class="icon-btn" data-i18n-title="infoTitle" title="About & honest limits">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- LEFT: STAGE SEQUENCE -->
+      <aside class="panel left-panel" id="leftPanel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow" data-i18n="sequenceEyebrow">ASSEMBLY SEQUENCE</div>
+            <div class="panel-title" data-i18n="sequenceTitle">12-stage preset choreography</div>
+          </div>
+          <div class="chip" id="seqCounter">01 / 12</div>
+        </div>
+        <div class="stage-list" id="stageList" role="list"></div>
+        <div class="left-note">
+          <div class="note-mark">i</div>
+          <div>
+            <b data-i18n="honestNoteTitle">Preset, not physics</b>
+            <span data-i18n="honestNote">P3 real grasp &amp; assembly were BLOCKED (R1–R4). This timeline is a staged visual demonstration — not a MuJoCo result.</span>
+          </div>
+        </div>
+        <button class="text-btn" id="btnAbout2" data-i18n="aboutBtn">About this animation · honest limits →</button>
+      </aside>
+
+      <!-- RIGHT: TELEMETRY -->
+      <aside class="panel right-panel" id="rightPanel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow" data-i18n="telemetryEyebrow">ANIMATION TELEMETRY</div>
+            <div class="panel-title" data-i18n="telemetryTitle">Preset kinematic state</div>
+          </div>
+          <div class="preset-dot" data-i18n-title="presetDotTitle" title="Preset values, not measured"><i></i><span data-i18n="presetShort">PRESET</span></div>
+        </div>
+        <div class="now-card">
+          <div class="now-top">
+            <span class="now-index" id="teleIndex">01</span>
+            <div class="now-title-wrap">
+              <div class="now-title" id="teleStage">Workcell Initialize</div>
+              <div class="now-kicker" id="teleKicker">STAGE 01 / 12 · 00:00.0</div>
+            </div>
+            <div class="now-pct" id="telePct">0%</div>
+          </div>
+          <div class="now-bar"><i id="teleBar"></i></div>
+          <p class="now-desc" id="teleDesc"></p>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><span class="k" data-i18n="fCenter">Centre distance</span><b class="v cyan">48.000 <small>mm</small></b></div>
+          <div class="fact"><span class="k" data-i18n="fRatio">Theoretical ratio ω31/ω17</span><b class="v amber">−17 / 31 <small>= −0.548387</small></b></div>
+          <div class="fact"><span class="k" data-i18n="fPhase">Mesh phase error</span><b class="v" id="telePhase">—</b></div>
+          <div class="fact"><span class="k" data-i18n="fPin">Pin2 travel</span><b class="v" id="telePin">0.0 <small>mm</small></b></div>
+          <div class="fact"><span class="k" data-i18n="fDepth">Insertion depth</span><b class="v" id="teleDepth">0.00 <small>mm</small></b></div>
+        </div>
+
+        <div class="subsection">
+          <div class="sub-head"><span data-i18n="poseTitle">GEAR POSES</span><span class="sub-tag" data-i18n="poseTag">Z-UP WORKCELL · mm / deg</span></div>
+          <div class="pose-row"><span class="pose-label"><i class="dot amber"></i>17T</span><span class="pose-val" id="tele17">A · yaw 0.0°</span></div>
+          <div class="pose-row"><span class="pose-label"><i class="dot cyan"></i>31T</span><span class="pose-val" id="tele31">X — · Y — · Z —</span></div>
+          <div class="pose-row"><span class="pose-label"><i class="dot ghost"></i>31T <span data-i18n="attShort">attitude</span></span><span class="pose-val" id="tele31Att">tilt 0.0° · yaw 0.0°</span></div>
+          <div class="pose-row"><span class="pose-label"><i class="dot ghost"></i>ω</span><span class="pose-val" id="teleOmega">17T 0.0°/s · 31T 0.0°/s</span></div>
+        </div>
+
+        <div class="subsection joints">
+          <div class="sub-head"><span data-i18n="jointsTitle">HAND JOINTS</span><span class="sub-tag" data-i18n="jointsTag">REAL 20-DOF TOPOLOGY · TARGETS (°)</span></div>
+          <div id="jointGrid" class="joint-grid"></div>
+        </div>
+        <div class="tele-foot">
+          <span class="preset-stamp" data-i18n="presetStamp">PRESET KINEMATIC DATA</span>
+          <span data-i18n="teleFoot">Illustrative values. Not MuJoCo measurements.</span>
+        </div>
+      </aside>
+
+      <!-- BOTTOM: TIMELINE + CAMERAS -->
+      <footer class="dock">
+        <div class="dock-row camera-row">
+          <div class="dock-label"><span class="eyebrow" data-i18n="cameraEyebrow">CAMERA</span><button id="btnAutoCam" class="mini-toggle active" data-i18n-title="autoCamTitle" title="Auto camera follows the stage"><i></i><span data-i18n="autoCam">AUTO</span></button></div>
+          <div class="camera-list" id="cameraList"></div>
+          <div class="cam-current"><span data-i18n="nowViewing">NOW VIEWING</span> <b id="camCurrent">Workcell</b></div>
+        </div>
+        <div class="dock-row transport-row">
+          <div class="transport">
+            <button id="btnPrev" class="icon-btn sm" data-i18n-title="prevStage" title="Previous stage"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h2v14H7zM19 5v14L9 12z"/></svg></button>
+            <button id="btnPlay" class="play-btn" data-i18n-title="playPause" title="Play / pause (Space)">
+              <svg id="iconPlay" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>
+              <svg id="iconPause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:none"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+            </button>
+            <button id="btnNext" class="icon-btn sm" data-i18n-title="nextStage" title="Next stage"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+            <button id="btnReset" class="icon-btn sm" data-i18n-title="resetTitle" title="Reset (R)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4.5v4.2h4.2"/></svg></button>
+          </div>
+          <div class="scrub-wrap">
+            <div class="scrub-top">
+              <span class="event-now"><i></i><span id="eventNow">Ready</span></span>
+              <span class="clock"><b id="timeNow">00:00.0</b><span> / <span id="timeTotal">01:12.0</span></span></span>
+            </div>
+            <div class="track-wrap" id="trackWrap">
+              <div class="stage-bands" id="stageBands"></div>
+              <div class="event-dots" id="eventDots"></div>
+              <div class="playhead" id="playhead"></div>
+              <input id="scrub" type="range" min="0" max="72" step="0.01" value="0" aria-label="Timeline — drag to seek" />
+            </div>
+          </div>
+          <div class="speed-wrap">
+            <div class="segmented" id="speedGroup" role="group" aria-label="Playback speed">
+              <button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button>
+            </div>
+            <button id="btnLoop" class="mini-toggle" data-i18n-title="loopTitle" title="Loop playback"><i></i><span data-i18n="loop">LOOP</span></button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- CINEMA / PROMO OVERLAY (promo=1) -->
+      <div id="promo" aria-hidden="true">
+        <div class="promo-top">
+          <div class="promo-brand">
+            <span class="promo-mark">◉</span>
+            <div><b>BIONIC HAND LAB</b><small>P3-ANIMATION · 17T / 31T PRECISION ASSEMBLY</small></div>
+          </div>
+          <div class="promo-top-right">
+            <span class="pill pill-amber">PRESET ANIMATION · NOT PHYSICS-VERIFIED</span>
+            <span class="promo-ver">v1.1.0</span>
+            <button id="btnExitPromo" class="promo-exit" title="Exit cinema mode">EXIT ✕</button>
+          </div>
+        </div>
+        <div class="promo-bottom">
+          <div class="promo-chapter"><b id="promoNum">01</b><span>/ 12</span></div>
+          <div class="promo-copy">
+            <div class="promo-kicker" id="promoKicker">STAGE 01 · WORKCELL INITIALIZE</div>
+            <div class="promo-title" id="promoTitle">A precision assembly cell</div>
+            <div class="promo-desc" id="promoDesc">17T pinion seated at A; 31T gear on the elevated locating nest; CRAFT hand at open home.</div>
+            <div class="promo-facts" id="promoFacts"><span>48.000 mm centre distance</span><span>ω31 / ω17 = −17 / 31</span><span>12-stage preset timeline</span><span>v1.1.0</span></div>
+          </div>
+          <div class="promo-side">
+            <div class="promo-side-label">PROGRESS</div>
+            <div class="promo-progress"><i id="promoBar"></i></div>
+            <div class="promo-time"><b id="promoTime">00:00</b><span> / 01:12</span></div>
+            <div class="promo-cue">Preset visual demonstration — not a physics result</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO MODAL -->
+      <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal-top">
+            <div>
+              <div class="eyebrow" data-i18n="aboutEyebrow">ABOUT THIS DEMONSTRATION</div>
+              <h2 id="modalTitle" data-i18n="aboutTitle">A preset animation — not a physics result</h2>
+            </div>
+            <button id="btnCloseModal" class="icon-btn" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+          <div class="modal-foot">
+            <span class="mono" data-i18n="modalFoot">P3-ANIMATION · preset timeline · no physics validation claimed</span>
+            <button class="btn-primary" id="btnModalClose2" data-i18n="closeBtn">Return to the demonstration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOT / LOADING -->
+      <div id="boot" class="boot">
+        <div class="boot-inner">
+          <div class="boot-mark">
+            <svg viewBox="0 0 40 40" width="56" height="56"><circle cx="20" cy="20" r="13.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="20" cy="20" r="8.2" fill="none" stroke="currentColor" stroke-width="4.6" stroke-dasharray="2.6 2.55"/><circle cx="20" cy="20" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <div class="boot-title">BIONIC HAND LAB <span>/ P3-ANIMATION</span></div>
+          <div class="boot-sub"><span id="bootLabel">Preparing preset assembly stage…</span><b id="bootPct">0%</b></div>
+          <div class="boot-bar"><i id="bootBar"></i></div>
+          <div class="boot-note" data-i18n="bootNote">Loading the real CRAFT hand rig, 17T/31T gear meshes and workshop environment. Preset animation — not a physics experiment.</div>
+        </div>
+      </div>
+      <div id="fatal" class="fatal" hidden><div class="fatal-inner"><div class="fatal-mark">!</div><div id="fatalMsg"></div><button id="btnRetry" class="btn-primary">Retry / reload</button></div></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

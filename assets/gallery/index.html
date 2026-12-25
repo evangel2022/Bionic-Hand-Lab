@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bionic Hand Lab — Asset Curation Gallery</title>
+<meta name="description" content="Visual gallery and provenance for the Bionic Hand Lab asset curation: Poly Haven CC0 models, HDRI and PBR texture, plus CRAFT Hand and gear sourcing decisions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff7a2f'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%23160d07'%3EB%3C/text%3E%3C/svg%3E">
+<style>:root{
+  --bg:#0b0d11; --bg2:#0f1218; --panel:#11151c; --panel2:#161b24; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+  --ink:#f2f0eb; --muted:#9aa3b3; --dim:#6c7586; --accent:#ff7a2f; --accent2:#ffb482; --good:#65d69c; --warn:#ffc857; --rej:#e0685d;
+  --mono:'Consolas','SFMono-Regular',ui-monospace,monospace; --sans:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; --display:'Bahnschrift','Segoe UI',system-ui,sans-serif;
+  --max:1320px; --rad:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(255,180,130,.28);transition:color .2s,border-color .2s}
+a:hover{color:#fff;border-color:#fff}
+button{font-family:inherit}
+::selection{background:var(--accent);color:#140d08}
+.mono{font-family:var(--mono)} .tiny{font-size:12px;line-height:1.45} .wrap{word-break:break-word;overflow-wrap:anywhere}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(20px,4vw,56px);background:#080a0d;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--ink);border:0}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#ff9d5c);display:grid;place-items:center;color:#160d07;font-size:15px;font-weight:800;letter-spacing:0;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.brand small{font-family:var(--mono);font-weight:400;letter-spacing:.06em;color:var(--dim);font-size:11px;margin-left:2px}
+.topbar nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.topbar nav a{color:var(--muted);border:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.topbar nav a:hover{color:var(--accent2)}
+
+/* sticky section nav */
+.subnav{position:sticky;top:0;z-index:60;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px clamp(20px,4vw,56px);background:rgba(10,12,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.subnav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;border-radius:99px;border:1px solid transparent}
+.subnav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.subnav a.on{color:var(--accent2);border-color:rgba(255,122,47,.35);background:rgba(255,122,47,.08)}
+.subnav .spacer{flex:1}
+.subnav .date{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);min-height:640px;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("hdri_aerodynamics_workshop_equirect.png") center 42%/cover no-repeat;filter:saturate(1.02) contrast(1.02);transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(7,9,12,.97) 0%,rgba(7,9,12,.93) 30%,rgba(7,9,12,.72) 55%,rgba(7,9,12,.28) 82%,rgba(7,9,12,.55) 100%),
+  linear-gradient(180deg,rgba(7,9,12,.75) 0%,rgba(7,9,12,0) 22%,rgba(7,9,12,.15) 70%,var(--bg) 100%)}
+.hero-inner{width:100%;max-width:var(--max);margin:0 auto;padding:84px clamp(22px,4vw,56px) 70px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin:0 0 26px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,6.1vw,88px);line-height:.97;letter-spacing:-.025em;margin:0 0 24px;max-width:14ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent);display:block}
+.lede{font-size:clamp(16px,1.35vw,18.5px);color:#cfd4dd;max-width:60ch;margin:0 0 32px;line-height:1.62}
+.lede strong{color:#fff;font-weight:600}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;transition:transform .18s,background .2s,border-color .2s,color .2s;cursor:pointer}
+.btn-primary{background:var(--accent);color:#160d07;border:0;box-shadow:0 10px 30px -10px rgba(255,122,47,.55)}
+.btn-primary:hover{background:#ff8c48;color:#120a05;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.035)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#fff;transform:translateY(-1px)}
+
+/* receipt */
+.receipt{background:rgba(11,14,19,.74);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 22px 18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);font-size:13.5px}
+.receipt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.16);margin-bottom:8px}
+.receipt-head .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+.receipt-head .d{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.05em}
+.receipt table{width:100%;border-collapse:collapse}
+.receipt td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:13px;color:#c9cfda}
+.receipt td:last-child{text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+.receipt tr:last-child td{border-bottom:0}
+.receipt .ok{color:var(--good)}
+.receipt-foot{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:var(--dim);line-height:1.55}
+
+/* sections */
+main{display:block}
+.sec{padding:clamp(64px,8vw,112px) clamp(22px,4vw,56px);border-bottom:1px solid var(--line)}
+.sec-inner{max-width:var(--max);margin:0 auto}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,420px);gap:28px 60px;align-items:end;margin-bottom:44px}
+.sec-head .k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.sec-head h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.1vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.sec-head h2 em{font-style:normal;color:var(--accent)}
+.sec-head p{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0}
+.sec-head p strong{color:var(--ink);font-weight:600}
+
+/* HDRI feature */
+.feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:26px;align-items:stretch;margin-bottom:52px}
+.feature-img{position:relative;border-radius:var(--rad);overflow:hidden;border:1px solid var(--line2);background:#0a0c10;min-height:300px}
+.feature-img img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.feature-img .badge{position:absolute;top:14px;left:14px}
+.feature-img .cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-end;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:#dfe3ea;background:linear-gradient(0deg,rgba(5,7,10,.85),rgba(5,7,10,0));padding:26px 2px 0;pointer-events:none;text-shadow:0 1px 4px #000}
+.feature-info{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--rad);padding:26px 26px 22px;display:flex;flex-direction:column}
+.feature-info .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.feature-info h3{font-family:var(--display);font-size:28px;line-height:1.08;margin:0 0 4px;letter-spacing:-.01em}
+.feature-info .by{font-size:13px;color:var(--muted);margin:0 0 16px}
+.feature-info p{font-size:14px;color:#c5cbd6;line-height:1.65;margin:0 0 14px}
+.whylist{list-style:none;padding:0;margin:4px 0 18px;display:grid;gap:9px}
+.whylist li{position:relative;padding-left:20px;font-size:13.5px;color:#c9cfda;line-height:1.5}
+.whylist li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.whylist li b{color:#fff;font-weight:600}
+.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:auto 0 16px}
+.factgrid div{background:var(--panel);padding:10px 12px}
+.factgrid dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.factgrid dd{margin:0;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.feature-info .card-links{margin-top:auto}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:linear-gradient(170deg,var(--panel2) 0%,var(--panel) 55%);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 24px 60px -30px rgba(0,0,0,.85)}
+.shot-wrap{position:relative;background:#0b0d12;border-bottom:1px solid var(--line)}
+.shot{display:block;width:100%;padding:0;margin:0;border:0;background:#0d1015;cursor:zoom-in;position:relative;overflow:hidden}
+.shot img{width:100%;aspect-ratio:1000/720;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.035)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(9,11,15,.82);border:1px solid rgba(255,255,255,.16);color:#e8ebf0;backdrop-filter:blur(8px)}
+.shot .badge{position:absolute;top:12px;left:12px;pointer-events:none}
+.badge-render i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.badge-opt{position:absolute;top:12px;right:12px;color:var(--warn);border-color:rgba(255,200,87,.35)}
+.zoom-hint{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#dfe3ea;background:rgba(9,11,15,.72);border:1px solid rgba(255,255,255,.14);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover .zoom-hint{opacity:1}
+.card-body{padding:20px 22px 20px;display:flex;flex-direction:column;flex:1}
+.card-kicker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);margin-right:2px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.13);color:#c4cad6;background:rgba(255,255,255,.03);white-space:nowrap}
+.chip-ghost{color:var(--dim);border-color:rgba(255,255,255,.07)}
+.card h3{font-family:var(--display);font-size:25px;line-height:1.08;letter-spacing:-.01em;margin:0 0 8px}
+.role{font-size:13.5px;color:#bfc6d2;line-height:1.55;margin:0 0 16px;min-height:42px}
+.specs{margin:0 0 16px;display:grid;gap:0;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.specs dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);flex:none}
+.specs dd{margin:0;font-size:12.5px;color:#dfe3ea;text-align:right;font-variant-numeric:tabular-nums}
+.credit{display:flex;gap:0;flex-wrap:wrap;font-size:11.5px;color:var(--dim);line-height:1.55;margin:0 0 14px}
+.credit .dot{width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block;margin:7px 7px 0 0;flex:none}
+.card-links{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.card-links a,.card-links button{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;cursor:pointer;transition:color .2s,border-color .2s}
+.card-links a:hover,.card-links button:hover{color:var(--accent2);border-color:var(--accent2)}
+
+/* texture feature */
+.tex-feature{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.7fr);gap:26px;align-items:start;margin-top:52px}
+.tex-img{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line2);background:#0a0c10;cursor:zoom-in;position:relative}
+.tex-img img{width:100%}
+.tex-img .badge{position:absolute;top:12px;left:12px}
+.callout{border-left:2px solid var(--warn);background:rgba(255,200,87,.055);padding:12px 14px;border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.6;color:#d9d2c2;margin:0 0 16px}
+.callout b{color:var(--warn);font-weight:600}
+
+/* candidate blocks */
+.block{margin-top:56px}
+.block:first-of-type{margin-top:0}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.block-head h3{font-family:var(--display);font-size:25px;letter-spacing:-.01em;margin:0}
+.block-head .note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.sheet{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line2);background:#0a0c10;cursor:zoom-in;position:relative;margin-bottom:18px}
+.sheet img{width:100%;height:auto}
+.sheet .zoom-hint{opacity:.85}
+.sheet:hover .zoom-hint{opacity:1}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+table.data th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.025);font-weight:400;white-space:nowrap}
+table.data td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#c7cdd8;line-height:1.5}
+table.data tr:last-child td{border-bottom:0}
+table.data tr.is-sel td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+table.data tr.is-rej td{color:#98a0ae}
+table.data a{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.18)}
+table.data a:hover{color:var(--accent2);border-color:var(--accent2)}
+.v{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;border:1px solid}
+.v-sel{color:#1a1208;background:var(--accent);border-color:var(--accent)}
+.v-opt{color:var(--warn);border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.07)}
+.v-rej{color:#aab2c0;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+
+/* hand */
+.hand-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.55fr);gap:26px;margin-bottom:26px}
+.hand-pick{background:linear-gradient(150deg,rgba(255,122,47,.12),rgba(255,122,47,.03) 45%,var(--panel) 85%);border:1px solid rgba(255,122,47,.35);border-radius:var(--rad);padding:28px}
+.hand-pick .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hand-pick h3{font-family:var(--display);font-size:38px;line-height:1;margin:0 0 10px;letter-spacing:-.02em}
+.hand-pick p{font-size:14px;color:#cfd4dd;line-height:1.65;margin:0 0 14px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 16px}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(8,10,14,.55);border:1px solid rgba(255,255,255,.14);color:#dde1e8}
+.hand-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.hand-facts div{background:var(--panel);padding:14px 16px}
+.hand-facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.hand-facts dd{margin:0;font-family:var(--display);font-size:20px;letter-spacing:-.01em;color:#fff}
+.hand-facts dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:0;margin-top:2px;line-height:1.4}
+.claimbox{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px 24px}
+.claimbox h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin:0 0 12px}
+.claimbox ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.claimbox li{position:relative;padding-left:22px;font-size:13.5px;color:#c7cdd8;line-height:1.6}
+.claimbox li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-size:12px}
+.claimbox b{color:#fff}
+.claimbox code{font-family:var(--mono);font-size:12px;color:var(--accent2)}
+
+/* gears */
+.gear-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.75fr);gap:24px;align-items:start}
+.panel{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--rad);padding:26px}
+.panel h3{font-family:var(--display);font-size:24px;letter-spacing:-.01em;margin:0 0 10px}
+.panel p{font-size:14px;color:#c5cbd6;line-height:1.68;margin:0 0 14px}
+.panel p:last-child{margin-bottom:0}
+.searchlog{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.searchlog li{padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:#c7cdd8;line-height:1.58}
+.searchlog li:last-child{border-bottom:0}
+.searchlog .q{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);display:block;margin-bottom:4px}
+.searchlog .no{color:var(--rej);font-weight:600}
+.gear-spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.gear-spec div{background:var(--panel);padding:11px 13px}
+.gear-spec dt{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.gear-spec dd{margin:0;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.gear-note{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.03em;line-height:1.7;margin-top:14px}
+
+/* integrity */
+.integrity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+.stat .n{font-family:var(--display);font-size:36px;line-height:1;letter-spacing:-.02em;color:#fff;margin-bottom:8px}
+.stat .n em{font-style:normal;color:var(--accent);font-size:20px;margin-left:2px}
+.stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.stat p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.prov-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.prov-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.prov-card h4{font-family:var(--display);font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+.prov-card p,.prov-card li{font-size:13px;color:#c1c8d4;line-height:1.66}
+.prov-card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.prov-card li{padding-left:16px;position:relative}
+.prov-card li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.prov-card code{font-family:var(--mono);font-size:11.5px;color:var(--accent2);word-break:break-all}
+details.checks{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+details.checks summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;list-style:none;font-size:13.5px;color:#dfe3ea}
+details.checks summary::-webkit-details-marker{display:none}
+details.checks summary .left{display:flex;align-items:center;gap:12px}
+details.checks summary .plus{font-family:var(--mono);color:var(--accent);font-size:16px;transition:transform .2s}
+details.checks[open] summary .plus{transform:rotate(45deg)}
+details.checks summary .meta{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.06em}
+details.checks .tablewrap{max-height:460px;overflow:auto;border-top:1px solid var(--line)}
+details.checks table.data{min-width:900px;font-size:12px}
+details.checks table.data td{padding:8px 12px}
+.hash{font-size:10.5px;color:#95a0b2;word-break:break-all}
+details.checks .foot{padding:11px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.04em}
+
+/* footer */
+footer{padding:44px clamp(22px,4vw,56px) 60px;background:#080a0d}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.foot-in .brand{margin-bottom:10px}
+.foot-in p{font-size:12px;color:var(--dim);line-height:1.7;margin:0;max-width:72ch}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.foot-links a{color:var(--muted);border:0}
+.foot-links a:hover{color:var(--accent2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(4,5,7,.94);backdrop-filter:blur(10px);padding:clamp(16px,4vw,54px)}
+.lb.open{display:flex}
+.lb-inner{position:relative;max-width:min(1500px,96vw);max-height:92vh;display:flex;flex-direction:column;gap:12px;align-items:center}
+.lb img{max-width:100%;max-height:calc(92vh - 70px);object-fit:contain;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0b0e13;box-shadow:0 40px 120px -20px #000}
+.lb .cap{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:#b9c1ce;text-align:center;max-width:92ch;line-height:1.6}
+.lb-close{position:absolute;top:-8px;right:-8px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(15,18,24,.92);color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s;z-index:2}
+.lb-close:hover{background:var(--accent);color:#140c06;transform:rotate(90deg)}
+body.lb-open{overflow:hidden}
+
+/* reveal */
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+/* responsive */
+@media (max-width:1120px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .receipt{max-width:460px}
+  .integrity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature,.tex-feature,.hand-hero,.gear-grid{grid-template-columns:1fr}
+  .feature-img{min-height:0;aspect-ratio:2/1}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .prov-cols{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .topbar nav{display:none}
+  .grid{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .hero-inner{padding-top:56px;padding-bottom:52px}
+  h1{font-size:clamp(40px,11vw,56px)}
+  .subnav{overflow-x:auto;flex-wrap:nowrap;padding:8px 16px}
+  .subnav .date,.subnav .spacer{display:none}
+  .subnav a{white-space:nowrap}
+  .integrity-grid{grid-template-columns:1fr 1fr}
+  .hand-facts{grid-template-columns:1fr 1fr}
+  .sec{padding-top:56px;padding-bottom:56px}
+  .receipt{padding:18px}
+  .card h3{font-size:23px}
+  .role{min-height:0}
+  .factgrid{grid-template-columns:1fr 1fr}
+  .lb-close{top:-14px;right:-6px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">B</span>BIONIC HAND LAB <small>/ ASSET CURATION</small></a>
+  <nav aria-label="Project documents">
+    <a href="../manifest.json">manifest.json</a>
+    <a href="../LICENSES.md">licenses</a>
+    <a href="../../docs/ASSET_SELECTION_REPORT.md">selection report</a>
+  </nav>
+</header>
+
+<div class="subnav" id="subnav" aria-label="Section navigation">
+  <a href="#selected">01 · Selected</a>
+  <a href="#candidates">02 · Candidates</a>
+  <a href="#hand">03 · Hand</a>
+  <a href="#gears">04 · Gears</a>
+  <a href="#provenance">05 · Provenance</a>
+  <span class="spacer"></span>
+  <span class="date">DOWNLOADED 2026-12-25 · CC0-1.0</span>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Task-1 · Asset scouting · Poly Haven × CRAFT Hand × parametric gears</p>
+      <h1>The workcell,<em>sourced in the open.</em></h1>
+      <p class="lede">Eight CC0 assets and a five-finger MIT hand — curated for a <strong>modern precision lab</strong>. Every file was fetched from its publisher at 1k, checked against the API manifest, and rendered locally so you can see exactly what ships. <strong>No stock photos, no dead links, no missing textures.</strong></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#selected">Explore the selected assets <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#candidates">See what was rejected</a>
+      </div>
+    </div>
+    <aside class="receipt" aria-label="Download receipt">
+      <div class="receipt-head"><span class="t">Download receipt</span><span class="d">2026-12-25</span></div>
+      <table>
+        <tr><td>Workcell models</td><td>6 × glTF 1k</td></tr>
+        <tr><td>Environment HDRI</td><td>1 × .hdr 1k</td></tr>
+        <tr><td>PBR metal texture</td><td>5 maps · 1k</td></tr>
+        <tr><td>Payload</td><td>36 files · 20.59 MB</td></tr>
+        <tr><td>MD5 vs Poly Haven API</td><td class="ok">36 / 36 ✓</td></tr>
+        <tr><td>SHA-256 recorded</td><td class="ok">36 / 36</td></tr>
+        <tr><td>glTF URI validation</td><td class="ok">6 / 6 pass</td></tr>
+        <tr><td>License</td><td>CC0-1.0</td></tr>
+      </table>
+      <p class="receipt-foot">Poly Haven public API → dl.polyhaven.org · 1k variants only. CRAFT Hand (MIT) is preserved separately under <span class="mono">assets/hand/</span>.</p>
+    </aside>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ 01 SELECTED ============ -->
+<section class="sec" id="selected">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">01 — Selected downloads</p>
+        <h2>Eight assets. <em>One coherent lab.</em></h2>
+      </div>
+      <p>Poly Haven 1k payloads, downloaded 2026-12-25. A bright wind-tunnel workshop HDRI sets the light; a red tool chest, bench vice, two hand tools and a parts crate dress the workcell; a worn diamond-plate steel set grounds the bench. <strong>Actual renders below come from the downloaded glTF files</strong> — not marketing images.</p>
+    </div>
+
+    <!-- HDRI -->
+    <article class="feature reveal">
+      <div class="feature-img">
+        <img src="hdri_aerodynamics_workshop_equirect.png" alt="Tone-mapped equirectangular view of the Aerodynamics Workshop HDRI: a bright industrial lab with red epoxy floor, white walls, large windows and a wind tunnel" data-zoom="hdri_aerodynamics_workshop_equirect.png" data-caption="Aerodynamics Workshop — tone-mapped locally from the downloaded 1k .hdr (1024 × 512 equirectangular, exposure 0.5, ACES-style filmic curve). This is the actual image data, not the CDN preview." loading="lazy">
+        <span class="badge badge-render"><i></i>Actual .hdr · tone-mapped locally</span>
+        <div class="cap"><span>1024 × 512 equirectangular · Radiance RGBE</span><span>Click to enlarge ⤢</span></div>
+      </div>
+      <div class="feature-info">
+        <div class="tagrow"><span class="chip">HDRI · 1k</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">1 file · 1,488,808 B</span></div>
+        <h3>Aerodynamics Workshop</h3>
+        <p class="by">Oliksiy Yakovlyev · Poly Haven · published 2018-11-19</p>
+        <p>Chosen from 10 HDRI candidates for a reason: it is the only one that reads as a <b>working, modern, clean lab</b> — a wind-tunnel rig, curved steel ceiling with fluorescent fill, white walls, warm daylight through windows, and a red epoxy floor that ties directly into the selected red tool chest and crate.</p>
+        <ul class="whylist">
+          <li><b>Lighting story:</b> warm key from the windows (camera right/front) + cool fluorescent fill — clean reflections on satin metal, soft readable shadows.</li>
+          <li><b>Palette:</b> red floor bounce, white/steel walls, yellow equipment accents — complements graphite + titanium + orange in the hand/gears.</li>
+          <li><b>Context:</b> machinery and workbenches already in frame; stronger lab identity than a white studio, less chaotic than the heavy machine halls.</li>
+        </ul>
+        <dl class="factgrid">
+          <div><dt>Resolution</dt><dd>1024 × 512 · 1k</dd></div>
+          <div><dt>Format</dt><dd>Radiance .hdr</dd></div>
+          <div><dt>Published</dt><dd>2018-11-19</dd></div>
+          <div><dt>Source</dt><dd>a/aerodynamics_workshop</dd></div>
+        </dl>
+        <div class="card-links">
+          <a href="https://polyhaven.com/a/aerodynamics_workshop" target="_blank" rel="noopener">Source page ↗</a>
+          <button type="button" data-zoom="hdri_aerodynamics_workshop_equirect.png" data-caption="Aerodynamics Workshop — actual 1k .hdr tone-mapped locally.">Actual HDRI</button>
+          <button type="button" data-zoom="candidates_hdri/aerodynamics_workshop.png" data-caption="Aerodynamics Workshop — official Poly Haven preview with material spheres (curation reference only).">Official preview</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- models -->
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Workcell models — 1k glTF</h3>
+        <span class="note">Rendered from the downloaded glTF · 1000 × 720 · click any image to enlarge</span>
+      </div>
+      <div class="grid">
+
+      <article class="card model-card" id="asset-metal_tool_chest">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/metal_tool_chest_gltf.png" data-caption="Metal Tool Chest — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Metal Tool Chest">
+            <img src="renders/metal_tool_chest_gltf.png" alt="Actual glTF render of Metal Tool Chest" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M01</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 2.36 MB</span></div>
+          <h3>Metal Tool Chest</h3>
+          <p class="role">Hero workshop prop — red steel tool chest; workshop anchor / storage landmark</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.685 × 0.652 × 0.407 m</dd></div>
+            <div><dt>Geometry</dt><dd>13,360 tris · 7 meshes</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Yann Kervran (Rigging); John Hutcheson (Modeling &amp; Texturing) · Poly Haven · 2023-05-01</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/metal_tool_chest" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/metal_tool_chest.png" data-caption="Metal Tool Chest — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/metal_tool_chest_gltf.png" data-caption="Metal Tool Chest — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card model-card" id="asset-bench_vice_01">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/bench_vice_01_gltf.png" data-caption="Bench Vice 01 — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Bench Vice 01">
+            <img src="renders/bench_vice_01_gltf.png" alt="Actual glTF render of Bench Vice 01" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M02</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 2.44 MB</span></div>
+          <h3>Bench Vice 01</h3>
+          <p class="role">Bench fixture / clamp reference on the workbench</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.200 × 0.285 × 0.396 m</dd></div>
+            <div><dt>Geometry</dt><dd>2,864 tris · 4 meshes</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Yann Kervran (Rigging); Antanas Kep (Modeling &amp; Texturing) · Poly Haven · 2022-12-21</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/bench_vice_01" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/bench_vice_01.png" data-caption="Bench Vice 01 — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/bench_vice_01_gltf.png" data-caption="Bench Vice 01 — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card model-card" id="asset-flathead_screwdriver">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/flathead_screwdriver_gltf.png" data-caption="Flathead Screwdriver — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Flathead Screwdriver">
+            <img src="renders/flathead_screwdriver_gltf.png" alt="Actual glTF render of Flathead Screwdriver" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M03</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 1.88 MB</span></div>
+          <h3>Flathead Screwdriver</h3>
+          <p class="role">Hand-tool prop — grasp / manipulation candidate</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.030 × 0.261 × 0.030 m</dd></div>
+            <div><dt>Geometry</dt><dd>2,300 tris · 1 mesh</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Dylan Detwiller (All) · Poly Haven · 2023-02-15</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/flathead_screwdriver" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/flathead_screwdriver.png" data-caption="Flathead Screwdriver — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/flathead_screwdriver_gltf.png" data-caption="Flathead Screwdriver — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card model-card" id="asset-adjustable_wrench">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/adjustable_wrench_gltf.png" data-caption="Adjustable Wrench — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Adjustable Wrench">
+            <img src="renders/adjustable_wrench_gltf.png" alt="Actual glTF render of Adjustable Wrench" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M04</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 2.64 MB</span></div>
+          <h3>Adjustable Wrench</h3>
+          <p class="role">Hand-tool prop — grasp / manipulation candidate</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.068 × 0.254 × 0.031 m</dd></div>
+            <div><dt>Geometry</dt><dd>5,390 tris · 3 meshes</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Mateusz Sadek (All) · Poly Haven · 2026-06-30</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/adjustable_wrench" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/adjustable_wrench.png" data-caption="Adjustable Wrench — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/adjustable_wrench_gltf.png" data-caption="Adjustable Wrench — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card model-card" id="asset-plastic_crate_03">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/plastic_crate_03_gltf.png" data-caption="Plastic Crate 03 — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Plastic Crate 03">
+            <img src="renders/plastic_crate_03_gltf.png" alt="Actual glTF render of Plastic Crate 03" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M05</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 3.34 MB</span></div>
+          <h3>Plastic Crate 03</h3>
+          <p class="role">Parts bin / container — holds workpieces in the workcell</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.481 × 0.266 × 0.265 m</dd></div>
+            <div><dt>Geometry</dt><dd>21,740 tris · 1 mesh</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Pacific Penguin (All) · Poly Haven · 2026-07-03</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/plastic_crate_03" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/plastic_crate_03.png" data-caption="Plastic Crate 03 — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/plastic_crate_03_gltf.png" data-caption="Plastic Crate 03 — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card model-card" id="asset-metal_toolbox">
+        <div class="shot-wrap">
+          <button class="shot" type="button" data-zoom="renders/metal_toolbox_gltf.png" data-caption="Metal Toolbox — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF." aria-label="Enlarge render of Metal Toolbox">
+            <img src="renders/metal_toolbox_gltf.png" alt="Actual glTF render of Metal Toolbox" loading="lazy" width="1000" height="720">
+            <span class="badge badge-render"><i></i>Actual glTF render</span>
+            <span class="badge badge-opt">Optional</span>
+            <span class="zoom-hint">Enlarge ⤢</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-kicker"><span class="idx">M06</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 2.75 MB</span></div>
+          <h3>Metal Toolbox</h3>
+          <p class="role">Optional secondary container — toolbox / storage beside bench</p>
+          <dl class="specs">
+            <div><dt>World bounds</dt><dd>0.400 × 0.305 × 0.271 m</dd></div>
+            <div><dt>Geometry</dt><dd>14,228 tris · 6 meshes</dd></div>
+            <div><dt>Package</dt><dd>glTF 2.0 · 1k JPG ×3</dd></div>
+          </dl>
+          <p class="credit"><span class="dot"></span>Mateusz Sadek (All) · Poly Haven · 2026-04-16</p>
+          <div class="card-links">
+            <a href="https://polyhaven.com/a/metal_toolbox" target="_blank" rel="noopener">Source page ↗</a>
+            <button type="button" data-zoom="previews/metal_toolbox.png" data-caption="Metal Toolbox — official Poly Haven preview thumbnail (local copy, 900 × 560).">Official preview</button>
+            <button type="button" data-zoom="renders/metal_toolbox_gltf.png" data-caption="Metal Toolbox — actual glTF render (1000 × 720), software-rasterized from the downloaded 1k glTF.">Render 1000×720</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <!-- texture -->
+    <article class="tex-feature reveal" id="asset-metal_plate">
+      <div>
+        <div class="tex-img" data-zoom="texture_metal_plate_maps.png" data-caption="metal_plate — the 5 downloaded 1k PBR maps (diffuse, OpenGL normal, roughness, metalness, AO), decoded directly from the JPG files.">
+          <img src="texture_metal_plate_maps.png" alt="metal_plate PBR maps: diffuse, normal, roughness, metalness and ambient occlusion tiles decoded from the downloaded JPGs" loading="lazy">
+          <span class="badge badge-render"><i></i>Decoded from the 5 downloaded JPGs</span>
+        </div>
+        <div class="block-head" style="margin:16px 0 0">
+          <span class="note">1024 × 1024 each · tileable · JPG · 5 maps</span>
+          <button class="mono tiny" type="button" style="background:none;border:0;border-bottom:1px solid var(--line2);color:var(--muted);cursor:pointer;padding:2px 0" data-zoom="previews/metal_plate.png" data-caption="Metal Plate — official Poly Haven preview with material sphere (curation reference only).">See official material preview ↗</button>
+        </div>
+      </div>
+      <div class="feature-info">
+        <div class="tagrow"><span class="chip">PBR texture · 1k</span><span class="chip">CC0-1.0</span><span class="chip chip-ghost">5 files · 3,688,481 B</span></div>
+        <h3>Metal Plate</h3>
+        <p class="by">Rob Tuytel · Poly Haven · published 2018-06-20</p>
+        <p>Worn diamond-plate steel: dark, oily highlights, chipped green paint and rust. Selected out of three metal texture candidates as the darkest and most unmistakably industrial surface — good for the workbench base, floor inlay or platform trim.</p>
+        <div class="callout"><b>Honest limitation:</b> Poly Haven's metal category has <b>no clean brushed / machined metal set</b> (searched the full 878-texture catalogue). This is dark <i>worn diamond plate</i>, not a pristine brushed finish. Keep it on background surfaces; precision machine parts use the procedural satin-titanium / graphite materials authored for the hand and gears.</div>
+        <dl class="factgrid">
+          <div><dt>Maps</dt><dd>diff · nor_gl · rough · metal · ao</dd></div>
+          <div><dt>Normal</dt><dd>OpenGL (+Y) tangent space</dd></div>
+          <div><dt>Color space</dt><dd>diff sRGB; rest linear</dd></div>
+          <div><dt>Published</dt><dd>2018-06-20</dd></div>
+        </dl>
+        <div class="card-links">
+          <a href="https://polyhaven.com/a/metal_plate" target="_blank" rel="noopener">Source page ↗</a>
+          <button type="button" data-zoom="texture_metal_plate_maps.png" data-caption="metal_plate — actual map sheet decoded from the downloaded JPGs.">PBR maps</button>
+          <button type="button" data-zoom="candidates_textures/metal_plate.png" data-caption="Metal Plate — official Poly Haven preview sphere (curation reference only).">Official preview</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 02 CANDIDATES ============ -->
+<section class="sec" id="candidates" style="background:linear-gradient(180deg,var(--bg2),var(--bg))">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">02 — Candidate comparison</p>
+        <h2>What we looked at,<br><em>and why it lost.</em></h2>
+      </div>
+      <p>Eleven Poly Haven props, ten HDRIs and three metal textures were reviewed from local previews before any payload was fetched. Only the six models, one HDRI and one texture below were downloaded — <strong>the rejected candidates cost zero bandwidth</strong> and are documented, not discarded silently.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Models — 11 reviewed, 6 downloaded</h3>
+        <span class="note">Contact sheet · local thumbnails · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="models_candidates_contact.png" data-caption="Model candidate pool — 11 Poly Haven props reviewed; selected items highlighted. Rejected items were not downloaded.">
+        <img src="models_candidates_contact.png" alt="Contact sheet of 11 Poly Haven model candidates; six selected items highlighted with orange borders" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <div class="scroll-x">
+        <table class="data">
+          <thead><tr><th>Prop / Poly Haven id</th><th>Author</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/metal_tool_chest" target="_blank" rel="noopener">Metal Tool Chest ↗</a><div class="mono tiny">metal_tool_chest</div></td><td>Yann Kervran (Rigging); John Hutcheson (Modeling &amp; Texturing)</td><td><span class="v v-sel">Selected</span></td><td>Anchor piece: opens lid gives a storage story, and the red paint matches the lab accent palette.</td></tr>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/bench_vice_01" target="_blank" rel="noopener">Bench Vice 01 ↗</a><div class="mono tiny">bench_vice_01</div></td><td>Yann Kervran (Rigging); Antanas Kep (Modeling &amp; Texturing)</td><td><span class="v v-sel">Selected</span></td><td>Small, low-poly, clear workshop fixture; mounts on the bench as a task fixture without dominating the scene.</td></tr>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/flathead_screwdriver" target="_blank" rel="noopener">Flathead Screwdriver ↗</a><div class="mono tiny">flathead_screwdriver</div></td><td>Dylan Detwiller (All)</td><td><span class="v v-sel">Selected</span></td><td>Compact, instantly readable hand tool; low triangle count; long thin shape makes a useful grasp test target.</td></tr>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/adjustable_wrench" target="_blank" rel="noopener">Adjustable Wrench ↗</a><div class="mono tiny">adjustable_wrench</div></td><td>Mateusz Sadek (All)</td><td><span class="v v-sel">Selected</span></td><td>Classic industrial hand tool; adds visual variety and a second tool geometry for grasping tasks.</td></tr>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/plastic_crate_03" target="_blank" rel="noopener">Plastic Crate 03 ↗</a><div class="mono tiny">plastic_crate_03</div></td><td>Pacific Penguin (All)</td><td><span class="v v-sel">Selected</span></td><td>Parts bin: red crate ties to the tool chest accent; gives the lab a clear parts-staging element; lattice is genuine geometry.</td></tr>
+<tr class="is-sel"><td><a href="https://polyhaven.com/a/metal_toolbox" target="_blank" rel="noopener">Metal Toolbox ↗</a><div class="mono tiny">metal_toolbox</div></td><td>Mateusz Sadek (All)</td><td><span class="v v-opt">Optional</span></td><td>Optional inclusion — permissive CC0, small footprint (2.75 MB), olive-green counterpoint; can be dropped to keep the scene lean.</td></tr>
+<tr class="is-rej"><td><a href="https://polyhaven.com/a/drill_press_01" target="_blank" rel="noopener">Drill Press 01 ↗</a><div class="mono tiny">drill_press_01</div></td><td>Viktor</td><td><span class="v v-rej">Rejected</span></td><td>Tall floor-standing machine; large visual footprint would dominate the compact bench scene; adds little to the gear-drive/hand story. No payload downloaded.</td></tr>
+<tr class="is-rej"><td><a href="https://polyhaven.com/a/industrial_pastic_container" target="_blank" rel="noopener">Industrial Plastic Container ↗</a><div class="mono tiny">industrial_pastic_container</div></td><td>Galo Benivegna</td><td><span class="v v-rej">Rejected</span></td><td>Large saturated-blue bin (note Poly Haven&#x27;s asset id is spelled &#x27;pastic&#x27;); blue clashes with the red/graphite/orange palette; plastic_crate_03 chosen instead. No payload downloaded.</td></tr>
+<tr class="is-rej"><td><a href="https://polyhaven.com/a/industrial_storage_cart" target="_blank" rel="noopener">Industrial Storage Cart ↗</a><div class="mono tiny">industrial_storage_cart</div></td><td>Jule Bielitz</td><td><span class="v v-rej">Rejected</span></td><td>Large green cabinet cart; duplicates the storage role of the tool chest + optional toolbox. No payload downloaded.</td></tr>
+<tr class="is-rej"><td><a href="https://polyhaven.com/a/portable_welding_cart" target="_blank" rel="noopener">Portable Welding Cart ↗</a><div class="mono tiny">portable_welding_cart</div></td><td>Georgii Gorbunov</td><td><span class="v v-rej">Rejected</span></td><td>Gas cylinders / welding cart — off-theme for a precision electronics/mechanical lab. No payload downloaded.</td></tr>
+<tr class="is-rej"><td><a href="https://polyhaven.com/a/tool_cart" target="_blank" rel="noopener">Tool Cart ↗</a><div class="mono tiny">tool_cart</div></td><td>Savva Zakharov</td><td><span class="v v-rej">Rejected</span></td><td>Green rolling cart; duplicates bench/storage function; could substitute if a mobile bench were needed. No payload downloaded.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono tiny" style="color:var(--dim);margin:12px 0 0">Pre-existing raw candidate sheet also kept at <a href="candidates_polyhaven_contact.png" target="_blank">candidates_polyhaven_contact.png</a> · 11 originals in <a href="candidates_polyhaven/" target="_blank">candidates_polyhaven/</a>.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>HDRI — 10 reviewed, 1 downloaded</h3>
+        <span class="note">Contact sheet · local previews · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="hdri_candidates_contact.png" data-caption="HDRI candidates — 10 Poly Haven 1k environments evaluated for a modern precision lab; aerodynamics_workshop selected.">
+        <img src="hdri_candidates_contact.png" alt="Contact sheet of ten HDRI candidates with aerodynamics_workshop highlighted as selected" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);max-width:92ch;margin:0">Runner-up: <b style="color:var(--ink)">Machine Shop 02</b> (spacious, clean machine hall) — kept as fallback, not downloaded. Rejected: <i>Empty Workshop</i> (rustic brick shed), the other machine halls/foundry (heavy industrial, darker), <i>University Workshop</i> (wood-dominated carpentry), and the white/green studios (no lab identity or period look). All ten were inspected at 640 × 400 before selection.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="block-head">
+        <h3>Texture — 3 reviewed, 1 downloaded</h3>
+        <span class="note">Contact sheet · local previews · selected highlighted</span>
+      </div>
+      <div class="sheet" data-zoom="texture_candidates_contact.png" data-caption="Texture candidates — metal_plate, metal_plate_02 and blue_metal_plate; metal_plate selected as the darkest industrial metal.">
+        <img src="texture_candidates_contact.png" alt="Contact sheet of three metal texture candidates on preview spheres with metal_plate highlighted as selected" loading="lazy">
+        <span class="zoom-hint">Enlarge ⤢</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);max-width:92ch;margin:0"><b style="color:var(--ink)">Metal Plate 02</b> is heavily rusted/corroded sheet; <b style="color:var(--ink)">Blue Metal Plate</b> is scratched <i>painted</i> blue steel, not a dark metal. Neither fits a graphite/steel/orange precision-lab palette as well as the dark diamond plate. No clean brushed-metal set exists in the category — accepted as a documented limitation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 HAND ============ -->
+<section class="sec" id="hand">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">03 — Hand selection</p>
+        <h2>Five fingers,<br><em>MIT, and a real MJCF.</em></h2>
+      </div>
+      <p>Five open-source anthropomorphic hands were checked against primary sources (GitHub files at pinned commits, paper and OSF records) on 2026-12-25. The brief's shorthand on two candidates did not survive verification — both corrections are recorded below. <strong>CRAFT Hand is the only candidate that is five-fingered, fully articulated, MIT-licensed with a ready MuJoCo model, and in scope for a lightweight lab hand.</strong></p>
+    </div>
+
+    <div class="hand-hero reveal">
+      <div class="hand-pick">
+        <div class="k">Selected · anthropomorphic dexterous hand</div>
+        <h3>CRAFT Hand</h3>
+        <p>Five-finger tendon-driven hand from a UC Irvine + University of Illinois Urbana-Champaign collaboration: rigid PLA links with soft TPU joints, motors behind the wrist driving tendons. The project provides an MJCF with meshes (20 STL parts) ready to load in MuJoCo, and an MIT Python API for position/velocity/current control and calibration.</p>
+        <div class="pills"><span class="pill">5 fingers</span><span class="pill">20 finger joints</span><span class="pill">15 actuators + 5 coupled</span><span class="pill">MIT</span><span class="pill">MJCF + 20 STLs</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Local: <span class="mono" style="color:var(--accent2)">assets/hand/CRAFT-hand-MJCF/</span> @ <span class="mono">473ea3ef6158</span> (2026-06-04) · MIT © 2026 Leo Lin preserved in <span class="mono">LICENSE</span>. Hand task owns the mechanical audit and collision proxies.</p>
+        <div class="card-links" style="border-top-color:rgba(255,255,255,.14)">
+          <a href="https://github.com/craft-hand/CRAFT-hand-MJCF" target="_blank" rel="noopener">CRAFT-hand-MJCF ↗</a>
+          <a href="https://github.com/craft-hand/CRAFT-Hand_API" target="_blank" rel="noopener">CRAFT-Hand_API ↗</a>
+          <a href="https://ics.uci.edu/2026/09/21/uc-irvine-researchers-develop-open-source-3d-printed-robotic-hand-with-human-like-dexterity/" target="_blank" rel="noopener">UC Irvine announcement ↗</a>
+        </div>
+      </div>
+      <dl class="hand-facts">
+        <div><dt>Verified fingers</dt><dd>5<small>thumb, index, middle, ring, pinky — 4 joints each in the MJCF</small></dd></div>
+        <div><dt>Joints in MJCF</dt><dd>20<small>15 position actuators + 5 equality-coupled distal joints</small></dd></div>
+        <div><dt>License</dt><dd>MIT<small>both MJCF and API repositories; root LICENSE © 2026 Leo Lin</small></dd></div>
+        <div><dt>Simulation ready</dt><dd>MuJoCo<small>craft_hand.xml + 20 STL meshes, loaded by the hand task</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="scroll-x reveal">
+      <table class="data">
+        <thead><tr><th>Candidate</th><th>Fingers · DoF</th><th>License verification (2026-12-25)</th><th>Fit / verdict</th></tr></thead>
+        <tbody>
+          <tr class="is-sel">
+            <td><a href="https://github.com/craft-hand/CRAFT-hand-MJCF" target="_blank" rel="noopener">CRAFT Hand ↗</a><div class="mono tiny">craft-hand/CRAFT-hand-MJCF · CRAFT-Hand_API</div></td>
+            <td><b>5 fingers</b> · 20 joints<div class="mono tiny">15 active + 5 coupled passive</div></td>
+            <td><span class="v v-sel">MIT — verified</span><div class="tiny" style="margin-top:5px">MJCF LICENSE: MIT © 2026 Leo Lin; API LICENSE: MIT. Pinned 473ea3ef6158 / ae6e05583af8.</div></td>
+            <td><b style="color:#fff">Selected.</b> Anthropomorphic five-finger, 15 active DoF, soft joints, MIT MJCF + meshes ready for MuJoCo; matches lab scale, dexterity target and open-source story.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/leap-hand/LEAP_Hand_API" target="_blank" rel="noopener">LEAP Hand ↗</a><div class="mono tiny">CMU · leap-hand/LEAP_Hand_API @ b0d00c881d01</div></td>
+            <td>4 fingers · 16 DoF</td>
+            <td><span class="v v-rej">Non-commercial / inconsistent</span><div class="tiny" style="margin-top:5px">README: "Code: MIT; CAD: CC BY-NC-SA". Root LICENSE file: <b>CC BY-NC 4.0</b>. Unresolved conflict; non-commercial terms.</div></td>
+            <td><b>Rejected.</b> Only four fingers; licence conflict and non-commercial restriction rule out a clean open lab asset. <span class="mono tiny">(Brief said "MIT" — corrected.)</span></td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/pollen-robotics/AmazingHand" target="_blank" rel="noopener">Pollen Robotics AmazingHand ↗</a><div class="mono tiny">pollen-robotics/AmazingHand @ 3e8241074df3</div></td>
+            <td>4 fingers · 8 DoF<div class="mono tiny">2 phalanges per finger</div></td>
+            <td><span class="v v-rej">Apache-2.0 + CC BY 4.0</span><div class="tiny" style="margin-top:5px">Code Apache-2.0; mechanical design CC BY 4.0. Permissive, but attribution + separate terms for CAD.</div></td>
+            <td><b>Rejected.</b> Four fingers, two phalanges and 8 DoF — an expressive low-cost hand, not the five-finger dexterous morphology this lab needs.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9041201/" target="_blank" rel="noopener">HRI Hand ↗</a><div class="mono tiny">HardwareX 2020 · OSF DOI 10.17605/OSF.IO/SFPB2</div></td>
+            <td>5 fingers · 15 DoF<div class="mono tiny">6 linear motors · underactuated</div></td>
+            <td><span class="v v-rej">MIT</span><div class="tiny" style="margin-top:5px">Paper, OSF project and GitHub firmware/ROS repos (`hj26-park/...`) all MIT.</div></td>
+            <td><b>Rejected.</b> Five fingers, but underactuated four-bar coupling with only 6 motors; URDF/ROS only (no MuJoCo model); 570 g; lower dexterity and more integration work.</td>
+          </tr>
+          <tr class="is-rej">
+            <td><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand" target="_blank" rel="noopener">Shadow Dexterous Hand ↗</a><div class="mono tiny">Shadow Robot Company · Menagerie E3M5 / sr_common</div></td>
+            <td>5 fingers · 24 joints<div class="mono tiny">Menagerie E3M5 table</div></td>
+            <td><span class="v v-rej">Mixed · proprietary hardware</span><div class="tiny" style="margin-top:5px">Menagerie MJCF <b>Apache-2.0</b>; `sr_common` URDF <b>BSD-3-Clause</b>; ROS drivers <b>GPL-2.0</b>; hardware/design not open.</div></td>
+            <td><b>Rejected.</b> Commercial hardware, multi-licence stack and 24-joint scope; overkill and not an open hardware design. <span class="mono tiny">(Brief said "license restrictions" — MJCF itself is permissive; see note.)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="claimbox reveal">
+      <h4>Claim checks — what verification changed</h4>
+      <ul>
+        <li><b>CRAFT Hand is genuinely five-fingered and MIT.</b> Local <code>craft_hand.xml</code> contains 20 named finger joints (index/middle/ring/pinky/thumb, 4 each), 15 position actuators and 5 equality constraints coupling the distal joint of each finger/thumb — matching the "15 active + 5 coupled passive" brief. GitHub reports MIT for both <code>CRAFT-hand-MJCF</code> and <code>CRAFT-Hand_API</code>; the local LICENSE (© 2026 Leo Lin) is preserved.</li>
+        <li><b>LEAP Hand is not cleanly MIT.</b> The brief described LEAP as MIT; its README does say "Code: MIT License", but the repository root <code>LICENSE</code> is <b>CC BY-NC 4.0</b> and the README calls the CAD CC BY-NC-SA. Until upstream resolves this, it is unusable as an unencumbered lab asset.</li>
+        <li><b>Shadow Hand's simulation model is permissively licensed.</b> The brief said "license restrictions"; the MuJoCo Menagerie <code>shadow_hand</code> MJCF is Apache-2.0 and <code>sr_common</code> is BSD-3-Clause. Restrictions come from the commercial hardware, the GPL-2.0 ROS packages and the non-open design — not a blanket ban on the MJCF. Rejected on hardware openness, mixed terms and scope.</li>
+        <li><b>HRI Hand and AmazingHand are genuinely open</b> (MIT; Apache-2.0 + CC BY 4.0) — they lose on morphology/DoF (4 fingers; 6-motor underactuation; no ready MuJoCo model), not on licence.</li>
+      </ul>
+      <p class="mono tiny" style="color:var(--dim);margin:14px 0 0">Evidence snapshots: <span style="color:var(--muted)">_research/research_raw/</span> · commit SHAs pinned 2026-12-25 · full matrix in <a href="../../docs/ASSET_SELECTION_REPORT.md">docs/ASSET_SELECTION_REPORT.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 GEARS ============ -->
+<section class="sec" id="gears" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">04 — Gear sourcing outcome</p>
+        <h2>No ready pair.<br><em>So we generate it.</em></h2>
+      </div>
+      <p>We searched for a ready-made, openly licensed <strong>17T / 31T module-2 precision involute pair</strong> matching the lab's exact bore, hub, backlash and collision-output requirements. Nothing suitable surfaced — the gear-cad task therefore owns a parametric CAD generator (<span class="mono">tools/generate_gears.py</span> → <span class="mono">assets/gears/</span>) rather than a third-party download.</p>
+    </div>
+
+    <div class="gear-grid">
+      <div class="panel reveal">
+        <h3>Search log &amp; findings</h3>
+        <ul class="searchlog">
+          <li><span class="q">Query · "module 2 spur gear 17 teeth 31 teeth 20 degree involute pair CAD download"</span><span class="no">No open-licensed exact pair.</span> Results were stock catalog pages, a generic parametric generator and unrelated parts.</li>
+          <li><span class="q">KHK stock gears · SS2-17 / SS2-31</span><b>SS2-17 is real</b> (module 2, 17T, 20°, S45C, JIS N8) — a commercial catalog part, not a redistributable CAD pair. The SS2-31 catalog page returned <b>HTTP 410</b> and could not be confirmed. KHK CAD is delivered through PARTcommunity, whose <a href="https://www.cadenas.de/terms-of-use-3d-cad-models" target="_blank" rel="noopener">Terms of Use §8</a> prohibit copies and passing data to third parties.</li>
+          <li><span class="q">Parametric generators · FreeCAD InvoluteGearFeature (LGPL-2.1), iplayfast/GearWorkBench (LGPL-2.1), GrabCAD generator</span><span class="no">Generators, not a ready pair.</span> FreeCAD's feature and GearWorkBench are parametric tools (not fixed assets); the GrabCAD generator is account-gated and carries no clear open licence for redistribution. Reviewed as prior art only — no code copied.</li>
+          <li><span class="q">Spec mismatch even where stock gears exist</span>Stock gears do not provide our combination of 10 mm face, 5.2 / 6.2 mm bores, keyway/flat, hubs, bevels, lightening spokes, ~0.04 mm backlash per flank, and convex per-tooth collision pieces for MuJoCo.</li>
+        </ul>
+        <p class="gear-note">Evidence is web-search based (2026-12-25), not an exhaustive audit of every CAD library. Links: <a href="https://catalog.khkgears.us/printitem/spur-gears/spur-gears-ss/ss2-17" target="_blank" rel="noopener">KHK SS2-17</a> · <a href="https://www.khkgears.co.jp/khk_products/stock_gears_cad_download/" target="_blank" rel="noopener">KHK CAD data</a> · <a href="https://www.cadenas.de/terms-of-use-3d-cad-models" target="_blank" rel="noopener">PARTcommunity terms</a> · <a href="https://github.com/iplayfast/GearWorkBench" target="_blank" rel="noopener">GearWorkBench</a> · <a href="https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/PartDesign/InvoluteGearFeature.py" target="_blank" rel="noopener">FreeCAD InvoluteGearFeature</a>.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Parametric path — what it guarantees</h3>
+        <p>Generating the pair in-repo gives exact control over tooth phase, centre distance and contact ratio, keeps the project free of third-party CAD terms, and produces simulation-ready outputs in one deterministic build.</p>
+        <dl class="gear-spec">
+          <div><dt>Teeth</dt><dd>17T drive · 31T driven</dd></div>
+          <div><dt>Module / PA</dt><dd>2.0 mm · 20°</dd></div>
+          <div><dt>Centre distance</dt><dd>48.0 mm</dd></div>
+          <div><dt>Face width</dt><dd>10 mm</dd></div>
+          <div><dt>Bores</dt><dd>5.2 mm / 6.2 mm</dd></div>
+          <div><dt>Backlash</dt><dd>~0.04 mm per flank</dd></div>
+          <div><dt>Outputs</dt><dd>STL · GLB · spec JSON</dd></div>
+          <div><dt>Collision</dt><dd>per-tooth convex pieces</dd></div>
+        </dl>
+        <p style="font-size:12.5px;color:var(--dim)">Owned by gear-cad (task-2): <span class="mono">tools/generate_gears.py</span>, <span class="mono">assets/gears/</span>, <span class="mono">docs/GEAR_GEOMETRY_AUDIT.md</span>, <span class="mono">docs/GEAR_COLLISION_DESIGN.md</span>. No third-party gear geometry or code is incorporated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 PROVENANCE ============ -->
+<section class="sec" id="provenance">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="k">05 — Provenance &amp; integrity</p>
+        <h2>Every byte,<br><em>accounted for.</em></h2>
+      </div>
+      <p>Downloads ran through the Poly Haven public API on 2026-12-25 (Asia/Shanghai). Every file's <strong>MD5 matched the API manifest</strong>; every file's <strong>SHA-256 is recorded</strong>; every glTF opens with all referenced URIs present. The machine-readable record is <a href="../manifest.json">assets/manifest.json</a>; licence details are in <a href="../LICENSES.md">assets/LICENSES.md</a>.</p>
+    </div>
+
+    <div class="integrity-grid reveal">
+      <div class="stat"><div class="l">Payload</div><div class="n">20.59<em>MB</em></div><p>36 files across 8 assets · all 1k · well under the ~120 MB budget.</p></div>
+      <div class="stat"><div class="l">Checksums</div><div class="n">36<em>/36</em></div><p>MD5 matched Poly Haven's API for every file; SHA-256 recorded per file in the manifest.</p></div>
+      <div class="stat"><div class="l">glTF validation</div><div class="n">6<em>/6</em></div><p>All buffer and texture URIs resolve; 1 material + 3 images per model; 59,882 triangles across six models.</p></div>
+      <div class="stat"><div class="l">Rights</div><div class="n">CC0<em>1.0</em></div><p>Public-domain dedication on all 8 Poly Haven assets. CRAFT Hand MIT licence preserved separately.</p></div>
+    </div>
+
+    <div class="prov-cols">
+      <div class="prov-card reveal">
+        <h4>How the visuals were made</h4>
+        <ul>
+          <li><b>Actual glTF renders</b> — <code>assets/gallery/tools/render_gltf.py</code>, a small NumPy software rasterizer: loads the downloaded glTF with trimesh, transforms geometry into world space, applies the vertex normals + UVs + diffuse texture, directional key/fill shading, z-buffer, 1000 × 720 PNG. <b>No normal or ARM maps are used in these previews</b> — they are diffuse-textured geometry previews, not full PBR beauty renders.</li>
+          <li><b>HDRI tone-map</b> — the downloaded 1k .hdr was read as float32 with OpenCV, exposure 0.5, ACES-style filmic curve and sRGB gamma → <code>hdri_aerodynamics_workshop_equirect.png</code>. This is the real HDR data, not the CDN preview.</li>
+          <li><b>PBR map sheet</b> — the five downloaded JPGs decoded and labelled; <code>texture_metal_plate_maps.png</code>.</li>
+          <li><b>Contact sheets</b> — Pillow layouts of local previews (candidate comparisons) and actual renders (models). Poly Haven CDN previews are used only for identification (see LICENSES §3).</li>
+        </ul>
+      </div>
+      <div class="prov-card reveal">
+        <h4>Runtime notes at a glance</h4>
+        <ul>
+          <li><b>glTF layout:</b> keep each <code>models/&lt;id&gt;/</code> directory intact — <code>&lt;id&gt;_1k.gltf</code>, <code>&lt;id&gt;.bin</code>, <code>textures/*.jpg</code> with relative URIs. Serve the directory for three.js/GLTFLoader.</li>
+          <li><b>Units:</b> metres, Y-up; world bounds recorded per model (tool chest 0.685 × 0.652 × 0.407 m; vice 0.200 × 0.285 × 0.396 m; wrench 0.068 × 0.254 × 0.031 m; screwdriver 0.030 × 0.261 × 0.030 m; crate 0.481 × 0.266 × 0.265 m; toolbox 0.400 × 0.305 × 0.271 m).</li>
+          <li><b>MuJoCo:</b> does not load .gltf directly — convert visuals to OBJ/STL/GLB/MJCF or reserve glTF for web. Use simplified convex/capsule collision; never the 21.7k-tri crate lattice.</li>
+          <li><b>HDRI:</b> environment/IBL light probe and look reference; MuJoCo's renderer does not consume .hdr directly. Warm key camera-right/front, cool ceiling fill, red floor bounce. 1k is soft for hero backplates — 2k/4k remain available upstream.</li>
+          <li><b>Texture:</b> diff sRGB; nor_gl is OpenGL +Y; rough/metal/AO linear. No packed ARM downloaded for this texture — combine channels. Worn diamond plate for background surfaces only.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prov-card reveal" style="margin-bottom:6px">
+      <h4>Provenance files &amp; reproduction</h4>
+      <ul style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));display:grid;gap:7px">
+        <li><code>assets/polyhaven/provenance/api/</code> — raw Poly Haven <code>info_{id}.json</code> + <code>files_{id}.json</code> for all 8 selected assets</li>
+        <li><code>assets/polyhaven/provenance/download_log.json</code> — 36 entries: local path, URL, bytes, MD5 check, SHA-256</li>
+        <li><code>assets/polyhaven/provenance/gltf_validation.json</code> — URI + triangle validation for 6 glTFs</li>
+        <li><code>assets/polyhaven/provenance/model_bounds.json</code> — world-space bounds from trimesh</li>
+        <li><code>assets/gallery/tools/</code> — renderer, gallery image/sheet builders, candidate sheet, manifest builder</li>
+        <li><code>_research/research_raw/</code> — pinned README / LICENSE snapshots for the hand candidates</li>
+      </ul>
+      <p style="margin-top:12px;font-size:12px;color:var(--dim)">Download date: <b style="color:var(--muted)">2026-12-25</b> · API: <span class="mono">api.polyhaven.com/files/{id}</span> · source site: <a href="https://polyhaven.com" target="_blank" rel="noopener">polyhaven.com</a> · license page: <a href="https://polyhaven.com/license" target="_blank" rel="noopener">polyhaven.com/license</a> · public API archived snapshots included above.</p>
+    </div>
+
+    <details class="checks">
+      <summary>
+        <span class="left"><span class="plus">+</span><span><b>SHA-256 checksum explorer</b> — all 36 downloaded files</span></span>
+        <span class="meta">full SHA-256 · bytes · MD5 ✓ vs API</span>
+      </summary>
+      <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Asset</th><th>Local path (under assets/polyhaven/)</th><th>Bytes</th><th>SHA-256</th><th>MD5 ✓</th></tr></thead>
+          <tbody>
+<tr><td><span class="mono tiny">metal_tool_chest</span></td><td class="wrap"><span class="mono tiny">models/metal_tool_chest/metal_tool_chest_1k.gltf</span></td><td class="num">12,256</td><td class="wrap"><span class="mono tiny hash">2f66fbb723cd52382f73daec184b68d9b36842a488ecaf120e5c3a6354e9dea4</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_tool_chest</span></td><td class="wrap"><span class="mono tiny">models/metal_tool_chest/metal_tool_chest.bin</span></td><td class="num">434,496</td><td class="wrap"><span class="mono tiny hash">c2bde4e96af4aad171e57e00ff78f0aa9e3b603286a2c74cd6d7c2a20c487342</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_tool_chest</span></td><td class="wrap"><span class="mono tiny">models/metal_tool_chest/textures/metal_tool_chest_arm_1k.jpg</span></td><td class="num">755,794</td><td class="wrap"><span class="mono tiny hash">d5552ee63ac9bc53527ee1bf19bcbd31d8424bcc15fe9861f79bba917e857828</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_tool_chest</span></td><td class="wrap"><span class="mono tiny">models/metal_tool_chest/textures/metal_tool_chest_diff_1k.jpg</span></td><td class="num">552,016</td><td class="wrap"><span class="mono tiny hash">da37ba2a8d064637c7206cb091597275986e788ce379bee58a96c949cce06511</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_tool_chest</span></td><td class="wrap"><span class="mono tiny">models/metal_tool_chest/textures/metal_tool_chest_nor_gl_1k.jpg</span></td><td class="num">604,781</td><td class="wrap"><span class="mono tiny hash">bc5a4009a544a9504849b951afd984d6ac7c5adb0d43c5a08c0a834f8e811a01</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">bench_vice_01</span></td><td class="wrap"><span class="mono tiny">models/bench_vice_01/bench_vice_01_1k.gltf</span></td><td class="num">13,222</td><td class="wrap"><span class="mono tiny hash">52e61b473f1a7840ddbdabf024cca8dd32e07f694bd247e3a74e8ef5d9a101e2</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">bench_vice_01</span></td><td class="wrap"><span class="mono tiny">models/bench_vice_01/bench_vice_01.bin</span></td><td class="num">131,404</td><td class="wrap"><span class="mono tiny hash">47b80c649a7791a7f3ea95d3dca929506a8c2e89506d3982a1a3380dcd3333ee</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">bench_vice_01</span></td><td class="wrap"><span class="mono tiny">models/bench_vice_01/textures/bench_vice_01_arm_1k.jpg</span></td><td class="num">704,241</td><td class="wrap"><span class="mono tiny hash">49d396c052622c12864e3cbfa7dc982e0bb4117bc37fccc15703a97af1b9f24c</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">bench_vice_01</span></td><td class="wrap"><span class="mono tiny">models/bench_vice_01/textures/bench_vice_01_diff_1k.jpg</span></td><td class="num">724,482</td><td class="wrap"><span class="mono tiny hash">e453c1bc7c283fb6a9c8da0638173809dfafb8310f5e81112705f5ecf88b5ab7</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">bench_vice_01</span></td><td class="wrap"><span class="mono tiny">models/bench_vice_01/textures/bench_vice_01_nor_gl_1k.jpg</span></td><td class="num">866,287</td><td class="wrap"><span class="mono tiny hash">691b3a3888e689785bdd792522769839cd662d841071e2ea11184b70c012a65e</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">flathead_screwdriver</span></td><td class="wrap"><span class="mono tiny">models/flathead_screwdriver/flathead_screwdriver_1k.gltf</span></td><td class="num">2,848</td><td class="wrap"><span class="mono tiny hash">68518d28dcd55f26ba68fbdeec7b7a6b2b2fa688f96519f65fceac32b230d60a</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">flathead_screwdriver</span></td><td class="wrap"><span class="mono tiny">models/flathead_screwdriver/flathead_screwdriver.bin</span></td><td class="num">63,656</td><td class="wrap"><span class="mono tiny hash">d6cf744aa352c7ed92532c2aaa98e84baf2936361aa07025a6665a8d9ca0b9b0</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">flathead_screwdriver</span></td><td class="wrap"><span class="mono tiny">models/flathead_screwdriver/textures/flathead_screwdriver_arm_1k.jpg</span></td><td class="num">605,478</td><td class="wrap"><span class="mono tiny hash">ce2bc32aa261c2992b4d05510aabddca53df17fe5ab28fabb2d762e0c1d584c5</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">flathead_screwdriver</span></td><td class="wrap"><span class="mono tiny">models/flathead_screwdriver/textures/flathead_screwdriver_diff_1k.jpg</span></td><td class="num">547,614</td><td class="wrap"><span class="mono tiny hash">6b281acc2d4a1a50758bca3230d4e1077fb12975798412d48734ee3ef5247864</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">flathead_screwdriver</span></td><td class="wrap"><span class="mono tiny">models/flathead_screwdriver/textures/flathead_screwdriver_nor_gl_1k.jpg</span></td><td class="num">663,232</td><td class="wrap"><span class="mono tiny hash">fe4b098af6a384e104beed71bb4a08b0e5b476844a7c267fa8d4c88cdacdcc68</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">adjustable_wrench</span></td><td class="wrap"><span class="mono tiny">models/adjustable_wrench/adjustable_wrench_1k.gltf</span></td><td class="num">5,659</td><td class="wrap"><span class="mono tiny hash">1fc7df249bd4aa5f8cad48eb0b23381bad305b17a3095d06758d76ac1605fea1</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">adjustable_wrench</span></td><td class="wrap"><span class="mono tiny">models/adjustable_wrench/adjustable_wrench.bin</span></td><td class="num">189,556</td><td class="wrap"><span class="mono tiny hash">6a61050c0eb32f4139c49168fe403f04d255e9ca9255bc293e4cd4f503bd5883</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">adjustable_wrench</span></td><td class="wrap"><span class="mono tiny">models/adjustable_wrench/textures/adjustable_wrench_arm_1k.jpg</span></td><td class="num">872,289</td><td class="wrap"><span class="mono tiny hash">0fe9de7c2fce586621364cc02549d524e31b99831d93b330a51175b42e4a276a</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">adjustable_wrench</span></td><td class="wrap"><span class="mono tiny">models/adjustable_wrench/textures/adjustable_wrench_diff_1k.jpg</span></td><td class="num">783,317</td><td class="wrap"><span class="mono tiny hash">d4725eb3c741e337c28c0ed57712ecdfb5f3ee34f130907e34cea0b8e7809595</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">adjustable_wrench</span></td><td class="wrap"><span class="mono tiny">models/adjustable_wrench/textures/adjustable_wrench_nor_gl_1k.jpg</span></td><td class="num">791,361</td><td class="wrap"><span class="mono tiny hash">68eb00858eefe4d80a75640c81dc4b202a3b946fd5800d7d2ea3cad29d8e0120</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">plastic_crate_03</span></td><td class="wrap"><span class="mono tiny">models/plastic_crate_03/plastic_crate_03_1k.gltf</span></td><td class="num">2,817</td><td class="wrap"><span class="mono tiny hash">cb4629a4ab7e6f7aa5d6ba9d3dcd6affe59553386acc7612cd5a8bb8f263f05f</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">plastic_crate_03</span></td><td class="wrap"><span class="mono tiny">models/plastic_crate_03/plastic_crate_03.bin</span></td><td class="num">897,608</td><td class="wrap"><span class="mono tiny hash">bbe5394d543ab57819e926bd23158e8c00706b929273508d79e3b3230001b33e</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">plastic_crate_03</span></td><td class="wrap"><span class="mono tiny">models/plastic_crate_03/textures/plastic_crate_03_arm_1k.jpg</span></td><td class="num">937,207</td><td class="wrap"><span class="mono tiny hash">b102504f012af9f5b8d3e229a106f6cd74df485f3650558e03fad22b33147452</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">plastic_crate_03</span></td><td class="wrap"><span class="mono tiny">models/plastic_crate_03/textures/plastic_crate_03_diff_1k.jpg</span></td><td class="num">730,169</td><td class="wrap"><span class="mono tiny hash">fb7f0b70da651e260aec7ee3506ecdc8aad62e65d2bf9341609e2a18749591bd</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">plastic_crate_03</span></td><td class="wrap"><span class="mono tiny">models/plastic_crate_03/textures/plastic_crate_03_nor_gl_1k.jpg</span></td><td class="num">772,566</td><td class="wrap"><span class="mono tiny hash">a7d01166ab720a51036e9390cb6aa2f8ef057b9d976062bf78205a089100e087</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_toolbox</span></td><td class="wrap"><span class="mono tiny">models/metal_toolbox/metal_toolbox_1k.gltf</span></td><td class="num">10,717</td><td class="wrap"><span class="mono tiny hash">9b8d240f1e41e83119771a063e4f4b4bb9ddfefd47f9f5baeda998107aa135c5</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_toolbox</span></td><td class="wrap"><span class="mono tiny">models/metal_toolbox/metal_toolbox.bin</span></td><td class="num">468,892</td><td class="wrap"><span class="mono tiny hash">fe5551028e5b398c78c86911abf549010f83831c30b01593ca3eb3d8ba7ceae7</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_toolbox</span></td><td class="wrap"><span class="mono tiny">models/metal_toolbox/textures/metal_toolbox_arm_1k.jpg</span></td><td class="num">1,033,149</td><td class="wrap"><span class="mono tiny hash">97676b2324b105b710904b20bfdeb32bfce3c6b4ccaaf215827b37961fc22763</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_toolbox</span></td><td class="wrap"><span class="mono tiny">models/metal_toolbox/textures/metal_toolbox_diff_1k.jpg</span></td><td class="num">661,804</td><td class="wrap"><span class="mono tiny hash">21e1d21880e49db3fde0457d53b78a70db61234a201da9f0181dd0880b110473</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_toolbox</span></td><td class="wrap"><span class="mono tiny">models/metal_toolbox/textures/metal_toolbox_nor_gl_1k.jpg</span></td><td class="num">572,273</td><td class="wrap"><span class="mono tiny hash">7ba19a233bcfff9c3d95b62c3a992c8e19cb2d6355c98d6e12bdc756a8af44cf</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">aerodynamics_workshop</span></td><td class="wrap"><span class="mono tiny">hdris/aerodynamics_workshop_1k.hdr</span></td><td class="num">1,488,808</td><td class="wrap"><span class="mono tiny hash">a023beb0e6c4835c39fd5b6a6b0617abeac29c6cc7a9831037d79a5ee98dab92</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_plate</span></td><td class="wrap"><span class="mono tiny">textures/metal_plate/metal_plate_ao_1k.jpg</span></td><td class="num">565,996</td><td class="wrap"><span class="mono tiny hash">715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_plate</span></td><td class="wrap"><span class="mono tiny">textures/metal_plate/metal_plate_diff_1k.jpg</span></td><td class="num">692,234</td><td class="wrap"><span class="mono tiny hash">c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_plate</span></td><td class="wrap"><span class="mono tiny">textures/metal_plate/metal_plate_metal_1k.jpg</span></td><td class="num">884,738</td><td class="wrap"><span class="mono tiny hash">ad13cd09b12dd7b14efd3796f17d9be969644497620d9351cb7cafb450979b19</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_plate</span></td><td class="wrap"><span class="mono tiny">textures/metal_plate/metal_plate_nor_gl_1k.jpg</span></td><td class="num">770,307</td><td class="wrap"><span class="mono tiny hash">994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b</span></td><td class="num">✓</td></tr>
+<tr><td><span class="mono tiny">metal_plate</span></td><td class="wrap"><span class="mono tiny">textures/metal_plate/metal_plate_rough_1k.jpg</span></td><td class="num">775,206</td><td class="wrap"><span class="mono tiny hash">756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1</span></td><td class="num">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot">Source URLs for every row are in assets/manifest.json → assets[*].files[*].download_url · MD5 compared against the Poly Haven files API · SHA-256 computed locally 2026-12-25.</div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="#top"><span class="mark">B</span>BIONIC HAND LAB <small>/ ASSET CURATION</small></a>
+      <p>Task-1 deliverable by asset-scout. Visual gallery for the open-source Bionic Hand Lab workcell: Poly Haven CC0 workshop assets, CRAFT Hand (MIT) and the parametric 17T/31T gear drive. Preview thumbnails remain Poly Haven website content — curation use only. Assets downloaded 2026-12-25.</p>
+    </div>
+    <div class="foot-links">
+      <a href="../manifest.json">Manifest</a>
+      <a href="../LICENSES.md">Licenses</a>
+      <a href="../../docs/ASSET_SELECTION_REPORT.md">Report</a>
+      <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven CC0 ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">✕</button>
+    <img id="lbImg" src="" alt="">
+    <div class="cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Lightbox
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  function openLb(src,cap){ lbImg.src=src; lbImg.alt=cap||''; lbCap.textContent=cap||''; lb.classList.add('open'); document.body.classList.add('lb-open'); }
+  function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lb-open'); }
+  document.querySelectorAll('[data-zoom]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); openLb(el.getAttribute('data-zoom'), el.getAttribute('data-caption')); });
+  });
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+
+  // Reveal on scroll
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){ items.forEach(function(el){el.classList.add('in');}); }
+  else {
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // Scroll-spy for subnav
+  var links=Array.prototype.slice.call(document.querySelectorAll('.subnav a[href^="#"]'));
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y=window.scrollY+120, best=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) best=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===best); });
+  }
+  window.addEventListener('scroll',spy,{passive:true}); spy();
+})();
+</script>
+
+</body>
+</html>

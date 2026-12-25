@@ -1,0 +1,166 @@
+{
+  "schema": "bhl.recovery_study.v1",
+  "created_at": "2026-12-25T18:16:43+08:00",
+  "study": "Hand dexterity: controller-gain fault injection -> physics-state failure detection -> nominal-gain retry",
+  "scope_note": "Recovery of a controller-gain fault on the grasp/lift test; NOT full-assembly failure recovery. The gear remains free; no pose writes.",
+  "fault": {
+    "type": "controller_gain_detune",
+    "hand_kp_nominal": 3.0,
+    "hand_kp_fault": 0.1,
+    "hand_kv": 0.2,
+    "hand_force_limit_nm": 1.2
+  },
+  "attempt_1": {
+    "lift_peak_mm": 0.038,
+    "lift_hold_mean_mm": 0.002,
+    "hold_contact_fraction": 0.239,
+    "max_hand_contact_force_n": 0.317,
+    "hand_contact_frames": 21,
+    "pin_clearance_at_peak_mm": -9.962,
+    "final_pos_mm": [
+      11.99,
+      77.8,
+      25.01
+    ],
+    "label": "attempt_1_low_gain",
+    "kp": 0.1
+  },
+  "detection": {
+    "failed": true,
+    "planner_action": {
+      "state": "failed",
+      "reason": "timeout > 2.0s",
+      "code": "timeout",
+      "go_to": "recover",
+      "recover_to": "grasp",
+      "elapsed_s": 2.4
+    },
+    "planner": {
+      "current": "grasp",
+      "start": "lift",
+      "states": [
+        {
+          "id": "approach",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "grasp",
+          "status": "active",
+          "elapsed_s": 0.0,
+          "detail": "retry after recovery",
+          "recover_to": null
+        },
+        {
+          "id": "lift",
+          "status": "failed",
+          "elapsed_s": 2.4,
+          "detail": "timeout > 2.0s",
+          "recover_to": "grasp"
+        },
+        {
+          "id": "reorient",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "align",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "insert",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "mesh",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "lock",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "verify",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        },
+        {
+          "id": "recover",
+          "status": "passed",
+          "elapsed_s": 0.0,
+          "detail": "nominal gains restored; re-grasp lift mean 6.83 mm",
+          "recover_to": "grasp"
+        },
+        {
+          "id": "complete",
+          "status": "pending",
+          "elapsed_s": 0.0,
+          "detail": "",
+          "recover_to": null
+        }
+      ],
+      "history": [
+        {
+          "event": "start",
+          "stage": "lift",
+          "detail": ""
+        },
+        {
+          "event": "fail",
+          "stage": "lift",
+          "detail": "timeout: timeout > 2.0s"
+        },
+        {
+          "event": "recovered",
+          "stage": "recover",
+          "detail": "-> grasp"
+        }
+      ],
+      "recoveries": 1
+    }
+  },
+  "recovery": {
+    "lift_peak_mm": 7.624,
+    "lift_hold_mean_mm": 6.826,
+    "hold_contact_fraction": 1.0,
+    "max_hand_contact_force_n": 0.245,
+    "hand_contact_frames": 88,
+    "pin_clearance_at_peak_mm": -2.376,
+    "final_pos_mm": [
+      12.71,
+      78.15,
+      31.43
+    ],
+    "label": "recovery_2_nominal_gain",
+    "kp": 3.0
+  },
+  "recovery_action": {
+    "state": "recovered",
+    "go_to": "grasp"
+  },
+  "final": {
+    "seat_offset_after_recovery_mm": 0.133,
+    "final_lift_mm": -0.001,
+    "finite": true
+  },
+  "conclusion": "Detuned kp=0.1 servo gains produce a real lift failure (lift 0.00 mm, contact fraction 0.24); the planner detects timeout at 'lift' and proposes recovery to grasp. After restoring nominal gains, re-opening and re-approaching, the hand re-grasps and lifts 6.83 mm mean (peak 7.62 mm), then returns the part. This demonstrates detection and a controller-level retry for the dexterity test only.",
+  "wall_seconds": 2.36
+}

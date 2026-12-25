@@ -1,0 +1,129 @@
+{
+ "schema": "bhl.p3_animation.mesh_check.v1",
+ "method": "2D convex hulls of the 31 real collision tooth STL pieces; SAT separation; centres A=(12.1,68.1), B=(60.1,68.1) mm, 48.000 mm apart.",
+ "conclusion": "At the animation mesh phase relation all sampled seated/transmission states keep a small positive tooth clearance (~0.076-0.077 mm, no overlap). Correct phase at y17=0,y31=0 also ~0.077 mm; a half-pitch error (y31=5.806 deg) gives ~-2.875 mm overlap, confirming the check is sensitive.",
+ "animation_samples": [
+  {
+   "t": 44.2,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": false
+  },
+  {
+   "t": 45,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": false
+  },
+  {
+   "t": 46,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": false
+  },
+  {
+   "t": 47,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": false
+  },
+  {
+   "t": 48,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 52,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 54.5,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.193548,
+   "minClearanceMm": 0.0769,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 57,
+   "gear17YawDeg": 18.318746,
+   "gear31YawDeg": 164.147784,
+   "minClearanceMm": 0.0759,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 59,
+   "gear17YawDeg": 104.966416,
+   "gear31YawDeg": 116.63132,
+   "minClearanceMm": 0.0764,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 61,
+   "gear17YawDeg": 170.620802,
+   "gear31YawDeg": 80.627302,
+   "minClearanceMm": 0.0763,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 63,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.483871,
+   "minClearanceMm": 0.0759,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 65,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.483871,
+   "minClearanceMm": 0.0759,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  },
+  {
+   "t": 72,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.483871,
+   "minClearanceMm": 0.0759,
+   "maxOverlapMm": 0,
+   "phaseErrorDeg": 0,
+   "seated": true
+  }
+ ],
+ "reference": {
+  "correctPhase_y17_0_y31_0_minClearanceMm": 0.0769,
+  "wrongHalfPitch_y31_5.806deg_minClearanceMm": -2.8753
+ },
+ "not_physics": "Kinematic tooth-profile clearance check only; MuJoCo contact/friction/dynamics not simulated for this animation."
+}

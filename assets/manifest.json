@@ -1,0 +1,1386 @@
+{
+  "schema": "bionic-hand-lab/assets-manifest/v1",
+  "project": "Bionic Hand Lab — open-source precision workcell with CRAFT Hand and parametric involute gear drive",
+  "generated_at": "2026-12-25T04:48:00Z",
+  "download_date": "2026-12-25",
+  "locale": "Asia/Shanghai",
+  "prepared_by": "asset-scout (task-1)",
+  "asset_root": "assets/polyhaven",
+  "license_summary": "All 8 downloaded Poly Haven assets are CC0-1.0 (public domain dedication). CRAFT Hand MIT license is preserved separately under assets/hand/CRAFT-hand-MJCF/. Third-party preview images retain Poly Haven website terms; see assets/LICENSES.md.",
+  "source_site": "https://polyhaven.com",
+  "source_license_page": "https://polyhaven.com/license",
+  "download_method": "Poly Haven public API (api.polyhaven.com/files/{id}) + dl.polyhaven.org file URLs; 1k variants only. Every file's MD5 was checked against the API manifest and SHA256 was computed locally; all 36/36 matched.",
+  "summary": {
+    "asset_count": 8,
+    "file_count": 36,
+    "total_bytes": 20588480,
+    "total_megabytes": 20.59,
+    "models": 6,
+    "hdris": 1,
+    "textures": 1,
+    "md5_matches_api": 36,
+    "sha256_recorded": 36
+  },
+  "categories": {
+    "model": {
+      "label": "Workcell 3D models (glTF 2.0, 1k)",
+      "description": "Selected workshop props — hero tool chest, bench vice, two hand tools, parts crate and optional toolbox. Real-world metres, Y-up; .gltf references external .bin and textures/ by relative URI.",
+      "ids": [
+        "metal_tool_chest",
+        "bench_vice_01",
+        "flathead_screwdriver",
+        "adjustable_wrench",
+        "plastic_crate_03",
+        "metal_toolbox"
+      ]
+    },
+    "hdri": {
+      "label": "Environment HDRI (Radiance .hdr, 1k)",
+      "description": "Bright modern industrial wind-tunnel lab used as lighting/look reference.",
+      "ids": [
+        "aerodynamics_workshop"
+      ]
+    },
+    "texture": {
+      "label": "Dark metal PBR material set (1k JPG)",
+      "description": "Worn diamond-plate steel: diffuse, nor_gl, roughness, metalness, AO.",
+      "ids": [
+        "metal_plate"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "metal_tool_chest",
+      "name": "Metal Tool Chest",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Hero workshop prop — red steel tool chest; workshop anchor / storage landmark",
+      "selection": "Selected — anchor piece; opens lid gives storage story; red paint matches lab accent palette.",
+      "status": "selected",
+      "author": "Yann Kervran (Rigging); John Hutcheson (Modeling & Texturing)",
+      "authors": {
+        "Yann Kervran": "Rigging",
+        "John Hutcheson": "Modeling & Texturing"
+      },
+      "source_page": "https://polyhaven.com/a/metal_tool_chest",
+      "api_url": "https://api.polyhaven.com/files/metal_tool_chest",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/metal_tool_chest/metal_tool_chest_1k.gltf",
+          "relative_path": "models/metal_tool_chest/metal_tool_chest_1k.gltf",
+          "role": "gltf",
+          "bytes": 12256,
+          "sha256": "2f66fbb723cd52382f73daec184b68d9b36842a488ecaf120e5c3a6354e9dea4",
+          "md5": "21cb18a2e84ed49f23a98578c543e5ad",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_tool_chest/metal_tool_chest.bin",
+          "relative_path": "models/metal_tool_chest/metal_tool_chest.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 434496,
+          "sha256": "c2bde4e96af4aad171e57e00ff78f0aa9e3b603286a2c74cd6d7c2a20c487342",
+          "md5": "b62c394a4f6764df8993a8965564b390",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_tool_chest/metal_tool_chest.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_tool_chest/textures/metal_tool_chest_arm_1k.jpg",
+          "relative_path": "models/metal_tool_chest/textures/metal_tool_chest_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 755794,
+          "sha256": "d5552ee63ac9bc53527ee1bf19bcbd31d8424bcc15fe9861f79bba917e857828",
+          "md5": "981d128104104cdb6ab86c648e1d7f46",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_tool_chest/textures/metal_tool_chest_diff_1k.jpg",
+          "relative_path": "models/metal_tool_chest/textures/metal_tool_chest_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 552016,
+          "sha256": "da37ba2a8d064637c7206cb091597275986e788ce379bee58a96c949cce06511",
+          "md5": "4deaf0af07e8cadbfbd4975b49f597df",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_tool_chest/textures/metal_tool_chest_nor_gl_1k.jpg",
+          "relative_path": "models/metal_tool_chest/textures/metal_tool_chest_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 604781,
+          "sha256": "bc5a4009a544a9504849b951afd984d6ac7c5adb0d43c5a08c0a834f8e811a01",
+          "md5": "1d53f8a77b5789f6b4e5d72a004bb5bd",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 2359343,
+      "preview": {
+        "path": "assets/gallery/previews/metal_tool_chest.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/metal_tool_chest_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.685,
+        "y": 0.652,
+        "z": 0.407
+      },
+      "stats": {
+        "nodes": 7,
+        "meshes": 7,
+        "materials": 1,
+        "material_names": [
+          "metal_tool_chest"
+        ],
+        "images": 3,
+        "triangles": 13360
+      },
+      "runtime_notes": "glTF 2.0 + external .bin + 3 JPEG textures. Real-world metres, Y-up; bounding box 0.685 x 0.652 x 0.407 m. Rigged lid/drawers are separate nodes; static rest pose is sufficient for MuJoCo (animation not needed). ~13.4k tris, 1 PBR material (diffuse + ARM + normal). Keep .bin and textures/ beside the .gltf; do not flatten or rename URIs. For MuJoCo, load the visual mesh as a static/kinematic prop or build a simple convex hull for collision.",
+      "published_date": "2023-05-01",
+      "polyhaven_categories": [
+        "props",
+        "tools",
+        "industrial",
+        "containers",
+        "rigged",
+        "collection: the_shed"
+      ],
+      "polyhaven_description": "Free 8K model of a worn red steel tool chest - rusted scratches, metal handles and lock; rigged lid and drawers, ideal for garage, workshop or industrial scenes."
+    },
+    {
+      "id": "bench_vice_01",
+      "name": "Bench Vice 01",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Bench fixture / clamp reference on the workbench",
+      "selection": "Selected — small, low-poly, clear workshop fixture; can be mounted on the bench as a task fixture without dominating the scene.",
+      "status": "selected",
+      "author": "Yann Kervran (Rigging); Antanas Kep (Modeling & Texturing)",
+      "authors": {
+        "Yann Kervran": "Rigging",
+        "Antanas Kep": "Modeling & Texturing"
+      },
+      "source_page": "https://polyhaven.com/a/bench_vice_01",
+      "api_url": "https://api.polyhaven.com/files/bench_vice_01",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/bench_vice_01/bench_vice_01_1k.gltf",
+          "relative_path": "models/bench_vice_01/bench_vice_01_1k.gltf",
+          "role": "gltf",
+          "bytes": 13222,
+          "sha256": "52e61b473f1a7840ddbdabf024cca8dd32e07f694bd247e3a74e8ef5d9a101e2",
+          "md5": "732cc8a08f98136922ddc5ef0fad7bba",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bench_vice_01/bench_vice_01_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/bench_vice_01/bench_vice_01.bin",
+          "relative_path": "models/bench_vice_01/bench_vice_01.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 131404,
+          "sha256": "47b80c649a7791a7f3ea95d3dca929506a8c2e89506d3982a1a3380dcd3333ee",
+          "md5": "0f8ba7b2c41f23b4e7461c68c5aca898",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bench_vice_01/bench_vice_01.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/bench_vice_01/textures/bench_vice_01_arm_1k.jpg",
+          "relative_path": "models/bench_vice_01/textures/bench_vice_01_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 704241,
+          "sha256": "49d396c052622c12864e3cbfa7dc982e0bb4117bc37fccc15703a97af1b9f24c",
+          "md5": "3609f55fe2315d08136b3610ba319cc9",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/bench_vice_01/textures/bench_vice_01_diff_1k.jpg",
+          "relative_path": "models/bench_vice_01/textures/bench_vice_01_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 724482,
+          "sha256": "e453c1bc7c283fb6a9c8da0638173809dfafb8310f5e81112705f5ecf88b5ab7",
+          "md5": "3165de5dc903b01d870f0ab0a9933d0a",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/bench_vice_01/textures/bench_vice_01_nor_gl_1k.jpg",
+          "relative_path": "models/bench_vice_01/textures/bench_vice_01_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 866287,
+          "sha256": "691b3a3888e689785bdd792522769839cd662d841071e2ea11184b70c012a65e",
+          "md5": "45262442f2b1e26559407ff89212b625",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bench_vice_01/bench_vice_01_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 2439636,
+      "preview": {
+        "path": "assets/gallery/previews/bench_vice_01.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/bench_vice_01_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.2,
+        "y": 0.285,
+        "z": 0.396
+      },
+      "stats": {
+        "nodes": 16,
+        "meshes": 4,
+        "materials": 1,
+        "material_names": [
+          "bench_vice_01"
+        ],
+        "images": 3,
+        "triangles": 2864
+      },
+      "runtime_notes": "glTF 2.0 + .bin + 3 JPEG textures. Real-world metres, Y-up; 0.200 x 0.285 x 0.396 m. 16 nodes / 4 meshes (body, jaw, bar, handle); 1 material. Rigged jaw is separate; static rest pose fine. ~2.9k tris. Convex-hull collision proxy recommended if dynamic.",
+      "published_date": "2022-12-21",
+      "polyhaven_categories": [
+        "tools",
+        "industrial",
+        "rigged",
+        "collection: the_shed"
+      ],
+      "polyhaven_description": "Free 4K bench vice model with worn, rusty metal, realistic scuffs and grime; rigged jaw - ideal for workshop, garage, or industrial/shed scenes."
+    },
+    {
+      "id": "flathead_screwdriver",
+      "name": "Flathead Screwdriver",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Hand-tool prop — grasp / manipulation candidate",
+      "selection": "Selected — compact, instantly readable hand tool; low triangle count; long thin shape makes it a useful grasp test target.",
+      "status": "selected",
+      "author": "Dylan Detwiller (All)",
+      "authors": {
+        "Dylan Detwiller": "All"
+      },
+      "source_page": "https://polyhaven.com/a/flathead_screwdriver",
+      "api_url": "https://api.polyhaven.com/files/flathead_screwdriver",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/flathead_screwdriver/flathead_screwdriver_1k.gltf",
+          "relative_path": "models/flathead_screwdriver/flathead_screwdriver_1k.gltf",
+          "role": "gltf",
+          "bytes": 2848,
+          "sha256": "68518d28dcd55f26ba68fbdeec7b7a6b2b2fa688f96519f65fceac32b230d60a",
+          "md5": "779dda3407d12f626d6b4c328fee1074",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flathead_screwdriver/flathead_screwdriver_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/flathead_screwdriver/flathead_screwdriver.bin",
+          "relative_path": "models/flathead_screwdriver/flathead_screwdriver.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 63656,
+          "sha256": "d6cf744aa352c7ed92532c2aaa98e84baf2936361aa07025a6665a8d9ca0b9b0",
+          "md5": "69b4ed86011a6b42627a3ee947dd55e1",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/flathead_screwdriver/flathead_screwdriver.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/flathead_screwdriver/textures/flathead_screwdriver_arm_1k.jpg",
+          "relative_path": "models/flathead_screwdriver/textures/flathead_screwdriver_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 605478,
+          "sha256": "ce2bc32aa261c2992b4d05510aabddca53df17fe5ab28fabb2d762e0c1d584c5",
+          "md5": "11017a7efe43289c8657b5d8cb8dc0a4",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/flathead_screwdriver/textures/flathead_screwdriver_diff_1k.jpg",
+          "relative_path": "models/flathead_screwdriver/textures/flathead_screwdriver_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 547614,
+          "sha256": "6b281acc2d4a1a50758bca3230d4e1077fb12975798412d48734ee3ef5247864",
+          "md5": "b03ae253194e804f3f974e6fe1fbf65c",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/flathead_screwdriver/textures/flathead_screwdriver_nor_gl_1k.jpg",
+          "relative_path": "models/flathead_screwdriver/textures/flathead_screwdriver_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 663232,
+          "sha256": "fe4b098af6a384e104beed71bb4a08b0e5b476844a7c267fa8d4c88cdacdcc68",
+          "md5": "55f9df0e8082c1a59183f3c51e64d767",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 1882828,
+      "preview": {
+        "path": "assets/gallery/previews/flathead_screwdriver.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/flathead_screwdriver_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.03,
+        "y": 0.261,
+        "z": 0.03
+      },
+      "stats": {
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "material_names": [
+          "flathead_screwdriver"
+        ],
+        "images": 3,
+        "triangles": 2300
+      },
+      "runtime_notes": "glTF 2.0 + .bin + 3 JPEG textures. Real-world metres, Y-up; 0.030 x 0.261 x 0.030 m, ~2.3k tris, single mesh/material. Very thin; use capsule/convex proxy if it must be grasped; 1k textures are more than enough at this size.",
+      "published_date": "2023-02-15",
+      "polyhaven_categories": [
+        "tools",
+        "props",
+        "industrial",
+        "collection: the_shed"
+      ],
+      "polyhaven_description": "Free 4K model: weathered flathead screwdriver with carved wooden handle, corroded ferrule and worn steel shaft bearing paint marks and realistic workshop wear."
+    },
+    {
+      "id": "adjustable_wrench",
+      "name": "Adjustable Wrench",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Hand-tool prop — grasp / manipulation candidate",
+      "selection": "Selected — classic industrial hand tool; adds visual variety and a second tool geometry for grasping tasks.",
+      "status": "selected",
+      "author": "Mateusz Sadek (All)",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "source_page": "https://polyhaven.com/a/adjustable_wrench",
+      "api_url": "https://api.polyhaven.com/files/adjustable_wrench",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/adjustable_wrench/adjustable_wrench_1k.gltf",
+          "relative_path": "models/adjustable_wrench/adjustable_wrench_1k.gltf",
+          "role": "gltf",
+          "bytes": 5659,
+          "sha256": "1fc7df249bd4aa5f8cad48eb0b23381bad305b17a3095d06758d76ac1605fea1",
+          "md5": "3d0d76e90c269a2715ecc262a6bd623d",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/adjustable_wrench/adjustable_wrench_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/adjustable_wrench/adjustable_wrench.bin",
+          "relative_path": "models/adjustable_wrench/adjustable_wrench.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 189556,
+          "sha256": "6a61050c0eb32f4139c49168fe403f04d255e9ca9255bc293e4cd4f503bd5883",
+          "md5": "b1d05a421b7e7194fd80187075923a67",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/adjustable_wrench/adjustable_wrench.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/adjustable_wrench/textures/adjustable_wrench_arm_1k.jpg",
+          "relative_path": "models/adjustable_wrench/textures/adjustable_wrench_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 872289,
+          "sha256": "0fe9de7c2fce586621364cc02549d524e31b99831d93b330a51175b42e4a276a",
+          "md5": "b5fb4066c620db229f596195243e00a3",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/adjustable_wrench/textures/adjustable_wrench_diff_1k.jpg",
+          "relative_path": "models/adjustable_wrench/textures/adjustable_wrench_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 783317,
+          "sha256": "d4725eb3c741e337c28c0ed57712ecdfb5f3ee34f130907e34cea0b8e7809595",
+          "md5": "1118cb148986000a9cf87609cd75fcd0",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/adjustable_wrench/textures/adjustable_wrench_nor_gl_1k.jpg",
+          "relative_path": "models/adjustable_wrench/textures/adjustable_wrench_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 791361,
+          "sha256": "68eb00858eefe4d80a75640c81dc4b202a3b946fd5800d7d2ea3cad29d8e0120",
+          "md5": "d4f2a70aed711a41200a0f14af8e40da",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/adjustable_wrench/adjustable_wrench_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 2642182,
+      "preview": {
+        "path": "assets/gallery/previews/adjustable_wrench.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/adjustable_wrench_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.068,
+        "y": 0.254,
+        "z": 0.031
+      },
+      "stats": {
+        "nodes": 3,
+        "meshes": 3,
+        "materials": 1,
+        "material_names": [
+          "adjustable_wrench"
+        ],
+        "images": 3,
+        "triangles": 5390
+      },
+      "runtime_notes": "glTF 2.0 + .bin + 3 JPEG textures. Real-world metres, Y-up; 0.068 x 0.254 x 0.031 m, ~5.4k tris, 3 meshes / 1 material. Model lies along +Y; rotate/pose for tray or bench placement. Convex proxy recommended for dynamic use.",
+      "published_date": "2026-06-30",
+      "polyhaven_categories": [
+        "collection: project_lighthouse",
+        "props",
+        "industrial",
+        "tools"
+      ],
+      "polyhaven_description": "Free 8K model of a vintage adjustable wrench: heavy steel jaws, knurled adjuster, sharp teeth, with a scuffed metal frame and a worn wooden handle."
+    },
+    {
+      "id": "plastic_crate_03",
+      "name": "Plastic Crate 03",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Parts bin / container — holds workpieces in the workcell",
+      "selection": "Selected — red crate ties to tool chest accent and gives the lab a clear parts-staging element; the lattice is genuine geometry.",
+      "status": "selected",
+      "author": "Pacific Penguin (All)",
+      "authors": {
+        "Pacific Penguin": "All"
+      },
+      "source_page": "https://polyhaven.com/a/plastic_crate_03",
+      "api_url": "https://api.polyhaven.com/files/plastic_crate_03",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/plastic_crate_03/plastic_crate_03_1k.gltf",
+          "relative_path": "models/plastic_crate_03/plastic_crate_03_1k.gltf",
+          "role": "gltf",
+          "bytes": 2817,
+          "sha256": "cb4629a4ab7e6f7aa5d6ba9d3dcd6affe59553386acc7612cd5a8bb8f263f05f",
+          "md5": "d3022f15f78bb42ea8bec1c211fe25a0",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_03/plastic_crate_03_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/plastic_crate_03/plastic_crate_03.bin",
+          "relative_path": "models/plastic_crate_03/plastic_crate_03.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 897608,
+          "sha256": "bbe5394d543ab57819e926bd23158e8c00706b929273508d79e3b3230001b33e",
+          "md5": "cdfc834a2457dad24547f454d4b48316",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/plastic_crate_03/plastic_crate_03.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/plastic_crate_03/textures/plastic_crate_03_arm_1k.jpg",
+          "relative_path": "models/plastic_crate_03/textures/plastic_crate_03_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 937207,
+          "sha256": "b102504f012af9f5b8d3e229a106f6cd74df485f3650558e03fad22b33147452",
+          "md5": "2cbe3f6f3599f188dfb036b2c957af89",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_03/plastic_crate_03_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/plastic_crate_03/textures/plastic_crate_03_diff_1k.jpg",
+          "relative_path": "models/plastic_crate_03/textures/plastic_crate_03_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 730169,
+          "sha256": "fb7f0b70da651e260aec7ee3506ecdc8aad62e65d2bf9341609e2a18749591bd",
+          "md5": "478440ade2d4079e8ba3bd9de634b620",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_03/plastic_crate_03_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/plastic_crate_03/textures/plastic_crate_03_nor_gl_1k.jpg",
+          "relative_path": "models/plastic_crate_03/textures/plastic_crate_03_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 772566,
+          "sha256": "a7d01166ab720a51036e9390cb6aa2f8ef057b9d976062bf78205a089100e087",
+          "md5": "4c8eaeffbc6d08548e8bfca83ccab827",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_03/plastic_crate_03_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 3340367,
+      "preview": {
+        "path": "assets/gallery/previews/plastic_crate_03.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/plastic_crate_03_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.481,
+        "y": 0.266,
+        "z": 0.265
+      },
+      "stats": {
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "material_names": [
+          "plastic_crate_03"
+        ],
+        "images": 3,
+        "triangles": 21740
+      },
+      "runtime_notes": "glTF 2.0 + .bin + 3 JPEG textures. Real-world metres, Y-up; 0.481 x 0.266 x 0.265 m, 21.7k tris (highest of the set), single mesh/material. Lattice walls are real geometry (no alpha cutout). For collision use a simplified open-box / convex decomposition, not the 21.7k-tri visual mesh.",
+      "published_date": "2026-07-03",
+      "polyhaven_categories": [
+        "collection: project_lighthouse",
+        "containers",
+        "industrial"
+      ],
+      "polyhaven_description": "Free 8K model of a weathered red plastic crate with lattice sides, ribbed frame, open handles, and realistic scuffs, grime, and edge wear."
+    },
+    {
+      "id": "metal_toolbox",
+      "name": "Metal Toolbox",
+      "category": "model",
+      "category_label": "3D model · workcell prop",
+      "role": "Optional secondary container — toolbox / storage beside bench",
+      "selection": "Optional inclusion — permissive license and small footprint (2.75 MB); olive-green gives a quieter counterpoint to the red chest.",
+      "status": "selected (optional)",
+      "author": "Mateusz Sadek (All)",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "source_page": "https://polyhaven.com/a/metal_toolbox",
+      "api_url": "https://api.polyhaven.com/files/metal_toolbox",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k",
+      "format": "glTF 2.0 (.gltf + external .bin + 3 JPEG textures; diffuse, ARM/ORM, normal)",
+      "files": [
+        {
+          "path": "assets/polyhaven/models/metal_toolbox/metal_toolbox_1k.gltf",
+          "relative_path": "models/metal_toolbox/metal_toolbox_1k.gltf",
+          "role": "gltf",
+          "bytes": 10717,
+          "sha256": "9b8d240f1e41e83119771a063e4f4b4bb9ddfefd47f9f5baeda998107aa135c5",
+          "md5": "bffa3fc13c4599e731df432257f11e3a",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_toolbox/metal_toolbox_1k.gltf"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_toolbox/metal_toolbox.bin",
+          "relative_path": "models/metal_toolbox/metal_toolbox.bin",
+          "role": "binary buffer (geometry)",
+          "bytes": 468892,
+          "sha256": "fe5551028e5b398c78c86911abf549010f83831c30b01593ca3eb3d8ba7ceae7",
+          "md5": "0a7b37a276056e8c1c714dd4af0351f9",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/metal_toolbox/metal_toolbox.bin"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_toolbox/textures/metal_toolbox_arm_1k.jpg",
+          "relative_path": "models/metal_toolbox/textures/metal_toolbox_arm_1k.jpg",
+          "role": "ORM packed: R=AO, G=roughness, B=metalness",
+          "bytes": 1033149,
+          "sha256": "97676b2324b105b710904b20bfdeb32bfce3c6b4ccaaf215827b37961fc22763",
+          "md5": "56cabca578fbafd172ab31b8f0a67a49",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_arm_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_toolbox/textures/metal_toolbox_diff_1k.jpg",
+          "relative_path": "models/metal_toolbox/textures/metal_toolbox_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 661804,
+          "sha256": "21e1d21880e49db3fde0457d53b78a70db61234a201da9f0181dd0880b110473",
+          "md5": "63f1832b685c2e55594b6bb82739dacb",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/models/metal_toolbox/textures/metal_toolbox_nor_gl_1k.jpg",
+          "relative_path": "models/metal_toolbox/textures/metal_toolbox_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 572273,
+          "sha256": "7ba19a233bcfff9c3d95b62c3a992c8e19cb2d6355c98d6e12bdc756a8af44cf",
+          "md5": "3e06f4331bd197819713b359af2b3eec",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_nor_gl_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 2746835,
+      "preview": {
+        "path": "assets/gallery/previews/metal_toolbox.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "actual_render": {
+        "path": "assets/gallery/renders/metal_toolbox_gltf.png",
+        "size": [
+          1000,
+          720
+        ],
+        "renderer": "assets/gallery/tools/render_gltf.py (NumPy software rasterizer; glTF geometry + UVs + vertex normals + diffuse textures)"
+      },
+      "dimensions_m": {
+        "x": 0.4,
+        "y": 0.305,
+        "z": 0.271
+      },
+      "stats": {
+        "nodes": 6,
+        "meshes": 6,
+        "materials": 1,
+        "material_names": [
+          "metal_toolbox"
+        ],
+        "images": 3,
+        "triangles": 14228
+      },
+      "runtime_notes": "glTF 2.0 + .bin + 3 JPEG textures. Real-world metres, Y-up; 0.400 x 0.305 x 0.271 m, 14.2k tris, 6 meshes (lid/handle/latches etc.) / 1 material. Optional extra; can be omitted to keep the scene lean.",
+      "published_date": "2026-04-16",
+      "polyhaven_categories": [
+        "collection: project_lighthouse",
+        "containers",
+        "tools",
+        "industrial"
+      ],
+      "polyhaven_description": "Free 4K model of a vintage metal toolbox with chipped olive paint, brass latches, a wood handle with red band, rusted edges and a round badge."
+    },
+    {
+      "id": "aerodynamics_workshop",
+      "name": "Aerodynamics Workshop",
+      "category": "hdri",
+      "category_label": "HDRI · environment lighting",
+      "role": "Environment lighting / IBL for the precision-lab workcell; also a visual reference for the lab look",
+      "selection": "Selected — brightest, cleanest 'modern working lab' of the 10 inspected: wind-tunnel machinery, white walls, large windows, red epoxy floor and workbenches; warm key + cool fill, medium contrast. Stronger lab identity than a generic white studio and cleaner than the heavy machine halls.",
+      "status": "selected",
+      "author": "Oliksiy Yakovlyev (All)",
+      "authors": {
+        "Oliksiy Yakovlyev": "All"
+      },
+      "source_page": "https://polyhaven.com/a/aerodynamics_workshop",
+      "api_url": "https://api.polyhaven.com/files/aerodynamics_workshop",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k (1024 x 512 equirectangular)",
+      "format": "Radiance RGBE .hdr (equirectangular, 32-bit float per channel)",
+      "files": [
+        {
+          "path": "assets/polyhaven/hdris/aerodynamics_workshop_1k.hdr",
+          "relative_path": "hdris/aerodynamics_workshop_1k.hdr",
+          "role": "hdri (Radiance RGBE, equirectangular)",
+          "bytes": 1488808,
+          "sha256": "a023beb0e6c4835c39fd5b6a6b0617abeac29c6cc7a9831037d79a5ee98dab92",
+          "md5": "d697c35023a899f39a6ce2e334b47dec",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/aerodynamics_workshop_1k.hdr"
+        }
+      ],
+      "file_count": 1,
+      "total_bytes": 1488808,
+      "preview": {
+        "path": "assets/gallery/hdri_aerodynamics_workshop_equirect.png",
+        "origin": "Tone-mapped from the actual downloaded .hdr with OpenCV (exposure 0.5, ACES-style filmic curve, sRGB gamma) — proof of downloaded content, not the CDN thumbnail"
+      },
+      "candidate_contact_sheet": "assets/gallery/hdri_candidates_contact.png",
+      "runtime_notes": "Equirectangular 1024x512 .hdr intended as an environment/IBL light probe for the workcell. MuJoCo's built-in renderer does not consume .hdr directly: use it as a reference for light direction/colour (warm windows camera-right/front, cool ceiling fluorescent fill, red floor bounce), or render in three.js/PBR engine with an HDR environment loader. 1k is soft for hero reflections/backplate; fetch 2k/4k from Poly Haven if needed (not downloaded to respect bandwidth budget). Medium contrast; exposure around 0.5–0.7 with filmic tonemap reads well.",
+      "published_date": "2018-11-19",
+      "polyhaven_categories": [
+        "indoor",
+        "urban",
+        "morning-afternoon",
+        "medium contrast",
+        "natural light",
+        "artificial light"
+      ],
+      "polyhaven_description": "Unclipped, free 17K HDRI: industrial workshop with warm morning sunlight through large windows, cool fluorescent fill, medium contrast and industrial reflections."
+    },
+    {
+      "id": "metal_plate",
+      "name": "Metal Plate",
+      "category": "texture",
+      "category_label": "PBR texture · dark industrial metal",
+      "role": "PBR material for workbench top / lab floor / platform base and dark metal panels",
+      "selection": "Selected — darkest and most 'industrial metal' of the three metal texture candidates. LIMITATION: it is worn diamond-plate steel with chipped green paint/rust, NOT a clean brushed finish; Poly Haven's metal category contains no clean brushed-metal set (searched the full 878-texture catalogue for metal/brushed/steel/aluminium/machined). Chosen as the closest 'dark metal' set; for precision machine parts use the procedural satin-titanium / graphite materials authored for the hand and gears instead.",
+      "status": "selected",
+      "author": "Rob Tuytel (All)",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source_page": "https://polyhaven.com/a/metal_plate",
+      "api_url": "https://api.polyhaven.com/files/metal_plate",
+      "license": {
+        "id": "CC0-1.0",
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal (Public Domain Dedication)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_terms": "https://polyhaven.com/license",
+        "summary": "Poly Haven assets are all licensed CC0: use, modify, redistribute and commercial use permitted; attribution not required (appreciated).",
+        "attribution": "Poly Haven — https://polyhaven.com (courtesy credit; not required by CC0)"
+      },
+      "download_date": "2026-12-25",
+      "resolution": "1k (1024 x 1024 per map)",
+      "format": "5 x JPEG 1k PBR maps: diffuse (sRGB), nor_gl (tangent-space OpenGL +Y), roughness, metalness, AO",
+      "files": [
+        {
+          "path": "assets/polyhaven/textures/metal_plate/metal_plate_ao_1k.jpg",
+          "relative_path": "textures/metal_plate/metal_plate_ao_1k.jpg",
+          "role": "ambient occlusion (linear)",
+          "bytes": 565996,
+          "sha256": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd",
+          "md5": "544f16f963e8904495834a94c71c7078",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_ao_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/textures/metal_plate/metal_plate_diff_1k.jpg",
+          "relative_path": "textures/metal_plate/metal_plate_diff_1k.jpg",
+          "role": "baseColor / diffuse (sRGB)",
+          "bytes": 692234,
+          "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+          "md5": "bd9daf4c04046ca392a38b8df955ed26",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/textures/metal_plate/metal_plate_metal_1k.jpg",
+          "relative_path": "textures/metal_plate/metal_plate_metal_1k.jpg",
+          "role": "metalness (linear)",
+          "bytes": 884738,
+          "sha256": "ad13cd09b12dd7b14efd3796f17d9be969644497620d9351cb7cafb450979b19",
+          "md5": "d6d59f8873eec1777a0b30985c2534c6",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_metal_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/textures/metal_plate/metal_plate_nor_gl_1k.jpg",
+          "relative_path": "textures/metal_plate/metal_plate_nor_gl_1k.jpg",
+          "role": "normal map (OpenGL +Y, tangent space)",
+          "bytes": 770307,
+          "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+          "md5": "d379e66130ad6ccff217ac9b13de935d",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg"
+        },
+        {
+          "path": "assets/polyhaven/textures/metal_plate/metal_plate_rough_1k.jpg",
+          "relative_path": "textures/metal_plate/metal_plate_rough_1k.jpg",
+          "role": "roughness (linear)",
+          "bytes": 775206,
+          "sha256": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
+          "md5": "6e1c8672d804b90546a23db621515b16",
+          "md5_matches_polyhaven_api": true,
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_rough_1k.jpg"
+        }
+      ],
+      "file_count": 5,
+      "total_bytes": 3688481,
+      "preview": {
+        "path": "assets/gallery/previews/metal_plate.png",
+        "origin": "Poly Haven CDN thumbnail (900x560) — local copy for curation/gallery"
+      },
+      "map_sheet": "assets/gallery/texture_metal_plate_maps.png",
+      "candidate_contact_sheet": "assets/gallery/texture_candidates_contact.png",
+      "runtime_notes": "Tileable 1k steel diamond-plate. Import diffuse as sRGB base color; nor_gl is OpenGL (+Y) tangent-space — flip G for DirectX conventions. roughness/metal/AO are linear data (do not sRGB-decode). There is no ARM packed map downloaded; combine AO×diffuse, roughness→roughness, metal→metalness. Tile ~4–8x across the bench/floor. 1k is adequate for background sets; step up to 2k for close-up hero surfaces. Because of paint chips/rust, reserve it for background lab surfaces rather than machined precision parts.",
+      "published_date": "2018-06-20",
+      "polyhaven_categories": [
+        "metal",
+        "floor",
+        "man made",
+        "indoor",
+        "outdoor",
+        "dirty"
+      ],
+      "polyhaven_description": "Free 8K texture of worn diamond-plate steel with chipped green paint, rust, pitting and dark oily highlights. Rough, dirty industrial metal surface."
+    }
+  ],
+  "gallery": {
+    "index": "assets/gallery/index.html",
+    "items": [
+      {
+        "path": "assets/gallery/candidates_polyhaven_contact.png",
+        "caption": "Candidate pool — 12 Poly Haven props reviewed before final selection (pre-existing contact sheet)",
+        "kind": "candidate_contact_sheet",
+        "bytes": 1344317,
+        "sha256": "e6c01af7e7b1bfea0184c6b38819887ab64d3d47a059a37b8e201ab98b26bc52"
+      },
+      {
+        "path": "assets/gallery/models_candidates_contact.png",
+        "caption": "Model candidate pool — 11 props reviewed, 6 downloaded; selected highlighted",
+        "kind": "candidate_comparison_sheet",
+        "bytes": 668096,
+        "sha256": "a8771c2000dc284c7f03ea70674f7763ba7a4764e13e00c7b56d502d46593963"
+      },
+      {
+        "path": "assets/gallery/models_gltf_renders_contact.png",
+        "caption": "Selected models — 6 actual glTF renders, with dimensions and triangle counts",
+        "kind": "actual_render_contact_sheet",
+        "bytes": 448533,
+        "sha256": "fb0004199b144e788483acd45b0601ae7eaad6cf41a887a763605a94649ea58b"
+      },
+      {
+        "path": "assets/gallery/hdri_candidates_contact.png",
+        "caption": "HDRI candidates — 10 evaluated, aerodynamics_workshop selected",
+        "kind": "candidate_comparison_sheet",
+        "bytes": 1264310,
+        "sha256": "4478acd802fc086359926ba382f84779290b4bbaeff9e892e64ccddad5c21c54"
+      },
+      {
+        "path": "assets/gallery/texture_candidates_contact.png",
+        "caption": "Texture candidates — 3 dark/industrial metal previews, metal_plate selected",
+        "kind": "candidate_comparison_sheet",
+        "bytes": 434943,
+        "sha256": "5003f5cc232fb2b55d666d4230f653fad80cb3e0e8a3c0c2f0f17a0eff5fbc8b"
+      },
+      {
+        "path": "assets/gallery/texture_metal_plate_maps.png",
+        "caption": "metal_plate PBR maps — decoded from the 5 downloaded JPG files",
+        "kind": "actual_texture_maps_sheet",
+        "bytes": 715549,
+        "sha256": "8c33c5f9926b51c5b68f7a02a86f3555a7889c4c83aadad81d85839cc86fc558"
+      },
+      {
+        "path": "assets/gallery/hdri_aerodynamics_workshop_equirect.png",
+        "caption": "aerodynamics_workshop — tone-mapped directly from the downloaded 1k .hdr",
+        "kind": "actual_hdri_tonemap",
+        "bytes": 548727,
+        "sha256": "73101ceebf3f897d2d43e907d39574927e29aa211c592f3d2809575abac87438"
+      },
+      {
+        "path": "assets/gallery/renders/metal_tool_chest_gltf.png",
+        "caption": "Actual glTF render — Metal Tool Chest",
+        "kind": "actual_render",
+        "bytes": 356752,
+        "sha256": "01ce7de65f0d1dd4e96641d4abb76a9b7d4c61c983e8cd3bb628fe7c5768ec42"
+      },
+      {
+        "path": "assets/gallery/previews/metal_tool_chest.png",
+        "caption": "Poly Haven preview — Metal Tool Chest",
+        "kind": "reference_preview",
+        "bytes": 475843,
+        "sha256": "e7d78f305c5a4e1d66e9ccb4f7ae8fe9c481b7a22956fd08b7be98b9895ffadc"
+      },
+      {
+        "path": "assets/gallery/renders/bench_vice_01_gltf.png",
+        "caption": "Actual glTF render — Bench Vice 01",
+        "kind": "actual_render",
+        "bytes": 302244,
+        "sha256": "6722661029a18ee2e7e461c60ec93a939022159293eb9a4b27992075002c910d"
+      },
+      {
+        "path": "assets/gallery/previews/bench_vice_01.png",
+        "caption": "Poly Haven preview — Bench Vice 01",
+        "kind": "reference_preview",
+        "bytes": 380228,
+        "sha256": "02fcad692bd406c4473ca79e4a06f784713bd8c493a38d54281aec92525f1442"
+      },
+      {
+        "path": "assets/gallery/renders/flathead_screwdriver_gltf.png",
+        "caption": "Actual glTF render — Flathead Screwdriver",
+        "kind": "actual_render",
+        "bytes": 84713,
+        "sha256": "8b8c88d35d1c5cf86da10c69e3346c0d5a86b1d294e3e811b6c6d4578bc1fa53"
+      },
+      {
+        "path": "assets/gallery/previews/flathead_screwdriver.png",
+        "caption": "Poly Haven preview — Flathead Screwdriver",
+        "kind": "reference_preview",
+        "bytes": 50673,
+        "sha256": "c835f1c419a67cd835031bf3e10bcc54837ed15c8119cc8ecd6e855c4461a458"
+      },
+      {
+        "path": "assets/gallery/renders/adjustable_wrench_gltf.png",
+        "caption": "Actual glTF render — Adjustable Wrench",
+        "kind": "actual_render",
+        "bytes": 130329,
+        "sha256": "626996eba6cf6f702d4320e82095069001c34929cdf7090effab9bf005362296"
+      },
+      {
+        "path": "assets/gallery/previews/adjustable_wrench.png",
+        "caption": "Poly Haven preview — Adjustable Wrench",
+        "kind": "reference_preview",
+        "bytes": 118810,
+        "sha256": "baeea06a168a7bc8958457682eba77b6d51a9069d1a9116c959383d80544c805"
+      },
+      {
+        "path": "assets/gallery/renders/plastic_crate_03_gltf.png",
+        "caption": "Actual glTF render — Plastic Crate 03",
+        "kind": "actual_render",
+        "bytes": 493987,
+        "sha256": "99bbec9efa0130c6b90c41d13e625a808fa28d1d205ff5cd64a71cf5bc62372c"
+      },
+      {
+        "path": "assets/gallery/previews/plastic_crate_03.png",
+        "caption": "Poly Haven preview — Plastic Crate 03",
+        "kind": "reference_preview",
+        "bytes": 779036,
+        "sha256": "0475f0df1e58ced98a14df244fd81058b623d49e00488c81b90dfe88ed15cac2"
+      },
+      {
+        "path": "assets/gallery/renders/metal_toolbox_gltf.png",
+        "caption": "Actual glTF render — Metal Toolbox",
+        "kind": "actual_render",
+        "bytes": 384497,
+        "sha256": "8bde0893bcdd4c25a6ff3cf6e78dd12b71d04c6cc63d8ac00ba4119e4adcdcbf"
+      },
+      {
+        "path": "assets/gallery/previews/metal_toolbox.png",
+        "caption": "Poly Haven preview — Metal Toolbox",
+        "kind": "reference_preview",
+        "bytes": 590561,
+        "sha256": "1b96f4731869445ea172c598ce29c64aefd2de01b64edfe8bce1b42d25332d3c"
+      },
+      {
+        "path": "assets/gallery/previews/aerodynamics_workshop.png",
+        "caption": "Poly Haven preview — Aerodynamics Workshop HDRI",
+        "kind": "reference_preview",
+        "bytes": 509170,
+        "sha256": "5476462b3655921222663066abb2679afb67d35ab06db48bd78ee6be18a563a8"
+      },
+      {
+        "path": "assets/gallery/previews/metal_plate.png",
+        "caption": "Poly Haven preview — Metal Plate texture",
+        "kind": "reference_preview",
+        "bytes": 490723,
+        "sha256": "accd3ad20f95a3bd723178a484a4bb9e1ad03d82428392fac0ef0ee127ed5e39"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/aerodynamics_workshop.png",
+        "caption": "Candidate preview — aerodynamics_workshop",
+        "kind": "candidate_preview",
+        "bytes": 284570,
+        "sha256": "491c7a62173a1010913f556fbd604d1814bef2557e96442812b78657183e4649"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/empty_workshop.png",
+        "caption": "Candidate preview — empty_workshop",
+        "kind": "candidate_preview",
+        "bytes": 392423,
+        "sha256": "4d4adb0ddf9937e011cd3bc2b4eb14e5ef5564493aea0dbb198c98d2377b96d8"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/industrial_workshop_foundry.png",
+        "caption": "Candidate preview — industrial_workshop_foundry",
+        "kind": "candidate_preview",
+        "bytes": 388146,
+        "sha256": "64f12bc5d939a3d116ed10bb1ec609c2a196b5cd481c7f1531369fb150f22a61"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/machine_shop_01.png",
+        "caption": "Candidate preview — machine_shop_01",
+        "kind": "candidate_preview",
+        "bytes": 356720,
+        "sha256": "1b4e0efc557c2be9f8e7629040a3531a8c958715a14b26deb08f4741fa7e5ca7"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/machine_shop_02.png",
+        "caption": "Candidate preview — machine_shop_02",
+        "kind": "candidate_preview",
+        "bytes": 306465,
+        "sha256": "387db2c4cddfe5e160797c77540dedb36a3c4f9840fe21db838c2a1ac89c80e7"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/machine_shop_03.png",
+        "caption": "Candidate preview — machine_shop_03",
+        "kind": "candidate_preview",
+        "bytes": 369210,
+        "sha256": "65542b8033f5958683129cf4a83a9b8a23df3300164326868fe8042bfa3a1c78"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/studio_small_08.png",
+        "caption": "Candidate preview — studio_small_08",
+        "kind": "candidate_preview",
+        "bytes": 225282,
+        "sha256": "7aa28166e49ad00fc6ad0d2ec48ba857a474ab803f7c1307b3ffd6e9edab20a0"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/university_workshop.png",
+        "caption": "Candidate preview — university_workshop",
+        "kind": "candidate_preview",
+        "bytes": 357433,
+        "sha256": "a6bd2dbed71c95f8191032438ad95fa1570c72ec3fee7e31c35724789de30dcf"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/vintage_measuring_lab.png",
+        "caption": "Candidate preview — vintage_measuring_lab",
+        "kind": "candidate_preview",
+        "bytes": 283101,
+        "sha256": "f36489ead4fa5555df7e678634de8862b3f5ad0bd2af7aa52d386c288cb480e3"
+      },
+      {
+        "path": "assets/gallery/candidates_hdri/white_studio_01.png",
+        "caption": "Candidate preview — white_studio_01",
+        "kind": "candidate_preview",
+        "bytes": 169204,
+        "sha256": "454ee8ef02c21c2e7d50e6a9cd63306be4f4137d8a8202ee71f0c1c580c393e2"
+      },
+      {
+        "path": "assets/gallery/candidates_textures/blue_metal_plate.png",
+        "caption": "Candidate preview — blue_metal_plate",
+        "kind": "candidate_preview",
+        "bytes": 170156,
+        "sha256": "4991e8d42ce3f08f74452522e665dbfef2370c5a0e6e2e1b8056cf4649db4c80"
+      },
+      {
+        "path": "assets/gallery/candidates_textures/metal_plate.png",
+        "caption": "Candidate preview — metal_plate",
+        "kind": "candidate_preview",
+        "bytes": 270859,
+        "sha256": "742359006047178f5e2f3f8cbec795178131ca20c29ed44372d411dfd76b8996"
+      },
+      {
+        "path": "assets/gallery/candidates_textures/metal_plate_02.png",
+        "caption": "Candidate preview — metal_plate_02",
+        "kind": "candidate_preview",
+        "bytes": 234301,
+        "sha256": "e80ffd8ac87f596f8b34ea0f973eee750a2777d13705f3758d22c1043cf01af4"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/adjustable_wrench.png",
+        "caption": "Model candidate preview — adjustable_wrench",
+        "kind": "candidate_preview",
+        "bytes": 44084,
+        "sha256": "a8af01c5f22f71111d19b7e556eb388415f5b2502ff50638097a9c3cc776d554"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/bench_vice_01.png",
+        "caption": "Model candidate preview — bench_vice_01",
+        "kind": "candidate_preview",
+        "bytes": 134616,
+        "sha256": "3fd0c2dde43a6f1e023fe61e4194def3ad5c48990ef9544dd127c113cd5a105b"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/drill_press_01.png",
+        "caption": "Model candidate preview — drill_press_01",
+        "kind": "candidate_preview",
+        "bytes": 72411,
+        "sha256": "59f3232348ad1b9f6332463cb55f41a89c3e6a7f3ac5f140ef73b479862afc0c"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/flathead_screwdriver.png",
+        "caption": "Model candidate preview — flathead_screwdriver",
+        "kind": "candidate_preview",
+        "bytes": 20349,
+        "sha256": "1a92447ee75469a14fbabf15f5fe5e1326ade9376092c24481b218a437dcf5c3"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/industrial_pastic_container.png",
+        "caption": "Model candidate preview — industrial_pastic_container",
+        "kind": "candidate_preview",
+        "bytes": 159550,
+        "sha256": "2de38ae69b6748867ccecd2b95729684f624c3cb4a73df064510452789082bc5"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/industrial_storage_cart.png",
+        "caption": "Model candidate preview — industrial_storage_cart",
+        "kind": "candidate_preview",
+        "bytes": 164066,
+        "sha256": "910550bf561681d1d99e5ba932c72c3587e0ff6316f0fa52552169e4d411d83c"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/metal_tool_chest.png",
+        "caption": "Model candidate preview — metal_tool_chest",
+        "kind": "candidate_preview",
+        "bytes": 164867,
+        "sha256": "bbd27f55231ed168092d01ffa62a8c76e635507269204f9754074a0934b9b1e2"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/metal_toolbox.png",
+        "caption": "Model candidate preview — metal_toolbox",
+        "kind": "candidate_preview",
+        "bytes": 198889,
+        "sha256": "235df9f0cd8dc33a6b2be5dc32480493b7b4fc026e11044bb1093a31706ef6f2"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/plastic_crate_03.png",
+        "caption": "Model candidate preview — plastic_crate_03",
+        "kind": "candidate_preview",
+        "bytes": 292922,
+        "sha256": "8bef0cf19f13ac1197ac4f39129467244c9599ad972cad1b67ff7daa25cf80d9"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/portable_welding_cart.png",
+        "caption": "Model candidate preview — portable_welding_cart",
+        "kind": "candidate_preview",
+        "bytes": 94765,
+        "sha256": "6a8d7e34812c27ed3f4291ba8eb62e25ed687e88dfc2670a040b1180e97b89b1"
+      },
+      {
+        "path": "assets/gallery/candidates_polyhaven/tool_cart.png",
+        "caption": "Model candidate preview — tool_cart",
+        "kind": "candidate_preview",
+        "bytes": 161053,
+        "sha256": "c86818c930d6425fbb1ce13f9cf591952f393722bb70305b3c148c5e7fbd9eb8"
+      }
+    ],
+    "preview_rights_note": "Poly Haven CDN thumbnails/previews are used locally for asset identification and curation documentation only; the CC0 dedication covers the assets (models/HDRIs/textures), not Poly Haven site marks/example renders. See assets/LICENSES.md.",
+    "readme": "assets/gallery/README.md"
+  },
+  "runtime_notes": {
+    "gltf_layout": "Keep each model directory intact: <id>_1k.gltf, <id>.bin, textures/*.jpg with relative URIs as shipped. All six models were validated: every buffer/image URI resolves locally and each has 1 material + 3 images (diffuse, ARM, normal).",
+    "units": "Meters, Y-up (glTF 2.0 convention); dimensions in each model entry come from world-space bounds of the loaded glTF (trimesh).",
+    "mujoco": "MuJoCo cannot read .gltf directly. Convert visuals to OBJ/STL/GLB/MJCF meshes, or use the raw glTF only for web/three.js. For the web front-end use GLTFLoader with the directory served intact. Collision: use simplified convex hulls/capsules; never the 21.7k-tri crate lattice or the tool chest visual mesh.",
+    "threejs": "Serve assets/polyhaven/models/<id>/ as static files; load <id>_1k.gltf. Textures are JPG 1k sRGB diffuse + ARM + normal. Use RGBELoader + PMREMGenerator for the 1k .hdr environment; set renderer tone mapping ACESFilmic and exposure ~0.6–0.9.",
+    "hdri_lighting": "aerodynamics_workshop: warm daylight from camera-right/front windows, cool fluorescent fill from curved ceiling, red epoxy floor bounce. Strong, clean reflections on metal; medium contrast.",
+    "texture_usage": "metal_plate maps: diffuse sRGB, nor_gl OpenGL +Y, roughness/metalness/AO linear. No packed ARM downloaded for this texture; combine channels in the shader/material."
+  },
+  "sourcing_decisions": {
+    "hand": {
+      "selected": "CRAFT Hand (craft-hand/CRAFT-hand-MJCF + craft-hand/CRAFT-Hand_API) — five-finger anthropomorphic tendon-driven hand; 20 finger joints in the MJCF, 15 position actuators + 5 coupled distal joints; MIT-licensed repos (MIT © 2026 Leo Lin).",
+      "local": "assets/hand/CRAFT-hand-MJCF/ (owned by hand task; MIT LICENSE preserved)",
+      "checked_on": "2026-12-25",
+      "commit_pins": {
+        "CRAFT-hand-MJCF": "473ea3ef6158ef94359f8f4b15a258fe43516328",
+        "CRAFT-Hand_API": "ae6e05583af8"
+      },
+      "rejected": [
+        {
+          "name": "LEAP Hand (CMU)",
+          "fingers": 4,
+          "dof": "16",
+          "license_check": "README says code MIT / CAD CC BY-NC-SA; root LICENSE is CC BY-NC 4.0 — unresolved; non-commercial terms.",
+          "reason": "4 fingers; licence conflict/non-commercial restriction."
+        },
+        {
+          "name": "Pollen AmazingHand",
+          "fingers": 4,
+          "dof": "8",
+          "license_check": "Software Apache-2.0; mechanical design CC BY 4.0.",
+          "reason": "4 fingers, 2 phalanges per finger, 8 DoF — not a five-finger dexterous hand; less manipulation capability for the lab."
+        },
+        {
+          "name": "HRI Hand",
+          "fingers": 5,
+          "dof": "15 DoF / 6 linear actuators",
+          "license_check": "MIT (HardwareX 2020; OSF DOI 10.17605/OSF.IO/SFPB2; GitHub MIT).",
+          "reason": "Underactuated four-bar finger coupling, 6 motors for 15 DoF; URDF/ROS only (no MuJoCo model); 570 g; lower dexterity."
+        },
+        {
+          "name": "Shadow Dexterous Hand",
+          "fingers": 5,
+          "dof": "24 joints (Menagerie E3M5)",
+          "license_check": "Commercial hardware/design; MuJoCo Menagerie shadow_hand MJCF Apache-2.0; sr_common URDF BSD-3-Clause; ROS drivers GPL-2.0 — mixed licences.",
+          "reason": "Not an open hardware design; proprietary commercial product; multi-licence stack; 20+ actuators out of scope. Simulation MJCF itself is permissively licensed — 'license restrictions' applies to hardware/parts of the stack, not a blanket ban."
+        }
+      ],
+      "evidence_files": [
+        "_research/research_raw/craft_api_LICENSE",
+        "_research/research_raw/leap_LICENSE",
+        "_research/research_raw/leap_readme.md",
+        "_research/research_raw/amazing_README.md",
+        "_research/research_raw/sr_common_LICENSE",
+        "_research/research_raw/menagerie_shadow_hand_LICENSE",
+        "_research/research_raw/menagerie_README.md"
+      ],
+      "sources": [
+        "https://github.com/craft-hand/CRAFT-hand-MJCF",
+        "https://github.com/craft-hand/CRAFT-Hand_API",
+        "https://github.com/leap-hand/LEAP_Hand_API",
+        "https://github.com/pollen-robotics/AmazingHand",
+        "https://doi.org/10.17605/OSF.IO/SFPB2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9041201/",
+        "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand",
+        "https://github.com/shadow-robot/sr_common",
+        "https://ics.uci.edu/2026/09/21/uc-irvine-researchers-develop-open-source-3d-printed-robotic-hand-with-human-like-dexterity/"
+      ]
+    },
+    "gears": {
+      "outcome": "No ready-made, openly licensed 17T/31T module-2 precision involute pair matching the lab spec was found → parametric CAD generation selected (tools/generate_gears.py, owned by gear-cad task).",
+      "checked_on": "2026-12-25",
+      "searched_for": "17T + 31T, module 2.0 mm, 20° pressure angle, 10 mm face width, 5.2/6.2 mm bores, hub/bevel/lightening holes, ~0.04 mm backlash per flank, convex collision decomposition, redistributable licence.",
+      "findings": [
+        "KHK SS2-17 is a real stock spur gear (module 2, 17T, 20°, S45C, JIS N8) — commercial catalog part, not an open-licensed CAD pair; exact 31T page could not be confirmed (catalog URL returned HTTP 410).",
+        "KHK CAD models are distributed via PARTcommunity, whose Terms of Use §8 prohibit copies / passing on to third parties — incompatible with an open repo redistribution.",
+        "FreeCAD's built-in InvoluteGearFeature (LGPL-2.1) and iplayfast/GearWorkBench (LGPL-2.1) are parametric generators, not a ready pair; GrabCAD's parametric generator is account-gated and not an openly licensed fixed asset.",
+        "No CC0/MIT/BSD exact 17T/31T m=2 pair with the required bore/hub/backlash/collision outputs surfaced in web searches; results were stock parts, parametric generators or unrelated items."
+      ],
+      "evidence_links": [
+        "https://catalog.khkgears.us/printitem/spur-gears/spur-gears-ss/ss2-17",
+        "https://www.khkgears.co.jp/khk_products/stock_gears_cad_download/",
+        "https://www.cadenas.de/terms-of-use-3d-cad-models",
+        "https://github.com/iplayfast/GearWorkBench",
+        "https://account.grabcad.com/library/parametric-spur-gear-generator-step-customizable-cnc-3d-printing-1",
+        "https://raw.githubusercontent.com/FreeCAD/FreeCAD/9a941fb843fbd700812fb8c03875b6d0aaf3e232/src/Mod/PartDesign/InvoluteGearFeature.py"
+      ],
+      "limitation": "Web search evidence, not an exhaustive CAD-library audit."
+    }
+  },
+  "licenses_file": "assets/LICENSES.md",
+  "selection_report": "docs/ASSET_SELECTION_REPORT.md",
+  "provenance": {
+    "api_snapshots": "assets/polyhaven/provenance/api/ (info_{id}.json + files_{id}.json for all 8 selected assets, captured 2026-12-25 from api.polyhaven.com)",
+    "download_log": "assets/polyhaven/provenance/download_log.json (36 entries: local path, source URL, bytes, MD5 vs API, SHA256)",
+    "gltf_validation": "assets/polyhaven/provenance/gltf_validation.json (JSON parse, URI existence, triangle counts)",
+    "model_bounds": "assets/polyhaven/provenance/model_bounds.json (trimesh world-space bounds)",
+    "research_notes": "_research/research_raw/ (pinned README/LICENSE snapshots for hand candidates); _research/ph_previews/ (candidate preview originals)",
+    "generator_tools": [
+      "assets/gallery/tools/render_gltf.py",
+      "assets/gallery/tools/render_all_models.py",
+      "assets/gallery/tools/build_gallery_images.py",
+      "assets/gallery/tools/build_manifest.py"
+    ],
+    "candidate_api_snapshots": "assets/polyhaven/provenance/candidates/ (32 info/files snapshots for reviewed candidates)"
+  },
+  "candidate_pool": {
+    "source": "Poly Haven models; 11 candidate thumbnails reviewed (assets/gallery/candidates_polyhaven_contact.png and models_candidates_contact.png)",
+    "selected": [
+      "metal_tool_chest",
+      "bench_vice_01",
+      "flathead_screwdriver",
+      "adjustable_wrench",
+      "plastic_crate_03",
+      "metal_toolbox (optional)"
+    ],
+    "rejected": [
+      {
+        "id": "drill_press_01",
+        "name": "Drill Press 01",
+        "author": "Viktor",
+        "reason": "Tall floor-standing machine; large visual footprint would dominate the compact bench scene; adds little to the gear-drive/hand story. No payload downloaded."
+      },
+      {
+        "id": "industrial_pastic_container",
+        "name": "Industrial Plastic Container",
+        "author": "Galo Benivegna",
+        "reason": "Large saturated-blue bin (note Poly Haven's asset id is spelled 'pastic'); blue clashes with the red/graphite/orange palette; plastic_crate_03 chosen instead. No payload downloaded."
+      },
+      {
+        "id": "industrial_storage_cart",
+        "name": "Industrial Storage Cart",
+        "author": "Jule Bielitz",
+        "reason": "Large green cabinet cart; duplicates the storage role of the tool chest + optional toolbox. No payload downloaded."
+      },
+      {
+        "id": "portable_welding_cart",
+        "name": "Portable Welding Cart",
+        "author": "Georgii Gorbunov",
+        "reason": "Gas cylinders / welding cart — off-theme for a precision electronics/mechanical lab. No payload downloaded."
+      },
+      {
+        "id": "tool_cart",
+        "name": "Tool Cart",
+        "author": "Savva Zakharov",
+        "reason": "Green rolling cart; duplicates bench/storage function; could substitute if a mobile bench were needed. No payload downloaded."
+      }
+    ]
+  },
+  "hand_assets_note": "CRAFT hand meshes and MJCF are owned by the hand task under assets/hand/ and are deliberately NOT duplicated here; see assets/hand/ and docs/ROBOT_HAND_MECHANICAL_DESIGN.md.",
+  "gear_assets_note": "Parametric gears are owned by the gear-cad task under assets/gears/ and tools/generate_gears.py; see docs/GEAR_GEOMETRY_AUDIT.md."
+}

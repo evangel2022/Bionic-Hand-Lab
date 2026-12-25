@@ -1,0 +1,781 @@
+{
+  "schema": "bionic-hand-lab.gear_collision_study.v1",
+  "generated_by": {
+    "script": "tools/generate_gears.py",
+    "version": "1.0.0",
+    "deterministic": true
+  },
+  "units": "mm / deg unless a field name says otherwise; theta in rad",
+  "configuration": {
+    "gear1": {
+      "z": 17,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0
+    },
+    "gear2": {
+      "z": 31,
+      "origin_mm": [
+        48.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 174.193548387,
+      "yaw_rad": 3.040250955087
+    },
+    "center_distance_mm": 48.0,
+    "kinematic_relation": "theta2 = yaw2 - (17/31) * theta1",
+    "mesh_cycle_theta1_deg": 21.176470588,
+    "rotation_convention": "right-handed, CCW positive about +Z; world = Rz(theta + yaw)*local + origin"
+  },
+  "actual_profiles": {
+    "method": "exact non-convex tooth outlines (involute + rack fillet + tip arc), polygonal distance",
+    "sweep_steps": 120,
+    "min_clearance_over_cycle_mm": 0.073838,
+    "max_clearance_over_cycle_mm": 0.075578,
+    "clearance_at_symmetric_phase_mm": 0.07542,
+    "expected_symmetric_normal_clearance_mm": 0.075175,
+    "note": "with the exact conjugate ratio and nominal centre distance the thinned teeth remain separated by the half-backlash normal clearance on both flanks; contact is taken up by a small relative lag (see backlash_test)"
+  },
+  "backlash_test": {
+    "flank_thinning_mm_per_flank": 0.04,
+    "circumferential_backlash_jt_mm": 0.16,
+    "normal_backlash_jn_mm": 0.150351,
+    "formula": "j_t = 4*delta (both gears, both flanks); j_n = j_t*cos(alpha)",
+    "gear1_fixed_gear2_rotated": {
+      "expected_half_play_deg": 0.14786,
+      "measured_first_contact_delta_deg": 0.1470457077026367,
+      "measured_symmetric_clearance_mm": 0.07542,
+      "expected_total_play_deg": 0.29572,
+      "measured_total_play_deg": 0.294091
+    },
+    "gear2_fixed_gear1_play_deg": 0.539254,
+    "table": [
+      {
+        "gear2_delta_deg": 0.0,
+        "min_actual_clearance_mm": 0.07542
+      },
+      {
+        "gear2_delta_deg": 0.05,
+        "min_actual_clearance_mm": 0.049952
+      },
+      {
+        "gear2_delta_deg": 0.1,
+        "min_actual_clearance_mm": 0.024476
+      },
+      {
+        "gear2_delta_deg": 0.14,
+        "min_actual_clearance_mm": 0.004091
+      },
+      {
+        "gear2_delta_deg": 0.1479,
+        "min_actual_clearance_mm": 6.5e-05
+      },
+      {
+        "gear2_delta_deg": 0.16,
+        "min_actual_clearance_mm": -1.0
+      },
+      {
+        "gear2_delta_deg": 0.2,
+        "min_actual_clearance_mm": -1.0
+      },
+      {
+        "gear2_delta_deg": 0.25,
+        "min_actual_clearance_mm": -1.0
+      },
+      {
+        "gear2_delta_deg": 0.2957,
+        "min_actual_clearance_mm": -1.0
+      },
+      {
+        "gear2_delta_deg": 0.3,
+        "min_actual_clearance_mm": -1.0
+      }
+    ]
+  },
+  "decomposed_convex_proxies": {
+    "method": "root-trimmed convex tooth prisms + 24 convex annular sectors; SAT signed gap between convex tooth hulls",
+    "root_trim_deg": {
+      "gear_z17": 6.0,
+      "gear_z31": 4.0
+    },
+    "tooth_hull_vertex_counts": {
+      "gear_z17": 30,
+      "gear_z31": 30
+    },
+    "sweep_steps": 360,
+    "min_sat_gap_over_cycle_mm": 0.075586,
+    "max_sat_gap_over_cycle_mm": 0.078885,
+    "worst_step": 29,
+    "worst_pair_tooth_indices": [
+      1,
+      0
+    ],
+    "penetrating_steps": 0,
+    "verdict": "NO penetration at nominal centre distance; the convex proxies are tangent-equivalent on the active involute flanks and preserve the root clearance (see clearance table)."
+  },
+  "full_root_convex_hulls": {
+    "method": "same hull, but root stem extended to the full actual root half-angle (naive 'one convex hull per tooth')",
+    "sweep_steps": 360,
+    "min_sat_gap_over_cycle_mm": -0.331863,
+    "max_sat_gap_over_cycle_mm": -0.238183,
+    "worst_step": 281,
+    "worst_pair_tooth_indices": [
+      0,
+      1
+    ],
+    "penetrating_steps": 360,
+    "verdict": "FAILS: the convex hull bridges the concave root fillet into the tooth space; the mating tip collides with the bridge before the involute flanks engage.",
+    "interpretation": "negative SAT gap = interpenetration of the collision hulls at the root; this is a false contact not present in the true profile."
+  },
+  "single_convex_hull_baseline": {
+    "method": "convex hull of the entire gear silhouette (one hull per gear)",
+    "min_sat_gap_mm": -3.896497,
+    "max_sat_gap_mm": -3.76672,
+    "analytical_overlap_mm": 4.0,
+    "verdict": "UNUSABLE: the tip-circle envelope (R19 + R33 = 52 mm) overlaps by 4 mm at a=48 mm; all tooth gaps are filled and the gears cannot mesh or rotate."
+  },
+  "tooth_gap_preservation": {
+    "description": "gap half-angle at radius r, actual profile vs root-trimmed convex hull; positive gap_loss means the hull is slightly wider than the true tooth (closes the gap).",
+    "root_trim": {
+      "gear_z17": {
+        "root_trim_half_angle_deg": 6.0,
+        "root_corner_half_angle_deg": 10.0196,
+        "uncovered_root_angular_range_deg": [
+          6.0,
+          10.0196
+        ],
+        "uncovered_radial_height_at_trim_angle_mm": 1.5375,
+        "note": "convex hull is inscribed in the concave root fillet; the small root-corner wedge below the mating tip reach is not covered (ring sector at r=root supplies the backup surface)"
+      },
+      "gear_z31": {
+        "root_trim_half_angle_deg": 4.0,
+        "root_corner_half_angle_deg": 5.4946,
+        "uncovered_root_angular_range_deg": [
+          4.0,
+          5.4946
+        ],
+        "uncovered_radial_height_at_trim_angle_mm": 0.4346,
+        "note": "convex hull is inscribed in the concave root fillet; the small root-corner wedge below the mating tip reach is not covered (ring sector at r=root supplies the backup surface)"
+      }
+    },
+    "rows": [
+      {
+        "gear": "gear_z17",
+        "radius_mm": 14.6,
+        "actual_gap_half_angle_deg": 2.16875,
+        "hull_gap_half_angle_deg": 4.58725,
+        "gap_loss_deg_per_flank": -2.4185,
+        "gap_loss_mm_per_flank": -0.61628
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 14.8,
+        "actual_gap_half_angle_deg": 3.1864,
+        "hull_gap_half_angle_deg": 4.58532,
+        "gap_loss_deg_per_flank": -1.39892,
+        "gap_loss_mm_per_flank": -0.36135
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 15.0,
+        "actual_gap_half_angle_deg": 3.75393,
+        "hull_gap_half_angle_deg": 4.58345,
+        "gap_loss_deg_per_flank": -0.82952,
+        "gap_loss_mm_per_flank": -0.21717
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 15.024,
+        "actual_gap_half_angle_deg": 3.806,
+        "hull_gap_half_angle_deg": 4.58322,
+        "gap_loss_deg_per_flank": -0.77723,
+        "gap_loss_mm_per_flank": -0.2038
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 15.3,
+        "actual_gap_half_angle_deg": 4.24375,
+        "hull_gap_half_angle_deg": 4.58072,
+        "gap_loss_deg_per_flank": -0.33698,
+        "gap_loss_mm_per_flank": -0.08998
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 15.6,
+        "actual_gap_half_angle_deg": 4.48648,
+        "hull_gap_half_angle_deg": 4.57811,
+        "gap_loss_deg_per_flank": -0.09163,
+        "gap_loss_mm_per_flank": -0.02495
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 16.0,
+        "actual_gap_half_angle_deg": 4.57836,
+        "hull_gap_half_angle_deg": 4.59163,
+        "gap_loss_deg_per_flank": -0.01327,
+        "gap_loss_mm_per_flank": -0.00371
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 16.5,
+        "actual_gap_half_angle_deg": 4.89236,
+        "hull_gap_half_angle_deg": 4.91114,
+        "gap_loss_deg_per_flank": -0.01878,
+        "gap_loss_mm_per_flank": -0.00541
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 17.0,
+        "actual_gap_half_angle_deg": 5.42893,
+        "hull_gap_half_angle_deg": 5.43529,
+        "gap_loss_deg_per_flank": -0.00636,
+        "gap_loss_mm_per_flank": -0.00189
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 17.5,
+        "actual_gap_half_angle_deg": 6.10433,
+        "hull_gap_half_angle_deg": 6.10585,
+        "gap_loss_deg_per_flank": -0.00152,
+        "gap_loss_mm_per_flank": -0.00046
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 18.0,
+        "actual_gap_half_angle_deg": 6.88527,
+        "hull_gap_half_angle_deg": 6.88726,
+        "gap_loss_deg_per_flank": -0.002,
+        "gap_loss_mm_per_flank": -0.00063
+      },
+      {
+        "gear": "gear_z17",
+        "radius_mm": 18.5,
+        "actual_gap_half_angle_deg": 7.75182,
+        "hull_gap_half_angle_deg": 7.75458,
+        "gap_loss_deg_per_flank": -0.00276,
+        "gap_loss_mm_per_flank": -0.00089
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 28.6,
+        "actual_gap_half_angle_deg": 1.10645,
+        "hull_gap_half_angle_deg": 1.84696,
+        "gap_loss_deg_per_flank": -0.74051,
+        "gap_loss_mm_per_flank": -0.36964
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 28.8,
+        "actual_gap_half_angle_deg": 1.60733,
+        "hull_gap_half_angle_deg": 1.9271,
+        "gap_loss_deg_per_flank": -0.31977,
+        "gap_loss_mm_per_flank": -0.16073
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 29.0,
+        "actual_gap_half_angle_deg": 1.88185,
+        "hull_gap_half_angle_deg": 2.00612,
+        "gap_loss_deg_per_flank": -0.12428,
+        "gap_loss_mm_per_flank": -0.0629
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 29.017,
+        "actual_gap_half_angle_deg": 1.89962,
+        "hull_gap_half_angle_deg": 2.01279,
+        "gap_loss_deg_per_flank": -0.11317,
+        "gap_loss_mm_per_flank": -0.05731
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 29.3,
+        "actual_gap_half_angle_deg": 2.11387,
+        "hull_gap_half_angle_deg": 2.12259,
+        "gap_loss_deg_per_flank": -0.00872,
+        "gap_loss_mm_per_flank": -0.00446
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 29.6,
+        "actual_gap_half_angle_deg": 2.23294,
+        "hull_gap_half_angle_deg": 2.23963,
+        "gap_loss_deg_per_flank": -0.00668,
+        "gap_loss_mm_per_flank": -0.00345
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 30.0,
+        "actual_gap_half_angle_deg": 2.39811,
+        "hull_gap_half_angle_deg": 2.402,
+        "gap_loss_deg_per_flank": -0.00389,
+        "gap_loss_mm_per_flank": -0.00204
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 30.5,
+        "actual_gap_half_angle_deg": 2.66257,
+        "hull_gap_half_angle_deg": 2.66404,
+        "gap_loss_deg_per_flank": -0.00147,
+        "gap_loss_mm_per_flank": -0.00078
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 31.0,
+        "actual_gap_half_angle_deg": 2.97716,
+        "hull_gap_half_angle_deg": 2.97989,
+        "gap_loss_deg_per_flank": -0.00273,
+        "gap_loss_mm_per_flank": -0.00148
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 31.5,
+        "actual_gap_half_angle_deg": 3.33292,
+        "hull_gap_half_angle_deg": 3.33415,
+        "gap_loss_deg_per_flank": -0.00122,
+        "gap_loss_mm_per_flank": -0.00067
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 32.0,
+        "actual_gap_half_angle_deg": 3.7239,
+        "hull_gap_half_angle_deg": 3.72396,
+        "gap_loss_deg_per_flank": -6e-05,
+        "gap_loss_mm_per_flank": -3e-05
+      },
+      {
+        "gear": "gear_z31",
+        "radius_mm": 32.5,
+        "actual_gap_half_angle_deg": 4.14573,
+        "hull_gap_half_angle_deg": 4.14607,
+        "gap_loss_deg_per_flank": -0.00034,
+        "gap_loss_mm_per_flank": -0.00019
+      }
+    ]
+  },
+  "deepest_tip_root_clearance": {
+    "description": "at the moment a tooth points along the line of centres, its tip corners enter the mating root; compare true-profile clearance with the trimmed-hull clearance.",
+    "gear2_tip_in_gear1_root": {
+      "tip_gear": "gear_z31",
+      "root_gear": "gear_z17",
+      "tip_corner_radius_from_root_centre_mm": 15.0236,
+      "tip_corner_offset_from_gap_centre_deg": 2.6617,
+      "actual_gap_half_angle_deg": 3.8051,
+      "hull_gap_half_angle_deg": 4.5832,
+      "actual_clearance_per_flank_mm": 0.2998,
+      "hull_clearance_per_flank_mm": 0.5038,
+      "geometric_radial_clearance_mm": 0.5
+    },
+    "gear1_tip_in_gear2_root": {
+      "tip_gear": "gear_z17",
+      "root_gear": "gear_z31",
+      "tip_corner_radius_from_root_centre_mm": 29.0172,
+      "tip_corner_offset_from_gap_centre_deg": 1.2426,
+      "actual_gap_half_angle_deg": 1.8999,
+      "hull_gap_half_angle_deg": 2.0129,
+      "actual_clearance_per_flank_mm": 0.3329,
+      "hull_clearance_per_flank_mm": 0.3901,
+      "geometric_radial_clearance_mm": 0.5
+    }
+  },
+  "ring_sector_validation": {
+    "gear_z17": {
+      "sector_count": 24,
+      "sector_angle_deg": 15.0,
+      "all_convex_ccw": true,
+      "max_tiling_mismatch_mm": 0.0,
+      "bore_open": true,
+      "inner_inradius_mm": 2.6,
+      "bore_across_flats_mm": 5.2,
+      "inner_corner_radius_mm": 2.622435,
+      "outer_max_radius_mm": 14.5,
+      "root_radius_mm": 14.5,
+      "min_vertex_radius_mm": 2.622435,
+      "ring_polygon_area_mm2": 638.6891,
+      "nominal_annulus_area_mm2": 639.2827,
+      "area_ratio": 0.999071,
+      "z_range_mm": [
+        -7.0,
+        7.0
+      ],
+      "volume_mm3": 8941.65
+    },
+    "gear_z31": {
+      "sector_count": 24,
+      "sector_angle_deg": 15.0,
+      "all_convex_ccw": true,
+      "max_tiling_mismatch_mm": 0.0,
+      "bore_open": true,
+      "inner_inradius_mm": 3.1,
+      "bore_across_flats_mm": 6.2,
+      "inner_corner_radius_mm": 3.12675,
+      "outer_max_radius_mm": 28.5,
+      "root_radius_mm": 28.5,
+      "min_vertex_radius_mm": 3.12675,
+      "ring_polygon_area_mm2": 2519.5729,
+      "nominal_annulus_area_mm2": 2521.5679,
+      "area_ratio": 0.999209,
+      "z_range_mm": [
+        -7.0,
+        7.0
+      ],
+      "volume_mm3": 35274.02
+    }
+  },
+  "summary": {
+    "actual_min_clearance_mm": 0.073838,
+    "decomposed_hull_min_sat_gap_mm": 0.075586,
+    "decomposed_hull_penetrating_steps": 0,
+    "full_root_hull_min_sat_gap_mm": -0.331863,
+    "full_root_hull_penetrating_steps": 360,
+    "single_hull_overlap_mm": 4.0,
+    "single_hull_sat_gap_mean_mm": -3.831,
+    "backlash_measured_total_deg": 0.294091,
+    "backlash_expected_total_deg": 0.29572
+  },
+  "mujoco_smoke": {
+    "status": "pass",
+    "mujoco_version": "3.8.1",
+    "description": "two sibling hinge bodies under worldbody; 96 convex mesh geoms (17 tooth + 24 ring for gear1, 31 + 24 for gear2); gear1 velocity servo 0.4 rad/s; gear2 passive (hinge damping 0.02); zero gravity; pyramidal friction cone; dt = 0.2 ms; 1.2 s; contact solref 0.004 1, solimp 0.9 0.95 0.001, friction 0.6",
+    "model_unloaded": "assets/gears/mujoco_smoke/gear_pair.xml",
+    "model_loaded": "assets/gears/mujoco_smoke/gear_pair_loaded.xml",
+    "timestep_s": 0.0002,
+    "duration_s": 1.2,
+    "steps": 6000,
+    "command_rad_s": 0.4,
+    "load_torque_Nm": 0.02,
+    "n_geoms_gear1": 41,
+    "n_geoms_gear2": 55,
+    "model_nq": 2,
+    "model_ngeom": 96,
+    "transmission_ratio_target": -0.548387,
+    "expected_backlash_takeup_lag_deg": 0.1479,
+    "runs": {
+      "unloaded": {
+        "status": "pass",
+        "xml": "assets/gears/mujoco_smoke/gear_pair.xml",
+        "loaded": false,
+        "load_torque_Nm": 0.0,
+        "finite_state": true,
+        "steps": 6000,
+        "final_q1_deg": 26.9815,
+        "final_q2_deg": -14.6473,
+        "mean_w1_rad_s": 0.394797,
+        "mean_w2_rad_s": -0.216546,
+        "std_w2_rad_s": 0.00266,
+        "transmission_ratio_q_slope": -0.54832,
+        "transmission_ratio_velocity_mean": -0.5485,
+        "transmission_ratio_target": -0.548387,
+        "ratio_error_velocity": 0.000113,
+        "measured_lag_deg": 0.1505,
+        "lag_std_deg": 0.0024,
+        "lag_min_deg": 0.1426,
+        "lag_max_deg": 0.1545,
+        "expected_backlash_takeup_lag_deg": 0.1479,
+        "ncon_mean": 0.203,
+        "ncon_max": 4,
+        "ncon_min": 0,
+        "contact_step_fraction": 0.0852,
+        "trajectory_sample": {
+          "t_s": [
+            0.0,
+            0.04,
+            0.08,
+            0.12,
+            0.16,
+            0.2,
+            0.24,
+            0.28,
+            0.32,
+            0.36,
+            0.4,
+            0.44,
+            0.48,
+            0.52,
+            0.56,
+            0.6,
+            0.64,
+            0.68,
+            0.72,
+            0.76,
+            0.8,
+            0.84,
+            0.88,
+            0.92,
+            0.96,
+            1.0,
+            1.04,
+            1.08,
+            1.12,
+            1.16,
+            1.2
+          ],
+          "q1_deg": [
+            0.0,
+            0.7449,
+            1.6517,
+            2.5593,
+            3.4616,
+            4.3651,
+            5.2701,
+            6.1746,
+            7.0792,
+            7.9839,
+            8.8884,
+            9.7926,
+            10.6972,
+            11.6021,
+            12.507,
+            13.4113,
+            14.316,
+            15.2212,
+            16.1264,
+            17.0307,
+            17.9358,
+            18.841,
+            19.7444,
+            20.6504,
+            21.5537,
+            22.4587,
+            23.3636,
+            24.268,
+            25.1731,
+            26.0773,
+            26.9815
+          ],
+          "q2_deg": [
+            0.0,
+            -0.2855,
+            -0.7935,
+            -1.2631,
+            -1.7452,
+            -2.2423,
+            -2.7392,
+            -3.2369,
+            -3.734,
+            -4.2268,
+            -4.7195,
+            -5.2191,
+            -5.7169,
+            -6.2127,
+            -6.7056,
+            -7.2005,
+            -7.7005,
+            -8.1977,
+            -8.6913,
+            -9.1881,
+            -9.6872,
+            -10.1827,
+            -10.6769,
+            -11.1788,
+            -11.6702,
+            -12.1666,
+            -12.6619,
+            -13.1549,
+            -13.6501,
+            -14.1494,
+            -14.6473
+          ],
+          "ncon": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "loaded_20mNm": {
+        "status": "pass",
+        "xml": "assets/gears/mujoco_smoke/gear_pair_loaded.xml",
+        "loaded": true,
+        "load_torque_Nm": 0.02,
+        "finite_state": true,
+        "steps": 6000,
+        "final_q1_deg": 26.57,
+        "final_q2_deg": -14.4198,
+        "mean_w1_rad_s": 0.388749,
+        "mean_w2_rad_s": -0.213564,
+        "std_w2_rad_s": 0.002293,
+        "transmission_ratio_q_slope": -0.548308,
+        "transmission_ratio_velocity_mean": -0.54936,
+        "transmission_ratio_target": -0.548387,
+        "ratio_error_velocity": 0.000973,
+        "measured_lag_deg": 0.1512,
+        "lag_std_deg": 0.0018,
+        "lag_min_deg": 0.1483,
+        "lag_max_deg": 0.1556,
+        "expected_backlash_takeup_lag_deg": 0.1479,
+        "ncon_mean": 0.608,
+        "ncon_max": 4,
+        "ncon_min": 0,
+        "contact_step_fraction": 0.2778,
+        "trajectory_sample": {
+          "t_s": [
+            0.0,
+            0.04,
+            0.08,
+            0.12,
+            0.16,
+            0.2,
+            0.24,
+            0.28,
+            0.32,
+            0.36,
+            0.4,
+            0.44,
+            0.48,
+            0.52,
+            0.56,
+            0.6,
+            0.64,
+            0.68,
+            0.72,
+            0.76,
+            0.8,
+            0.84,
+            0.88,
+            0.92,
+            0.96,
+            1.0,
+            1.04,
+            1.08,
+            1.12,
+            1.16,
+            1.2
+          ],
+          "q1_deg": [
+            0.0,
+            0.7362,
+            1.6253,
+            2.5167,
+            3.4072,
+            4.2977,
+            5.1884,
+            6.0785,
+            6.9687,
+            7.859,
+            8.7486,
+            9.6381,
+            10.5288,
+            11.4197,
+            12.3111,
+            13.2023,
+            14.0938,
+            14.9859,
+            15.8785,
+            16.7705,
+            17.6629,
+            18.5553,
+            19.4477,
+            20.3361,
+            21.2246,
+            22.1157,
+            23.007,
+            23.8986,
+            24.789,
+            25.6793,
+            26.57
+          ],
+          "q2_deg": [
+            0.0,
+            -0.2617,
+            -0.7414,
+            -1.2281,
+            -1.7152,
+            -2.2037,
+            -2.6939,
+            -3.1842,
+            -3.6734,
+            -4.1582,
+            -4.6433,
+            -5.1334,
+            -5.6241,
+            -6.1128,
+            -6.5991,
+            -7.0844,
+            -7.5776,
+            -8.0687,
+            -8.5565,
+            -9.044,
+            -9.5371,
+            -10.0268,
+            -10.5117,
+            -11.0019,
+            -11.4876,
+            -11.9781,
+            -12.4669,
+            -12.9523,
+            -13.4405,
+            -13.9301,
+            -14.4198
+          ],
+          "ncon": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "verdict": "both cases pass: transmission ratio \u2248 -17/31 (error < 0.01), opposite rotation, finite state, and the measured lag matches the analytic backlash take-up (~0.148\u00b0); the tooth prisms transmit motion through the active involute flanks in both the coasting and the 20 mN\u00b7m loaded case."
+  }
+}

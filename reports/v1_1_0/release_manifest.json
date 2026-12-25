@@ -1,0 +1,24 @@
+{
+ "package": "Bionic-Hand-Lab-v1.1.0",
+ "version": "1.1.0",
+ "zip": "release\\Bionic-Hand-Lab-v1.1.0.zip",
+ "zip_bytes": 230005504,
+ "zip_mb": 219.35,
+ "zip_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "package_files_excl_sha": 540,
+ "created_at": "2026-12-25T23:07:03+08:00",
+ "consumer_allowlist": true,
+ "excluded": [
+  ".venv",
+  "node_modules",
+  "caches",
+  "render frames",
+  "logs",
+  ".git",
+  "tests/",
+  "reports/",
+  "*.zip archives",
+  "raw research evidence"
+ ],
+ "wall_seconds": 9.3
+}

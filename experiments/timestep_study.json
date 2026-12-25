@@ -1,0 +1,90 @@
+{
+  "schema": "bhl.timestep_study.v1",
+  "description": "Fixed-centre 17T -> 31T transmission, same solver/contact parameters, 9 s runs, steady-window ratio over 5.0 s to the end of each run. In this study the production 1.0 ms step is compared against 0.5 ms and 2.0 ms.",
+  "parameters": {
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 80,
+    "cone": "pyramidal",
+    "gravity_m_s2": 9.81,
+    "gear_material": "6061-T6 aluminium (2700 kg/m3)",
+    "contact": "gear hulls: solref 0.004 1, solimp 0.9 0.95 0.001, friction 0.6, condim 3",
+    "armature_kg_m2": 0.01,
+    "hinge_damping": 0.02,
+    "drive_command_rad_s": 0.8,
+    "load_torque_Nm": 0.025,
+    "centre_distance_mm": 48.0
+  },
+  "rows": [
+    {
+      "dt_ms": 0.5,
+      "verdict": "pass",
+      "ratio_measured": -0.54838879,
+      "ratio_theoretical": -0.5483871,
+      "ratio_error_pct": 0.000309,
+      "ratio_residual_rms_deg": 0.00335,
+      "max_contact_force_n": 28.991,
+      "mean_contact_force_on_contact_n": 2.6543,
+      "contact_fraction": 0.22181,
+      "max_penetration_mm": 0.0013,
+      "mean_penetration_on_contact_mm": 8e-05,
+      "drive_speed_rad_s": 0.7604,
+      "driven_speed_rad_s": -0.4054,
+      "solver_warnings": 0,
+      "finite": true,
+      "wall_seconds": 5.37,
+      "steps": 18000,
+      "steady_window_s": [
+        5.0,
+        9.0
+      ]
+    },
+    {
+      "dt_ms": 1.0,
+      "verdict": "pass",
+      "ratio_measured": -0.54839294,
+      "ratio_theoretical": -0.5483871,
+      "ratio_error_pct": 0.001065,
+      "ratio_residual_rms_deg": 0.01268,
+      "max_contact_force_n": 58.738,
+      "mean_contact_force_on_contact_n": 3.7001,
+      "contact_fraction": 0.20887,
+      "max_penetration_mm": 0.0009,
+      "mean_penetration_on_contact_mm": 0.00018,
+      "drive_speed_rad_s": 0.7569,
+      "driven_speed_rad_s": -0.413,
+      "solver_warnings": 0,
+      "finite": true,
+      "wall_seconds": 4.44,
+      "steps": 9000,
+      "steady_window_s": [
+        5.0,
+        9.0
+      ]
+    },
+    {
+      "dt_ms": 2.0,
+      "verdict": "pass",
+      "ratio_measured": -0.54841053,
+      "ratio_theoretical": -0.5483871,
+      "ratio_error_pct": 0.004273,
+      "ratio_residual_rms_deg": 0.05974,
+      "max_contact_force_n": 29.649,
+      "mean_contact_force_on_contact_n": 3.5363,
+      "contact_fraction": 0.15712,
+      "max_penetration_mm": 0.0035,
+      "mean_penetration_on_contact_mm": 0.00054,
+      "drive_speed_rad_s": 0.7554,
+      "driven_speed_rad_s": -0.4248,
+      "solver_warnings": 0,
+      "finite": true,
+      "wall_seconds": 2.62,
+      "steps": 4500,
+      "steady_window_s": [
+        5.0,
+        9.0
+      ]
+    }
+  ],
+  "conclusion": "All three steps are stable for this fixed-centre rig and reproduce the theoretical ratio within 0.01%. 1.0 ms is selected for the production demo; 0.5 ms is the conservative reference. This does not establish robustness for other contact-rich stages (e.g. insertion)."
+}

@@ -1,0 +1,13 @@
+frame 0/2160 t=0.00s elapsed 0.1s
+frame 180/2160 t=6.00s elapsed 15.1s
+frame 360/2160 t=12.00s elapsed 30.9s
+frame 540/2160 t=18.00s elapsed 47.6s
+frame 720/2160 t=24.00s elapsed 63.0s
+frame 900/2160 t=30.00s elapsed 79.9s
+frame 1080/2160 t=36.00s elapsed 96.2s
+frame 1260/2160 t=42.00s elapsed 112.1s
+frame 1440/2160 t=48.00s elapsed 128.3s
+frame 1620/2160 t=54.00s elapsed 145.5s
+frame 1800/2160 t=60.00s elapsed 161.7s
+frame 1980/2160 t=66.00s elapsed 177.0s
+done 2160 frames in 193 s; errors 0

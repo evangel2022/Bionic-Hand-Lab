@@ -1,0 +1,1876 @@
+{
+  "schema": "bionic-hand-lab/hand-collision-proxies/v1",
+  "generated_by": "tools/build_hand_assets.py",
+  "source": {
+    "name": "CRAFT Hand (CRAFT-hand-MJCF)",
+    "repo": "https://github.com/craft-hand/CRAFT-hand-MJCF.git",
+    "commit": "473ea3e",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Leo Lin",
+    "xml": "assets/hand/CRAFT-hand-MJCF/craft_hand.xml",
+    "license_file": "assets/hand/CRAFT-hand-MJCF/LICENSE"
+  },
+  "frame": {
+    "name": "base_rest",
+    "units": "m",
+    "body_frames": "All MuJoCo body frames coincide with the base frame at rest (body_pos=0, body_quat=identity). Every proxy coordinate below is therefore directly a MuJoCo geom pos/fromto in its body frame, and equals the base-frame rest world coordinate.",
+    "joint_pivots": "Joints pivot about joint.pos in joint.anchor_base_m; a proxy attached to body X follows X rigidly.",
+    "axes": {
+      "x": "index (-9 mm) toward pinky (+54 mm)",
+      "y": "palm normal, palm faces -Y",
+      "z": "fingers extend -Z"
+    },
+    "mount": {
+      "pos_m": [
+        0.0,
+        -0.03,
+        0.17
+      ],
+      "quat_wxyz": [
+        0.7071068,
+        0.7071068,
+        0.0,
+        0.0
+      ],
+      "formula": "p_world = R_x(+90 deg) @ p_base + [0, -0.03, 0.17]  =>  (x, -0.03 - z, 0.17 + y)"
+    }
+  },
+  "contact_design": {
+    "material_order": "Table z=0; gear sits at z 0.010..0.020 (10 mm thick); rim top plane z=0.020. Grasp pad centres are placed so each tip-pad sphere is tangent to the top rim circle.",
+    "tip_pad_radius_m": {
+      "index": 0.008,
+      "middle": 0.008,
+      "ring": 0.008,
+      "pinky": 0.008,
+      "thumb": 0.0092
+    },
+    "gear_models": {
+      "17T": {
+        "teeth": 17,
+        "rim_radius_m": 0.019,
+        "top_z_m": 0.02,
+        "center_world_m": [
+          0.012,
+          0.098,
+          0.015
+        ]
+      },
+      "31T": {
+        "teeth": 31,
+        "rim_radius_m": 0.033,
+        "top_z_m": 0.02,
+        "center_world_m": [
+          0.012,
+          0.092,
+          0.015
+        ]
+      }
+    },
+    "muJoCo_hints": {
+      "friction": "recommended [1.0, 0.02, 0.001] for rubber-on-metal gear contact (tune in scene)",
+      "solref": "recommended [0.01, 0.7] (stiff but stable at 2 ms timestep)",
+      "solimp": "recommended [0.9, 0.95, 0.001]",
+      "condim": 4,
+      "note": "Proxy geoms in craft_hand_sim.xml use MuJoCo defaults; contact parameters live in the scene. With the right contact params these capsules + pads give stable gear-rim contact."
+    }
+  },
+  "base": {
+    "included": false,
+    "reason": "The 88,637-vertex base STL includes the palm, all knuckle bosses, mounting flange and wrist shaft. No raw mesh is used for collision. The base is fixed to the arm and is far from the 17T/31T gear contact zone (palm underside is at world z ~ 0.038, gear top is 0.020; palm is behind the gear at world y < 0.057), so collision is excluded to avoid spurious wrist/table/arm contacts.",
+    "optional_palm_box": {
+      "geom_name": "col_base_palm",
+      "type": "box",
+      "center": [
+        0.0225,
+        -0.08095,
+        -0.0281
+      ],
+      "half_size": [
+        0.04,
+        0.01605,
+        0.0581
+      ],
+      "frame": "body (= base rest frame)",
+      "covers": "compact palm / finger-mount block only (x -17.5..62.5, y -97..-64.9, z -86.2..30 mm); the wrist shaft, mounting flange and knuckle bosses are intentionally omitted",
+      "note": "NOT included in craft_hand_sim.xml by default. Enable only if palm contact is wanted."
+    }
+  },
+  "bodies": {
+    "index1": {
+      "body": "index1",
+      "parent": "base",
+      "material_category": "orange_accent",
+      "capsules": [
+        {
+          "geom_name": "col_index1_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.009107,
+            -0.082012,
+            -0.086467,
+            -0.009107,
+            -0.082012,
+            -0.068907
+          ],
+          "radius": 0.00972,
+          "length": 0.01756,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 4084,
+        "capsule_coverage_pct": 81.1,
+        "union_coverage_pct": 81.1,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.01883,
+            -0.09173,
+            -0.09619
+          ],
+          "max": [
+            0.00061,
+            -0.07229,
+            -0.05919
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.01911,
+            -0.09146,
+            -0.09619
+          ],
+          "max": [
+            0.00089,
+            -0.07257,
+            -0.05919
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.27,
+        "max_aabb_uncovered_mm": 0.27
+      }
+    },
+    "index2": {
+      "body": "index2",
+      "parent": "index1",
+      "material_category": "graphite_polymer",
+      "capsules": [
+        {
+          "geom_name": "col_index2_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.009106,
+            -0.082138,
+            -0.123078,
+            -0.009106,
+            -0.082138,
+            -0.084998
+          ],
+          "radius": 0.00981,
+          "length": 0.03808,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 11163,
+        "capsule_coverage_pct": 92.47,
+        "union_coverage_pct": 92.47,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.01892,
+            -0.09195,
+            -0.13289
+          ],
+          "max": [
+            0.0007,
+            -0.07233,
+            -0.07519
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.01773,
+            -0.09314,
+            -0.13289
+          ],
+          "max": [
+            -0.00048,
+            -0.07114,
+            -0.07519
+          ]
+        },
+        "aabb_overhang_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 1.18,
+        "max_aabb_uncovered_mm": 1.18
+      }
+    },
+    "index3": {
+      "body": "index3",
+      "parent": "index2",
+      "material_category": "satin_titanium",
+      "capsules": [
+        {
+          "geom_name": "col_index3_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.008977,
+            -0.082563,
+            -0.146327,
+            -0.008977,
+            -0.082563,
+            -0.139648
+          ],
+          "radius": 0.00841,
+          "length": 0.006679,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 5074,
+        "capsule_coverage_pct": 80.92,
+        "union_coverage_pct": 80.92,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.01739,
+            -0.09097,
+            -0.15474
+          ],
+          "max": [
+            -0.00057,
+            -0.07415,
+            -0.13124
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.01748,
+            -0.09089,
+            -0.15474
+          ],
+          "max": [
+            -0.00048,
+            -0.07424,
+            -0.13124
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.08,
+        "max_aabb_uncovered_mm": 0.08
+      }
+    },
+    "index4": {
+      "body": "index4",
+      "parent": "index3",
+      "material_category": "soft_black_rubber",
+      "capsules": [
+        {
+          "geom_name": "col_index4_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.009001,
+            -0.083412,
+            -0.167559,
+            -0.009001,
+            -0.083412,
+            -0.161588
+          ],
+          "radius": 0.0085,
+          "length": 0.005971,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": {
+        "geom_name": "col_index4_pad",
+        "type": "sphere",
+        "center": [
+          -0.009001,
+          -0.083412,
+          -0.171059
+        ],
+        "radius": 0.008,
+        "tangent_point": [
+          -0.009001,
+          -0.083412,
+          -0.179059
+        ],
+        "frame": "body (= base rest frame)",
+        "role": "soft fingertip pad / primary contact element; tangent to the real distal mesh extreme"
+      },
+      "validation": {
+        "mesh_vertices": 5919,
+        "capsule_coverage_pct": 50.94,
+        "union_coverage_pct": 61.62,
+        "distal_tip_slab_projected_coverage_pct": 50.44,
+        "tip_face_max_radius_mm": 10.32,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": 77.5,
+        "pad_tangency_error_mm": 0.0,
+        "proxy_aabb_m": {
+          "min": [
+            -0.0175,
+            -0.09191,
+            -0.17906
+          ],
+          "max": [
+            -0.0005,
+            -0.07491,
+            -0.15309
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.01752,
+            -0.09268,
+            -0.17906
+          ],
+          "max": [
+            -0.00048,
+            -0.07414,
+            -0.15309
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 0.0
+      }
+    },
+    "middle1": {
+      "body": "middle1",
+      "parent": "base",
+      "material_category": "orange_accent",
+      "capsules": [
+        {
+          "geom_name": "col_middle1_cap",
+          "type": "capsule",
+          "fromto": [
+            0.012093,
+            -0.082012,
+            -0.096467,
+            0.012093,
+            -0.082012,
+            -0.078907
+          ],
+          "radius": 0.00972,
+          "length": 0.01756,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 4084,
+        "capsule_coverage_pct": 81.1,
+        "union_coverage_pct": 81.1,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.00237,
+            -0.09173,
+            -0.10619
+          ],
+          "max": [
+            0.02181,
+            -0.07229,
+            -0.06919
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.00209,
+            -0.09146,
+            -0.10619
+          ],
+          "max": [
+            0.02209,
+            -0.07257,
+            -0.06919
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.27,
+        "max_aabb_uncovered_mm": 0.27
+      }
+    },
+    "middle2": {
+      "body": "middle2",
+      "parent": "middle1",
+      "material_category": "graphite_polymer",
+      "capsules": [
+        {
+          "geom_name": "col_middle2_cap",
+          "type": "capsule",
+          "fromto": [
+            0.012094,
+            -0.082138,
+            -0.133078,
+            0.012094,
+            -0.082138,
+            -0.094998
+          ],
+          "radius": 0.00981,
+          "length": 0.03808,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 11163,
+        "capsule_coverage_pct": 92.47,
+        "union_coverage_pct": 92.47,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.00228,
+            -0.09195,
+            -0.14289
+          ],
+          "max": [
+            0.0219,
+            -0.07233,
+            -0.08519
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.00347,
+            -0.09314,
+            -0.14289
+          ],
+          "max": [
+            0.02072,
+            -0.07114,
+            -0.08519
+          ]
+        },
+        "aabb_overhang_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          1.18,
+          -1.19,
+          -0.0
+        ],
+        "max_aabb_overhang_mm": 1.18,
+        "max_aabb_uncovered_mm": 1.18
+      }
+    },
+    "middle3": {
+      "body": "middle3",
+      "parent": "middle2",
+      "material_category": "satin_titanium",
+      "capsules": [
+        {
+          "geom_name": "col_middle3_cap",
+          "type": "capsule",
+          "fromto": [
+            0.012223,
+            -0.082563,
+            -0.156327,
+            0.012223,
+            -0.082563,
+            -0.149648
+          ],
+          "radius": 0.00841,
+          "length": 0.006679,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 5074,
+        "capsule_coverage_pct": 80.92,
+        "union_coverage_pct": 80.92,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.00381,
+            -0.09097,
+            -0.16474
+          ],
+          "max": [
+            0.02063,
+            -0.07415,
+            -0.14124
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.00372,
+            -0.09089,
+            -0.16474
+          ],
+          "max": [
+            0.02072,
+            -0.07424,
+            -0.14124
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.08,
+        "max_aabb_uncovered_mm": 0.08
+      }
+    },
+    "middle4": {
+      "body": "middle4",
+      "parent": "middle3",
+      "material_category": "soft_black_rubber",
+      "capsules": [
+        {
+          "geom_name": "col_middle4_cap",
+          "type": "capsule",
+          "fromto": [
+            0.012199,
+            -0.083412,
+            -0.177559,
+            0.012199,
+            -0.083412,
+            -0.171588
+          ],
+          "radius": 0.0085,
+          "length": 0.005971,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": {
+        "geom_name": "col_middle4_pad",
+        "type": "sphere",
+        "center": [
+          0.012199,
+          -0.083412,
+          -0.181059
+        ],
+        "radius": 0.008,
+        "tangent_point": [
+          0.012199,
+          -0.083412,
+          -0.189059
+        ],
+        "frame": "body (= base rest frame)",
+        "role": "soft fingertip pad / primary contact element; tangent to the real distal mesh extreme"
+      },
+      "validation": {
+        "mesh_vertices": 5919,
+        "capsule_coverage_pct": 50.94,
+        "union_coverage_pct": 61.62,
+        "distal_tip_slab_projected_coverage_pct": 50.44,
+        "tip_face_max_radius_mm": 10.32,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": 77.5,
+        "pad_tangency_error_mm": 0.0,
+        "proxy_aabb_m": {
+          "min": [
+            0.0037,
+            -0.09191,
+            -0.18906
+          ],
+          "max": [
+            0.0207,
+            -0.07491,
+            -0.16309
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.00368,
+            -0.09268,
+            -0.18906
+          ],
+          "max": [
+            0.02072,
+            -0.07414,
+            -0.16309
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 0.0
+      }
+    },
+    "ring1": {
+      "body": "ring1",
+      "parent": "base",
+      "material_category": "orange_accent",
+      "capsules": [
+        {
+          "geom_name": "col_ring1_cap",
+          "type": "capsule",
+          "fromto": [
+            0.032893,
+            -0.082012,
+            -0.086467,
+            0.032893,
+            -0.082012,
+            -0.068907
+          ],
+          "radius": 0.00972,
+          "length": 0.01756,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 4084,
+        "capsule_coverage_pct": 81.1,
+        "union_coverage_pct": 81.1,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.02317,
+            -0.09173,
+            -0.09619
+          ],
+          "max": [
+            0.04261,
+            -0.07229,
+            -0.05919
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.02289,
+            -0.09146,
+            -0.09619
+          ],
+          "max": [
+            0.04289,
+            -0.07257,
+            -0.05919
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.27,
+        "max_aabb_uncovered_mm": 0.27
+      }
+    },
+    "ring2": {
+      "body": "ring2",
+      "parent": "ring1",
+      "material_category": "graphite_polymer",
+      "capsules": [
+        {
+          "geom_name": "col_ring2_cap",
+          "type": "capsule",
+          "fromto": [
+            0.032894,
+            -0.082138,
+            -0.123078,
+            0.032894,
+            -0.082138,
+            -0.084998
+          ],
+          "radius": 0.00981,
+          "length": 0.03808,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 11163,
+        "capsule_coverage_pct": 92.47,
+        "union_coverage_pct": 92.47,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.02308,
+            -0.09195,
+            -0.13289
+          ],
+          "max": [
+            0.0427,
+            -0.07233,
+            -0.07519
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.02427,
+            -0.09314,
+            -0.13289
+          ],
+          "max": [
+            0.04152,
+            -0.07114,
+            -0.07519
+          ]
+        },
+        "aabb_overhang_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 1.18,
+        "max_aabb_uncovered_mm": 1.18
+      }
+    },
+    "ring3": {
+      "body": "ring3",
+      "parent": "ring2",
+      "material_category": "satin_titanium",
+      "capsules": [
+        {
+          "geom_name": "col_ring3_cap",
+          "type": "capsule",
+          "fromto": [
+            0.033023,
+            -0.082563,
+            -0.146327,
+            0.033023,
+            -0.082563,
+            -0.139648
+          ],
+          "radius": 0.00841,
+          "length": 0.006679,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 5074,
+        "capsule_coverage_pct": 80.92,
+        "union_coverage_pct": 80.92,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.02461,
+            -0.09097,
+            -0.15474
+          ],
+          "max": [
+            0.04143,
+            -0.07415,
+            -0.13124
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.02452,
+            -0.09089,
+            -0.15474
+          ],
+          "max": [
+            0.04152,
+            -0.07424,
+            -0.13124
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.08,
+        "max_aabb_uncovered_mm": 0.08
+      }
+    },
+    "ring4": {
+      "body": "ring4",
+      "parent": "ring3",
+      "material_category": "soft_black_rubber",
+      "capsules": [
+        {
+          "geom_name": "col_ring4_cap",
+          "type": "capsule",
+          "fromto": [
+            0.032999,
+            -0.083412,
+            -0.167559,
+            0.032999,
+            -0.083412,
+            -0.161588
+          ],
+          "radius": 0.0085,
+          "length": 0.005971,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": {
+        "geom_name": "col_ring4_pad",
+        "type": "sphere",
+        "center": [
+          0.032999,
+          -0.083412,
+          -0.171059
+        ],
+        "radius": 0.008,
+        "tangent_point": [
+          0.032999,
+          -0.083412,
+          -0.179059
+        ],
+        "frame": "body (= base rest frame)",
+        "role": "soft fingertip pad / primary contact element; tangent to the real distal mesh extreme"
+      },
+      "validation": {
+        "mesh_vertices": 5919,
+        "capsule_coverage_pct": 50.94,
+        "union_coverage_pct": 61.62,
+        "distal_tip_slab_projected_coverage_pct": 50.44,
+        "tip_face_max_radius_mm": 10.32,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": 77.5,
+        "pad_tangency_error_mm": 0.0,
+        "proxy_aabb_m": {
+          "min": [
+            0.0245,
+            -0.09191,
+            -0.17906
+          ],
+          "max": [
+            0.0415,
+            -0.07491,
+            -0.15309
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.02448,
+            -0.09268,
+            -0.17906
+          ],
+          "max": [
+            0.04152,
+            -0.07414,
+            -0.15309
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 0.0
+      }
+    },
+    "pinky1": {
+      "body": "pinky1",
+      "parent": "base",
+      "material_category": "orange_accent",
+      "capsules": [
+        {
+          "geom_name": "col_pinky1_cap",
+          "type": "capsule",
+          "fromto": [
+            0.053893,
+            -0.082012,
+            -0.076467,
+            0.053893,
+            -0.082012,
+            -0.058907
+          ],
+          "radius": 0.00972,
+          "length": 0.01756,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 4084,
+        "capsule_coverage_pct": 81.1,
+        "union_coverage_pct": 81.1,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.04417,
+            -0.09173,
+            -0.08619
+          ],
+          "max": [
+            0.06361,
+            -0.07229,
+            -0.04919
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.04389,
+            -0.09146,
+            -0.08619
+          ],
+          "max": [
+            0.06389,
+            -0.07257,
+            -0.04919
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.28,
+          0.27,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.27,
+        "max_aabb_uncovered_mm": 0.27
+      }
+    },
+    "pinky2": {
+      "body": "pinky2",
+      "parent": "pinky1",
+      "material_category": "graphite_polymer",
+      "capsules": [
+        {
+          "geom_name": "col_pinky2_cap",
+          "type": "capsule",
+          "fromto": [
+            0.053894,
+            -0.082138,
+            -0.113078,
+            0.053894,
+            -0.082138,
+            -0.074998
+          ],
+          "radius": 0.00981,
+          "length": 0.03808,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 11163,
+        "capsule_coverage_pct": 92.47,
+        "union_coverage_pct": 92.47,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.04408,
+            -0.09195,
+            -0.12289
+          ],
+          "max": [
+            0.0637,
+            -0.07233,
+            -0.06519
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.04527,
+            -0.09314,
+            -0.12289
+          ],
+          "max": [
+            0.06252,
+            -0.07114,
+            -0.06519
+          ]
+        },
+        "aabb_overhang_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          1.18,
+          -1.19,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 1.18,
+        "max_aabb_uncovered_mm": 1.18
+      }
+    },
+    "pinky3": {
+      "body": "pinky3",
+      "parent": "pinky2",
+      "material_category": "satin_titanium",
+      "capsules": [
+        {
+          "geom_name": "col_pinky3_cap",
+          "type": "capsule",
+          "fromto": [
+            0.054023,
+            -0.082563,
+            -0.136327,
+            0.054023,
+            -0.082563,
+            -0.129648
+          ],
+          "radius": 0.00841,
+          "length": 0.006679,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 5074,
+        "capsule_coverage_pct": 80.92,
+        "union_coverage_pct": 80.92,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            0.04561,
+            -0.09097,
+            -0.14474
+          ],
+          "max": [
+            0.06243,
+            -0.07415,
+            -0.12124
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.04552,
+            -0.09089,
+            -0.14474
+          ],
+          "max": [
+            0.06252,
+            -0.07424,
+            -0.12124
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.09,
+          0.08,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.08,
+        "max_aabb_uncovered_mm": 0.08
+      }
+    },
+    "pinky4": {
+      "body": "pinky4",
+      "parent": "pinky3",
+      "material_category": "soft_black_rubber",
+      "capsules": [
+        {
+          "geom_name": "col_pinky4_cap",
+          "type": "capsule",
+          "fromto": [
+            0.053999,
+            -0.083412,
+            -0.157559,
+            0.053999,
+            -0.083412,
+            -0.151588
+          ],
+          "radius": 0.0085,
+          "length": 0.005971,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": {
+        "geom_name": "col_pinky4_pad",
+        "type": "sphere",
+        "center": [
+          0.053999,
+          -0.083412,
+          -0.161059
+        ],
+        "radius": 0.008,
+        "tangent_point": [
+          0.053999,
+          -0.083412,
+          -0.169059
+        ],
+        "frame": "body (= base rest frame)",
+        "role": "soft fingertip pad / primary contact element; tangent to the real distal mesh extreme"
+      },
+      "validation": {
+        "mesh_vertices": 5919,
+        "capsule_coverage_pct": 50.94,
+        "union_coverage_pct": 61.62,
+        "distal_tip_slab_projected_coverage_pct": 50.44,
+        "tip_face_max_radius_mm": 10.32,
+        "pad_radius_mm": 8.0,
+        "pad_covers_tip_face_radius_pct": 77.5,
+        "pad_tangency_error_mm": 0.0,
+        "proxy_aabb_m": {
+          "min": [
+            0.0455,
+            -0.09191,
+            -0.16906
+          ],
+          "max": [
+            0.0625,
+            -0.07491,
+            -0.14309
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            0.04548,
+            -0.09268,
+            -0.16906
+          ],
+          "max": [
+            0.06252,
+            -0.07414,
+            -0.14309
+          ]
+        },
+        "aabb_overhang_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "aabb_uncovered_mm": [
+          -0.02,
+          -0.77,
+          0.0
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 0.0
+      }
+    },
+    "thumbmcp": {
+      "body": "thumbmcp",
+      "parent": "base",
+      "material_category": "orange_accent",
+      "capsules": [
+        {
+          "geom_name": "col_thumbmcp_cap",
+          "type": "capsule",
+          "fromto": [
+            0.003299,
+            -0.088624,
+            -0.032257,
+            -0.011605,
+            -0.094899,
+            -0.026766
+          ],
+          "radius": 0.01,
+          "length": 0.017078,
+          "axis": [
+            -0.8727,
+            -0.36745,
+            0.32152
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 3369,
+        "capsule_coverage_pct": 67.08,
+        "union_coverage_pct": 67.08,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 9.2,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.02161,
+            -0.1049,
+            -0.04226
+          ],
+          "max": [
+            0.0133,
+            -0.07862,
+            -0.01677
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.02096,
+            -0.1032,
+            -0.04527
+          ],
+          "max": [
+            0.01435,
+            -0.0802,
+            -0.01362
+          ]
+        },
+        "aabb_overhang_mm": [
+          -1.05,
+          1.57,
+          -3.15
+        ],
+        "aabb_uncovered_mm": [
+          0.64,
+          1.7,
+          -3.02
+        ],
+        "max_aabb_overhang_mm": 1.57,
+        "max_aabb_uncovered_mm": 1.7
+      }
+    },
+    "thumb2": {
+      "body": "thumb2",
+      "parent": "thumbmcp",
+      "material_category": "graphite_polymer",
+      "capsules": [
+        {
+          "geom_name": "col_thumb2_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.011779,
+            -0.094244,
+            -0.022157,
+            -0.02899,
+            -0.092605,
+            -0.05576
+          ],
+          "radius": 0.0105,
+          "length": 0.037789,
+          "axis": [
+            -0.45545,
+            0.04338,
+            -0.88921
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 10734,
+        "capsule_coverage_pct": 89.98,
+        "union_coverage_pct": 89.98,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 9.2,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.03949,
+            -0.10474,
+            -0.06626
+          ],
+          "max": [
+            -0.00128,
+            -0.08211,
+            -0.01166
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.04188,
+            -0.10449,
+            -0.06699
+          ],
+          "max": [
+            -0.0017,
+            -0.08191,
+            -0.01126
+          ]
+        },
+        "aabb_overhang_mm": [
+          0.42,
+          -0.2,
+          -0.39
+        ],
+        "aabb_uncovered_mm": [
+          -2.39,
+          0.26,
+          -0.73
+        ],
+        "max_aabb_overhang_mm": 0.42,
+        "max_aabb_uncovered_mm": 0.26
+      }
+    },
+    "thumb3": {
+      "body": "thumb3",
+      "parent": "thumb2",
+      "material_category": "satin_titanium",
+      "capsules": [
+        {
+          "geom_name": "col_thumb3_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.040074,
+            -0.092137,
+            -0.068677,
+            -0.042815,
+            -0.091715,
+            -0.072474
+          ],
+          "radius": 0.0095,
+          "length": 0.004702,
+          "axis": [
+            -0.58313,
+            0.08971,
+            -0.80741
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": null,
+      "validation": {
+        "mesh_vertices": 4760,
+        "capsule_coverage_pct": 87.35,
+        "union_coverage_pct": 87.35,
+        "distal_tip_slab_projected_coverage_pct": null,
+        "tip_face_max_radius_mm": null,
+        "pad_radius_mm": 9.2,
+        "pad_covers_tip_face_radius_pct": null,
+        "pad_tangency_error_mm": null,
+        "proxy_aabb_m": {
+          "min": [
+            -0.05232,
+            -0.10164,
+            -0.08197
+          ],
+          "max": [
+            -0.03057,
+            -0.08222,
+            -0.05918
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.0537,
+            -0.1032,
+            -0.08279
+          ],
+          "max": [
+            -0.02906,
+            -0.08039,
+            -0.05834
+          ]
+        },
+        "aabb_overhang_mm": [
+          -1.51,
+          -1.82,
+          -0.83
+        ],
+        "aabb_uncovered_mm": [
+          -1.38,
+          -1.56,
+          -0.82
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 0.0
+      }
+    },
+    "thumb4": {
+      "body": "thumb4",
+      "parent": "thumb3",
+      "material_category": "soft_black_rubber",
+      "capsules": [
+        {
+          "geom_name": "col_thumb4_cap",
+          "type": "capsule",
+          "fromto": [
+            -0.052883,
+            -0.093137,
+            -0.084389,
+            -0.055389,
+            -0.09076,
+            -0.0876
+          ],
+          "radius": 0.009,
+          "length": 0.004716,
+          "axis": [
+            -0.53133,
+            0.50391,
+            -0.681
+          ],
+          "frame": "body (= base rest frame; all body frames coincide)"
+        }
+      ],
+      "tip_pad": {
+        "geom_name": "col_thumb4_pad",
+        "type": "sphere",
+        "center": [
+          -0.056772,
+          -0.086732,
+          -0.093525
+        ],
+        "radius": 0.0092,
+        "tangent_point": [
+          -0.061661,
+          -0.082096,
+          -0.09979
+        ],
+        "frame": "body (= base rest frame)",
+        "role": "soft fingertip pad / primary contact element; tangent to the real distal mesh extreme"
+      },
+      "validation": {
+        "mesh_vertices": 5511,
+        "capsule_coverage_pct": 51.52,
+        "union_coverage_pct": 78.64,
+        "distal_tip_slab_projected_coverage_pct": 100.0,
+        "tip_face_max_radius_mm": 8.07,
+        "pad_radius_mm": 9.2,
+        "pad_covers_tip_face_radius_pct": 100.0,
+        "pad_tangency_error_mm": 0.0,
+        "proxy_aabb_m": {
+          "min": [
+            -0.06597,
+            -0.10214,
+            -0.10273
+          ],
+          "max": [
+            -0.04388,
+            -0.07753,
+            -0.07539
+          ]
+        },
+        "mesh_aabb_m": {
+          "min": [
+            -0.07053,
+            -0.10102,
+            -0.1035
+          ],
+          "max": [
+            -0.04178,
+            -0.07742,
+            -0.07434
+          ]
+        },
+        "aabb_overhang_mm": [
+          -2.1,
+          -0.11,
+          -1.04
+        ],
+        "aabb_uncovered_mm": [
+          -4.56,
+          1.12,
+          -0.77
+        ],
+        "max_aabb_overhang_mm": 0.0,
+        "max_aabb_uncovered_mm": 1.12
+      }
+    }
+  },
+  "summary": {
+    "bodies_with_proxies": 20,
+    "capsules": 20,
+    "tip_pad_spheres": 5,
+    "geom_names": [
+      "col_index1_cap",
+      "col_index2_cap",
+      "col_index3_cap",
+      "col_index4_cap",
+      "col_index4_pad",
+      "col_middle1_cap",
+      "col_middle2_cap",
+      "col_middle3_cap",
+      "col_middle4_cap",
+      "col_middle4_pad",
+      "col_pinky1_cap",
+      "col_pinky2_cap",
+      "col_pinky3_cap",
+      "col_pinky4_cap",
+      "col_pinky4_pad",
+      "col_ring1_cap",
+      "col_ring2_cap",
+      "col_ring3_cap",
+      "col_ring4_cap",
+      "col_ring4_pad",
+      "col_thumb2_cap",
+      "col_thumb3_cap",
+      "col_thumb4_cap",
+      "col_thumb4_pad",
+      "col_thumbmcp_cap"
+    ],
+    "base_excluded": true,
+    "base_optional_geom": "col_base_palm",
+    "rest_self_clearance_min_mm": 1.18,
+    "rest_self_clearance_pairs_below_5mm": [
+      {
+        "a": "middle2",
+        "b": "ring2",
+        "gap_mm": 1.18
+      },
+      {
+        "a": "middle1",
+        "b": "ring2",
+        "gap_mm": 1.27
+      },
+      {
+        "a": "middle1",
+        "b": "ring1",
+        "gap_mm": 1.36
+      },
+      {
+        "a": "ring2",
+        "b": "pinky2",
+        "gap_mm": 1.38
+      },
+      {
+        "a": "ring1",
+        "b": "pinky2",
+        "gap_mm": 1.47
+      },
+      {
+        "a": "ring1",
+        "b": "pinky1",
+        "gap_mm": 1.56
+      },
+      {
+        "a": "index2",
+        "b": "middle2",
+        "gap_mm": 1.58
+      },
+      {
+        "a": "index2",
+        "b": "middle1",
+        "gap_mm": 1.67
+      },
+      {
+        "a": "index1",
+        "b": "middle1",
+        "gap_mm": 1.76
+      },
+      {
+        "a": "middle2",
+        "b": "ring1",
+        "gap_mm": 2.95
+      },
+      {
+        "a": "ring2",
+        "b": "pinky1",
+        "gap_mm": 3.14
+      },
+      {
+        "a": "index1",
+        "b": "middle2",
+        "gap_mm": 3.32
+      },
+      {
+        "a": "middle2",
+        "b": "ring3",
+        "gap_mm": 3.72
+      },
+      {
+        "a": "index3",
+        "b": "middle2",
+        "gap_mm": 3.86
+      },
+      {
+        "a": "ring2",
+        "b": "pinky3",
+        "gap_mm": 3.91
+      },
+      {
+        "a": "middle4",
+        "b": "ring4",
+        "gap_mm": 4.19
+      },
+      {
+        "a": "middle3",
+        "b": "ring3",
+        "gap_mm": 4.24
+      },
+      {
+        "a": "ring4",
+        "b": "pinky4",
+        "gap_mm": 4.38
+      },
+      {
+        "a": "ring3",
+        "b": "pinky3",
+        "gap_mm": 4.44
+      },
+      {
+        "a": "middle3",
+        "b": "ring4",
+        "gap_mm": 4.54
+      },
+      {
+        "a": "index4",
+        "b": "middle4",
+        "gap_mm": 4.58
+      },
+      {
+        "a": "index3",
+        "b": "middle3",
+        "gap_mm": 4.64
+      },
+      {
+        "a": "ring3",
+        "b": "pinky4",
+        "gap_mm": 4.73
+      },
+      {
+        "a": "index4",
+        "b": "middle3",
+        "gap_mm": 4.97
+      }
+    ],
+    "smallest_rest_gaps_mm": [
+      {
+        "a": "middle2",
+        "b": "ring2",
+        "gap_mm": 1.18
+      },
+      {
+        "a": "middle1",
+        "b": "ring2",
+        "gap_mm": 1.27
+      },
+      {
+        "a": "middle1",
+        "b": "ring1",
+        "gap_mm": 1.36
+      },
+      {
+        "a": "ring2",
+        "b": "pinky2",
+        "gap_mm": 1.38
+      },
+      {
+        "a": "ring1",
+        "b": "pinky2",
+        "gap_mm": 1.47
+      },
+      {
+        "a": "ring1",
+        "b": "pinky1",
+        "gap_mm": 1.56
+      },
+      {
+        "a": "index2",
+        "b": "middle2",
+        "gap_mm": 1.58
+      },
+      {
+        "a": "index2",
+        "b": "middle1",
+        "gap_mm": 1.67
+      }
+    ]
+  },
+  "validation_method": {
+    "mesh_frame": "STL vertices mapped to base frame with p_base=(x,-z,y)*1e-3 and verified against MuJoCo compiled mesh geometry at rest (max abs error < 1e-8 m).",
+    "capsule_fit": "Inscribed bbox fit: fingers use a vertical (-Z) capsule centred on the mesh bbox in x/y; radius = mean lateral half-extent; endpoints inset by the radius so the capsule axial extent matches the mesh. Thumb links use the same construction along the bone axis through the perpendicular bbox centre. link4 uses a short proximal capsule + separate tangent pad sphere.",
+    "criteria": {
+      "aabb_overhang": "proxy (capsule + pad union) AABB - mesh AABB must be <= 2.0 mm in every direction; measured per body in validation.aabb_overhang_mm. All 20 bodies pass (max 1.57 mm on thumbmcp; finger links <= 1.2 mm).",
+      "aabb_uncovered": "mesh AABB - proxy AABB <= 3.0 mm; all 20 bodies pass (max 1.7 mm on thumbmcp; all others <= 1.2 mm).",
+      "capsule_coverage": "links 1-3: >= 80% of mesh vertices inside the capsule (fingers 80.9-92.5%; thumb2 90.0%, thumb3 87.4%; thumbmcp 67.1% is the deliberately slim knuckle exception); distal links: capsule+pad union coverage >= 60% for fingers (61.6%) and >= 75% for the thumb (78.6%, with 100% of its distal 3 mm slab covered in projection).",
+      "pad_tangency": "pad sphere centre is exactly one pad radius behind the distal extreme along the outward axis (tangency error 0.000 mm). A sphere cannot cover the corners of the flat 17 mm finger tip face: the 8.0 mm pad covers 77.5% of the tip-face corner radius and 50.4% of the distal 3 mm slab in projection; the 9.2 mm thumb pad covers 100% / 100%.",
+      "rest_self_clearance": "no non-excluded proxy pair overlaps at rest; smallest proxy gap 1.18 mm (middle2-ring2)."
+    },
+    "known_tradeoffs": [
+      "Capsules cannot hug the rectangular/yoke cross-sections: 10-20% of corner vertices lie outside the proxy (max corner distance ~12-15 mm at knuckle housings). This intentionally keeps finger-to-finger rest gaps positive (index-middle centre spacing is only 21 mm).",
+      "The base and wrist are excluded; only the optional compact palm box approximates the palm block.",
+      "Thumbmcp (67.1% capsule coverage) and thumb4 (78.6% capsule+pad union) are the loosest fits; thumbmcp is a wide knuckle yoke whose bosses are hidden inside the palm, and thumb4's flat pad face is approximated by a tangent sphere. Contact-critical surfaces (tip pads, thumb2, finger link1/2/3 sides) are covered at 81-93%.",
+      "The soft finger pad is modelled as a single 8 mm-radius sphere (9.2 mm on the thumb). On the flat 17 mm-wide finger tip face this sphere covers the central 77.5% of the corner radius (50.4% of the tip slab in projection); the flat corners remain outside the proxy by up to ~2.5 mm, so the visual rubber corners may lightly interpenetrate a gear before the proxy stops it. Contact normal and location are governed by the pad sphere. The proxy is intentionally slightly slimmer than the visual corner envelope, never fatter."
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "version": "1.1.0",
+ "shots": [
+  {
+   "name": "ui_01_initialize",
+   "time": 0,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_01_initialize.png"
+  },
+  {
+   "name": "ui_02_approach",
+   "time": 8,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_02_approach.png"
+  },
+  {
+   "name": "ui_03_grasp",
+   "time": 11.2,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_03_grasp.png"
+  },
+  {
+   "name": "ui_04_pin_retract",
+   "time": 15.2,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_04_pin_retract.png"
+  },
+  {
+   "name": "ui_05_lift",
+   "time": 21,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_05_lift.png"
+  },
+  {
+   "name": "ui_06_attitude",
+   "time": 26.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_06_attitude.png"
+  },
+  {
+   "name": "ui_07_transport",
+   "time": 32.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_07_transport.png"
+  },
+  {
+   "name": "ui_08_phase_align",
+   "time": 39.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_08_phase_align.png"
+  },
+  {
+   "name": "ui_09_lower_mesh",
+   "time": 46,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_09_lower_mesh.png"
+  },
+  {
+   "name": "ui_10_release",
+   "time": 52.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_10_release.png"
+  },
+  {
+   "name": "ui_11_transmission",
+   "time": 60.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_11_transmission.png"
+  },
+  {
+   "name": "ui_12_final_product",
+   "time": 70.5,
+   "mode": "product-ui",
+   "file": "reports\\v1_1_0\\screenshots\\ui_12_final_product.png"
+  },
+  {
+   "name": "ui_13_about_en",
+   "time": 24,
+   "mode": "about-en",
+   "file": "reports\\v1_1_0\\screenshots\\ui_13_about_en.png"
+  },
+  {
+   "name": "promo_03_grasp",
+   "time": 11.2,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_03_grasp.png"
+  },
+  {
+   "name": "promo_06_attitude",
+   "time": 26.5,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_06_attitude.png"
+  },
+  {
+   "name": "promo_08_phase",
+   "time": 39.5,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_08_phase.png"
+  },
+  {
+   "name": "promo_09_lower_mesh",
+   "time": 46,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_09_lower_mesh.png"
+  },
+  {
+   "name": "promo_11_transmission",
+   "time": 60.5,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_11_transmission.png"
+  },
+  {
+   "name": "promo_12_final",
+   "time": 70.5,
+   "mode": "cinema",
+   "file": "reports\\v1_1_0\\screenshots\\promo_12_final.png"
+  }
+ ],
+ "errors": []
+}

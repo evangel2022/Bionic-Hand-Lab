@@ -1,0 +1,49 @@
+{
+ "captured_at": "2026-12-25T22:41:19+08:00",
+ "files": {
+  "release/Bionic-Hand-Lab-v0.3.0-p2.zip": {
+   "sha256": "f1c63054b1b98c5a58a46c470f7cfa5f682e2db758cb132b8b25307c9a7dd49a",
+   "bytes": 114450625
+  },
+  "reports/p3_continuation/release/Bionic-Hand-Lab-v0.3.0-p3r2-blocked.zip": {
+   "sha256": "ab5732ec08bfbc29087a3c6048b38b33176b783ae0e1d3ce57299e717a63c19a",
+   "bytes": 118591594
+  },
+  "reports/p3_r4/release/Bionic-Hand-Lab-v0.3.0-p3r4-blocked.zip": {
+   "sha256": "be73ba1391cf20044ecaa8f1f347fd04ff8be95531e40a368ecdc961e8ad9786",
+   "bytes": 118744188
+  },
+  "reports/p3_animation/release/Bionic-Hand-Lab-P3-Animation-v1.0.0.zip": {
+   "sha256": "b623ef7fe40281e5b52e5988f7dc9c0633867b63bb9f61b6376533aefb38a340",
+   "bytes": 178042099
+  },
+  "reports/p3_animation/video/p3-animation-demo.mp4": {
+   "sha256": "477b67192c85f9568fe2327cd5ed105db73cebc402217a891ce19742aa1fc7b4",
+   "bytes": 20115682
+  },
+  "docs/media/p3-animation-demo.mp4": {
+   "sha256": "477b67192c85f9568fe2327cd5ed105db73cebc402217a891ce19742aa1fc7b4",
+   "bytes": 20115682
+  },
+  "experiments/p2_formal_20.json": {
+   "sha256": "6803c95cef6e6b41f785baf62c48d506a525776bb35777de90ebd3f182b79d68",
+   "bytes": 22116
+  },
+  "experiments/p2_failures.json": {
+   "sha256": "58bbfe3db63f00fecf260b9921399de01179aaca3810b26d8ef809754957b4ef",
+   "bytes": 7529
+  },
+  "runs/latest_p2.json": {
+   "sha256": "741116f2fd8e48faced151fe684b2c754503f86cc79a1b6dc51e5b7ca0a36530",
+   "bytes": 1178037
+  },
+  "web/dist/index.html": {
+   "sha256": "d86527799880c562729f1bb904ab0dfb9417f3238788652c4c5cce4083e3465f",
+   "bytes": 12864
+  },
+  "reports/p3_animation/P3_ANIMATION_SHA256_MANIFEST.txt": {
+   "sha256": "c703ad50a73794efafe9576ae5b7b3410017ae656a258b07ad14a106c5a2bd75",
+   "bytes": 9159
+  }
+ }
+}

@@ -1,0 +1,358 @@
+{
+ "schema": "bhl.p3r2_fixture_comparison.v1",
+ "layout": "N2=(48,88), B=0deg (60.1,68.1), C grip (layout2 c0)",
+ "modes": {
+  "none": {
+   "mode": "none",
+   "settle": {
+    "stats": {
+     "p": [
+      48.06,
+      88.07,
+      50.25
+     ],
+     "tilt": 3.74,
+     "hand": 9,
+     "F": 8.97,
+     "pin": 5,
+     "up": 0.141,
+     "nest": 13,
+     "other": 0
+    },
+    "guide": []
+   },
+   "home": {
+    "stats": {
+     "p": [
+      48.07,
+      87.83,
+      49.99
+     ],
+     "tilt": 4.26,
+     "hand": 0,
+     "F": 0.0,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 208,
+     "other": 0
+    },
+    "guide": []
+   },
+   "grasp": {
+    "stats": {
+     "p": [
+      48.12,
+      87.95,
+      49.99
+     ],
+     "tilt": 1.9,
+     "hand": 19,
+     "F": 59.5,
+     "pin": 5,
+     "up": -0.399,
+     "nest": 30,
+     "other": 0
+    },
+    "guide": []
+   },
+   "after_retract": {
+    "stats": {
+     "p": [
+      62.61,
+      79.11,
+      53.68
+     ],
+     "tilt": 60.69,
+     "hand": 17,
+     "F": 18.54,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 5,
+     "other": 0
+    },
+    "guide": []
+   },
+   "lifts": [
+    {
+     "label": "lift moderate",
+     "stats": {
+      "p": [
+       63.56,
+       73.5,
+       49.33
+      ],
+      "tilt": 69.62,
+      "hand": 15,
+      "F": 19.5,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 5,
+      "other": 0
+     },
+     "guide": []
+    },
+    {
+     "label": "lift strong",
+     "stats": {
+      "p": [
+       55.95,
+       69.62,
+       50.45
+      ],
+      "tilt": 76.84,
+      "hand": 21,
+      "F": 27.93,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 5,
+      "other": 0
+     },
+     "guide": []
+    }
+   ]
+  },
+  "posts": {
+   "mode": "posts",
+   "settle": {
+    "stats": {
+     "p": [
+      48.08,
+      88.06,
+      50.25
+     ],
+     "tilt": 6.68,
+     "hand": 7,
+     "F": 9.16,
+     "pin": 6,
+     "up": 0.153,
+     "nest": 14,
+     "other": 0
+    },
+    "guide": []
+   },
+   "home": {
+    "stats": {
+     "p": [
+      48.04,
+      87.91,
+      49.93
+     ],
+     "tilt": 5.77,
+     "hand": 0,
+     "F": 0.0,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 200,
+     "other": 0
+    },
+    "guide": []
+   },
+   "grasp": {
+    "stats": {
+     "p": [
+      48.11,
+      87.94,
+      50.01
+     ],
+     "tilt": 4.25,
+     "hand": 17,
+     "F": 56.67,
+     "pin": 4,
+     "up": -0.359,
+     "nest": 29,
+     "other": 0
+    },
+    "guide": []
+   },
+   "after_retract": {
+    "stats": {
+     "p": [
+      34.33,
+      62.06,
+      59.99
+     ],
+     "tilt": 30.24,
+     "hand": 12,
+     "F": 22.87,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 0,
+     "other": 0
+    },
+    "guide": [
+     "p3_guide_post_5"
+    ]
+   },
+   "lifts": [
+    {
+     "label": "lift moderate",
+     "stats": {
+      "p": [
+       31.11,
+       53.29,
+       61.28
+      ],
+      "tilt": 36.62,
+      "hand": 5,
+      "F": 0.68,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 0,
+      "other": 0
+     },
+     "guide": [
+      "p3_guide_post_5"
+     ]
+    },
+    {
+     "label": "lift strong",
+     "stats": {
+      "p": [
+       33.34,
+       43.81,
+       65.81
+      ],
+      "tilt": 42.74,
+      "hand": 12,
+      "F": 1.75,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 0,
+      "other": 0
+     },
+     "guide": [
+      "p3_guide_post_5"
+     ]
+    }
+   ]
+  },
+  "cwall": {
+   "mode": "cwall",
+   "settle": {
+    "stats": {
+     "p": [
+      48.07,
+      88.07,
+      50.26
+     ],
+     "tilt": 5.29,
+     "hand": 9,
+     "F": 8.88,
+     "pin": 4,
+     "up": 0.24,
+     "nest": 13,
+     "other": 0
+    },
+    "guide": []
+   },
+   "home": {
+    "stats": {
+     "p": [
+      48.05,
+      88.02,
+      50.0
+     ],
+     "tilt": 4.49,
+     "hand": 0,
+     "F": 0.0,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 212,
+     "other": 0
+    },
+    "guide": []
+   },
+   "grasp": {
+    "stats": {
+     "p": [
+      48.13,
+      87.95,
+      49.99
+     ],
+     "tilt": 11.33,
+     "hand": 19,
+     "F": 57.23,
+     "pin": 6,
+     "up": -0.262,
+     "nest": 30,
+     "other": 0
+    },
+    "guide": []
+   },
+   "after_retract": {
+    "stats": {
+     "p": [
+      48.78,
+      87.09,
+      57.18
+     ],
+     "tilt": 37.51,
+     "hand": 33,
+     "F": 80.31,
+     "pin": 0,
+     "up": 0.0,
+     "nest": 6,
+     "other": 0
+    },
+    "guide": [
+     "p3_guide_wall_0_2",
+     "p3_guide_wall_0_3",
+     "p3_guide_wall_0_4",
+     "p3_guide_wall_0_5",
+     "p3_guide_wall_0_6"
+    ]
+   },
+   "lifts": [
+    {
+     "label": "lift moderate",
+     "stats": {
+      "p": [
+       48.79,
+       87.06,
+       57.2
+      ],
+      "tilt": 37.52,
+      "hand": 33,
+      "F": 81.37,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 6,
+      "other": 0
+     },
+     "guide": [
+      "p3_guide_wall_0_2",
+      "p3_guide_wall_0_3",
+      "p3_guide_wall_0_4",
+      "p3_guide_wall_0_5",
+      "p3_guide_wall_0_6"
+     ]
+    },
+    {
+     "label": "lift strong",
+     "stats": {
+      "p": [
+       48.79,
+       87.06,
+       57.2
+      ],
+      "tilt": 37.52,
+      "hand": 33,
+      "F": 82.42,
+      "pin": 0,
+      "up": 0.0,
+      "nest": 6,
+      "other": 0
+     },
+     "guide": [
+      "p3_guide_wall_0_2",
+      "p3_guide_wall_0_3",
+      "p3_guide_wall_0_4",
+      "p3_guide_wall_0_5",
+      "p3_guide_wall_0_6"
+     ]
+    }
+   ]
+  }
+ },
+ "conclusion": "INFEASIBLE_WITH_CURRENT_HARDWARE / NOT_READY: no guide mode produced a free flat lift; posts/wall reduce tilt only by supporting/wedging the gear, causing guide contacts and blocking vertical exit; none mode loses the gear on pin2 retract."
+}

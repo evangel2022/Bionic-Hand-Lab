@@ -1,0 +1,116 @@
+{
+  "schema": "bhl.metrics.v1",
+  "run_id": "mesh-20261225-132157",
+  "mode": "meshing",
+  "created_at": "2026-12-25T13:21:57+08:00",
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.8.1",
+    "dt": 0.001,
+    "dt_ms": 1.0,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 80,
+    "cone": "pyramidal",
+    "sample_hz": 60,
+    "gravity_m_s2": 9.81
+  },
+  "summary": {
+    "verdict": "pass",
+    "headline": "Measured ratio -0.548389 vs -0.548387 theoretical (0.0003% error)",
+    "metrics": {
+      "ratio_measured": -0.54838874,
+      "ratio_theoretical": -0.5483871,
+      "ratio_error_pct": 0.0003,
+      "ratio_residual_rms_deg": 0.01263,
+      "max_contact_force_n": 58.738,
+      "mean_contact_force_on_contact_n": 4.1161,
+      "contact_fraction": 0.20272,
+      "max_penetration_mm": 0.0009,
+      "mean_penetration_on_contact_mm": 0.0002,
+      "drive_angle_deg": 432.109,
+      "driven_angle_deg": -236.807,
+      "dt_ms": 1.0,
+      "duration_s": 11.0,
+      "solver_warnings": 0,
+      "steady_window_s": [
+        5.0,
+        10.8
+      ]
+    },
+    "checks": [
+      {
+        "id": "ratio",
+        "label": "Transmission ratio within 1% of −17/31",
+        "status": "pass",
+        "value": "-0.548389 vs -0.548387 (0.0003%)"
+      },
+      {
+        "id": "sign",
+        "label": "Opposite rotation direction (external mesh)",
+        "status": "pass",
+        "value": "ω₂/ω₁ < 0"
+      },
+      {
+        "id": "contact",
+        "label": "Real tooth contact present (no scripted driven motion)",
+        "status": "pass",
+        "value": "contact in 20.3% of frames; peak 58.74 N"
+      },
+      {
+        "id": "finite",
+        "label": "Finite, stable integration",
+        "status": "pass",
+        "value": "finite=True; solver warnings Δ=0"
+      },
+      {
+        "id": "load",
+        "label": "Driven gear carries a 25 mN·m bearing load",
+        "status": "pass",
+        "value": "motor torque 0.025 N·m"
+      }
+    ],
+    "stats": {
+      "wall_seconds": 2.63,
+      "frames": 661,
+      "steps": 11000,
+      "first_contact_s": 0.148,
+      "solver_warning_delta": 0
+    }
+  },
+  "acceptance": {
+    "stage_scope": "Gear Meshing / Transmission Verification (P0)",
+    "full_v11_assembly": "not_claimed",
+    "note": "This run verifies a fixed-centre gear pair. It does not claim hand-only assembly."
+  },
+  "stages": [
+    {
+      "id": "spin_up",
+      "label": "Spin-up",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "status": "pass"
+    },
+    {
+      "id": "engage",
+      "label": "Tooth Engagement",
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "status": "pass"
+    },
+    {
+      "id": "steady",
+      "label": "Steady Transmission",
+      "start_s": 4.0,
+      "end_s": 8.5,
+      "status": "pass"
+    },
+    {
+      "id": "audit",
+      "label": "Ratio Audit",
+      "start_s": 8.5,
+      "end_s": 11.0,
+      "status": "pass"
+    }
+  ]
+}

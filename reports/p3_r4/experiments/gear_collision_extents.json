@@ -1,0 +1,720 @@
+{
+ "z31": {
+  "pieces": 55,
+  "ring_pieces": 24,
+  "ring_global_r_mm": [
+   3.13,
+   28.5
+  ],
+  "ring_z_mm": [
+   -7.0,
+   7.0
+  ],
+  "tooth_global_r_mm": [
+   28.5,
+   33.0
+  ],
+  "tooth_z_mm": [
+   -5.0,
+   5.0
+  ],
+  "note": "Global extents include piece position offsets. Ring pieces form a solid disc from bore to root radius; no open web/hub side access.",
+  "rows": [
+   {
+    "id": "gear_z31_tooth_00",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_01",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_02",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_03",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_04",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_05",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_06",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_07",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_08",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_09",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_10",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_11",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_12",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_13",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_14",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_15",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_16",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_17",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_18",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_19",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_20",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_21",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_22",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_23",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_24",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_25",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_26",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_27",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_28",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_29",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_tooth_30",
+    "r_min_mm": 28.5,
+    "r_max_mm": 33.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z31_ring_00",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_01",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_02",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_03",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_04",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_05",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_06",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_07",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_08",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_09",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_10",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_11",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_12",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_13",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_14",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_15",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_16",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_17",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_18",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_19",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_20",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_21",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_22",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z31_ring_23",
+    "r_min_mm": 3.13,
+    "r_max_mm": 28.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   }
+  ]
+ },
+ "z17": {
+  "pieces": 41,
+  "ring_pieces": 24,
+  "ring_global_r_mm": [
+   2.62,
+   14.5
+  ],
+  "ring_z_mm": [
+   -7.0,
+   7.0
+  ],
+  "tooth_global_r_mm": [
+   14.5,
+   19.0
+  ],
+  "tooth_z_mm": [
+   -5.0,
+   5.0
+  ],
+  "note": "Global extents include piece position offsets. Ring pieces form a solid disc from bore to root radius; no open web/hub side access.",
+  "rows": [
+   {
+    "id": "gear_z17_tooth_00",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_01",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_02",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_03",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_04",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_05",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_06",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_07",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_08",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_09",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_10",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_11",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_12",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_13",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_14",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_15",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_tooth_16",
+    "r_min_mm": 14.5,
+    "r_max_mm": 19.0,
+    "z_min_mm": -5.0,
+    "z_max_mm": 5.0
+   },
+   {
+    "id": "gear_z17_ring_00",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_01",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_02",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_03",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_04",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_05",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_06",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_07",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_08",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_09",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_10",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_11",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_12",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_13",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_14",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_15",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_16",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_17",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_18",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_19",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_20",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_21",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_22",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   },
+   {
+    "id": "gear_z17_ring_23",
+    "r_min_mm": 2.62,
+    "r_max_mm": 14.5,
+    "z_min_mm": -7.0,
+    "z_max_mm": 7.0
+   }
+  ]
+ }
+}

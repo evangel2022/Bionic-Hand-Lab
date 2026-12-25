@@ -1,0 +1,5194 @@
+{
+  "schema": "bionic-hand-lab/hand-structure/v1",
+  "generated_by": "tools/build_hand_assets.py",
+  "source": {
+    "name": "CRAFT Hand (CRAFT-hand-MJCF)",
+    "repo": "https://github.com/craft-hand/CRAFT-hand-MJCF.git",
+    "commit": "473ea3e",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Leo Lin",
+    "xml": "assets/hand/CRAFT-hand-MJCF/craft_hand.xml",
+    "license_file": "assets/hand/CRAFT-hand-MJCF/LICENSE"
+  },
+  "mujoco_version": "3.8.1",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "inertia": "kg*m^2",
+    "angle": "deg",
+    "mesh_source": "mm (STL, scaled 0.001)"
+  },
+  "frame": {
+    "name": "base",
+    "mode": "all 21 body frames coincide with the base frame at rest (body_pos = 0, body_quat = identity); hinges pivot about joint.pos expressed in this frame; meshes are stored in this rest frame.",
+    "axes": {
+      "x": "+X is the radial/thumb side; index at x=-9 mm, pinky at x=+54 mm",
+      "y": "palm normal: palm faces -Y; fingers sit around y=-82 mm; flexion moves tips toward -Y",
+      "z": "fingers extend along -Z from the palm (palm/base up to z=+149 mm, tips at z=-179..-189 mm)"
+    },
+    "rest_bbox_base_m": {
+      "min": [
+        -0.0705,
+        -0.1325,
+        -0.1891
+      ],
+      "max": [
+        0.0809,
+        -0.0218,
+        0.1486
+      ]
+    },
+    "mount": {
+      "description": "Target workcell mount requested by the lead.",
+      "pos_m": [
+        0.0,
+        -0.03,
+        0.17
+      ],
+      "quat_wxyz": [
+        0.7071068,
+        0.7071068,
+        0.0,
+        0.0
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "formula": "p_world = R_x(+90 deg) @ p_base + [0, -0.03, 0.17]  =>  (x, -0.03 - z, 0.17 + y)",
+      "inverse": "p_base = R_x(-90 deg) @ (p_world - [0, -0.03, 0.17])  =>  (x, z-0.17, -(y+0.03))"
+    }
+  },
+  "counts": {
+    "bodies": 21,
+    "base_bodies": 1,
+    "finger_link_bodies": 20,
+    "fingers": 5,
+    "joints": 20,
+    "active_joints": 15,
+    "passive_joints": 5,
+    "nq": 20,
+    "nv": 20,
+    "nu": 15,
+    "actuators": 15,
+    "equality_constraints": 5,
+    "meshes": 21,
+    "mesh_geoms": 21,
+    "dof_per_finger": 4,
+    "active_dof_per_finger": 3,
+    "passive_dof_per_finger": 1
+  },
+  "dof_summary": {
+    "total": 20,
+    "active": 15,
+    "passive_coupled": 5,
+    "per_finger": {
+      "index": 4,
+      "middle": 4,
+      "ring": 4,
+      "pinky": 4,
+      "thumb": 4
+    },
+    "active_per_finger": {
+      "index": 3,
+      "middle": 3,
+      "ring": 3,
+      "pinky": 3,
+      "thumb": 3
+    },
+    "passive_per_finger": {
+      "index": 1,
+      "middle": 1,
+      "ring": 1,
+      "pinky": 1,
+      "thumb": 1
+    }
+  },
+  "actuator_order": [
+    "index_1",
+    "index_2",
+    "index_3",
+    "middle_1",
+    "middle_2",
+    "middle_3",
+    "ring_1",
+    "ring_2",
+    "ring_3",
+    "pinky_1",
+    "pinky_2",
+    "pinky_3",
+    "thumb_mcp",
+    "thumb_2",
+    "thumb_3"
+  ],
+  "qpos_order": [
+    "index_1",
+    "index_2",
+    "index_3",
+    "index_4",
+    "middle_1",
+    "middle_2",
+    "middle_3",
+    "middle_4",
+    "ring_1",
+    "ring_2",
+    "ring_3",
+    "ring_4",
+    "pinky_1",
+    "pinky_2",
+    "pinky_3",
+    "pinky_4",
+    "thumb_mcp",
+    "thumb_2",
+    "thumb_3",
+    "thumb_4"
+  ],
+  "actuator_ctrlrange_note": "MuJoCo clamps data.ctrl to actuator_ctrlrange in native units (radians for these hinge position servos). The CRAFT source authors ctrlrange values as degrees ([-45,45], [0,90], [0,110]); stored verbatim they are numerically 45-110, i.e. far wider than the joint ranges, so the joint limits are the only effective limits. In particular the ORIGINAL thumb_mcp actuator still accepts -2.967 rad (-170 deg) because -2.967 is inside its stored [-45,45] range. The derived sim XML normalises ctrlrange to the intended degree-like values, with thumb_mcp [-170,0] and index_1 [-10,45], so tooling that clamps against ctrlrange (in either unit convention) allows the full joint travel. Send data.ctrl in radians (deg2rad of ctrl_deg in hand_poses.json).",
+  "bodies": [
+    {
+      "body": "base",
+      "index": 1,
+      "parent": "world",
+      "children": [
+        "index1",
+        "middle1",
+        "ring1",
+        "pinky1",
+        "thumbmcp"
+      ],
+      "joint": null,
+      "joints": [],
+      "mass_kg": 1.5988089446455216,
+      "inertia_diag_kg_m2": [
+        0.006135081613887026,
+        0.00606497647781406,
+        0.001021823798914878
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.009886875809734186,
+        0.7069785698669941,
+        -0.7071601343776408,
+        -0.0028453088658595416
+      ],
+      "com_base_m": [
+        0.022107,
+        -0.078152,
+        0.064438
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/base.stl",
+      "visual_geom_index": null,
+      "material_category": "gunmetal",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/base.stl",
+        "bytes": 8898384,
+        "vertices": 88637,
+        "triangles": 177966,
+        "watertight": true,
+        "volume_mm3": 405733.1,
+        "area_mm2": 145096.5,
+        "raw_bbox_mm": [
+          [
+            -35.54,
+            -86.25,
+            21.84
+          ],
+          [
+            80.85,
+            148.6,
+            132.54
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.03554,
+            -0.13254,
+            -0.08625
+          ],
+          [
+            0.08085,
+            -0.02184,
+            0.1486
+          ]
+        ],
+        "base_centroid_m": [
+          0.02307,
+          -0.07962,
+          0.02167
+        ]
+      }
+    },
+    {
+      "body": "index1",
+      "index": 2,
+      "parent": "base",
+      "children": [
+        "index2"
+      ],
+      "joint": "index_1",
+      "joints": [
+        {
+          "name": "index_1",
+          "type": "hinge",
+          "qpos_adr": 0,
+          "dof_adr": 0,
+          "anchor_base_m": [
+            -0.008969,
+            -0.092739,
+            -0.068253
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "range_deg": [
+            -10.0,
+            45.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.007325597111321896,
+      "inertia_diag_kg_m2": [
+        7.144516224738587e-07,
+        6.501606059282939e-07,
+        3.271494434067966e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.05916844684405015,
+        0.7046269189422614,
+        -0.7049760648732162,
+        -0.05485205516547309
+      ],
+      "com_base_m": [
+        -0.009142,
+        -0.081015,
+        -0.075656
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/index1.stl",
+      "visual_geom_index": null,
+      "material_category": "orange_accent",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/index1.stl",
+        "bytes": 410484,
+        "vertices": 4084,
+        "triangles": 8208,
+        "watertight": true,
+        "volume_mm3": 4250.7,
+        "area_mm2": 3434.9,
+        "raw_bbox_mm": [
+          [
+            -19.11,
+            -96.19,
+            72.57
+          ],
+          [
+            0.89,
+            -59.19,
+            91.46
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.01911,
+            -0.09146,
+            -0.09619
+          ],
+          [
+            0.00089,
+            -0.07257,
+            -0.05919
+          ]
+        ],
+        "base_centroid_m": [
+          -0.00912,
+          -0.08151,
+          -0.07102
+        ]
+      }
+    },
+    {
+      "body": "index2",
+      "index": 3,
+      "parent": "index1",
+      "children": [
+        "index3"
+      ],
+      "joint": "index_2",
+      "joints": [
+        {
+          "name": "index_2",
+          "type": "hinge",
+          "qpos_adr": 1,
+          "dof_adr": 1,
+          "anchor_base_m": [
+            -0.0139,
+            -0.0821,
+            -0.0862
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            120.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.018872877732820453,
+      "inertia_diag_kg_m2": [
+        3.50054508171497e-06,
+        3.4610339719312823e-06,
+        6.587002578427535e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.0012603766971995278,
+        0.7346202929970442,
+        -0.678464018940119,
+        -0.0042440041403011275
+      ],
+      "com_base_m": [
+        -0.008929,
+        -0.08202,
+        -0.108291
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/index2.stl",
+      "visual_geom_index": null,
+      "material_category": "graphite_polymer",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/index2.stl",
+        "bytes": 1121984,
+        "vertices": 11163,
+        "triangles": 22438,
+        "watertight": true,
+        "volume_mm3": 9980.4,
+        "area_mm2": 8156.1,
+        "raw_bbox_mm": [
+          [
+            -17.73,
+            -132.89,
+            71.14
+          ],
+          [
+            -0.48,
+            -75.19,
+            93.14
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.01773,
+            -0.09314,
+            -0.13289
+          ],
+          [
+            -0.00048,
+            -0.07114,
+            -0.07519
+          ]
+        ],
+        "base_centroid_m": [
+          -0.00899,
+          -0.07935,
+          -0.10662
+        ]
+      }
+    },
+    {
+      "body": "index3",
+      "index": 4,
+      "parent": "index2",
+      "children": [
+        "index4"
+      ],
+      "joint": "index_3",
+      "joints": [
+        {
+          "name": "index_3",
+          "type": "hinge",
+          "qpos_adr": 2,
+          "dof_adr": 2,
+          "anchor_base_m": [
+            -0.016077,
+            -0.086888,
+            -0.131325
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.006208540908416215,
+      "inertia_diag_kg_m2": [
+        2.6732250757102544e-07,
+        2.3184343822403002e-07,
+        2.0348854949833154e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        5.551115123125783e-17,
+        0.7071067811865483,
+        -0.7071067811865483,
+        5.551115123125783e-17
+      ],
+      "com_base_m": [
+        -0.008977,
+        -0.081099,
+        -0.142987
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/index3.stl",
+      "visual_geom_index": null,
+      "material_category": "satin_titanium",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/index3.stl",
+        "bytes": 513084,
+        "vertices": 5074,
+        "triangles": 10260,
+        "watertight": true,
+        "volume_mm3": 2860.6,
+        "area_mm2": 3592.3,
+        "raw_bbox_mm": [
+          [
+            -17.48,
+            -154.74,
+            74.24
+          ],
+          [
+            -0.48,
+            -131.24,
+            90.89
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.01748,
+            -0.09089,
+            -0.15474
+          ],
+          [
+            -0.00048,
+            -0.07424,
+            -0.13124
+          ]
+        ],
+        "base_centroid_m": [
+          -0.00897,
+          -0.07969,
+          -0.14299
+        ]
+      }
+    },
+    {
+      "body": "index4",
+      "index": 5,
+      "parent": "index3",
+      "children": [],
+      "joint": "index_4",
+      "joints": [
+        {
+          "name": "index_4",
+          "type": "hinge",
+          "qpos_adr": 3,
+          "dof_adr": 3,
+          "anchor_base_m": [
+            -0.0161,
+            -0.0869,
+            -0.1547
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.010888518598434978,
+      "inertia_diag_kg_m2": [
+        5.937627792567482e-07,
+        5.364856494119371e-07,
+        4.0207894853156374e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.05710701613748542,
+        0.7047969840371584,
+        -0.7047969840371584,
+        0.05710701613748542
+      ],
+      "com_base_m": [
+        -0.008987,
+        -0.082421,
+        -0.16724
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/index4.stl",
+      "visual_geom_index": null,
+      "material_category": "soft_black_rubber",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/index4.stl",
+        "bytes": 597384,
+        "vertices": 5919,
+        "triangles": 11946,
+        "watertight": true,
+        "volume_mm3": 4901.8,
+        "area_mm2": 5295.7,
+        "raw_bbox_mm": [
+          [
+            -17.52,
+            -179.06,
+            74.14
+          ],
+          [
+            -0.48,
+            -153.09,
+            92.68
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.01752,
+            -0.09268,
+            -0.17906
+          ],
+          [
+            -0.00048,
+            -0.07414,
+            -0.15309
+          ]
+        ],
+        "base_centroid_m": [
+          -0.00899,
+          -0.0787,
+          -0.1689
+        ]
+      }
+    },
+    {
+      "body": "middle1",
+      "index": 6,
+      "parent": "base",
+      "children": [
+        "middle2"
+      ],
+      "joint": "middle_1",
+      "joints": [
+        {
+          "name": "middle_1",
+          "type": "hinge",
+          "qpos_adr": 4,
+          "dof_adr": 4,
+          "anchor_base_m": [
+            0.012,
+            -0.0927,
+            -0.0783
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "range_deg": [
+            -45.0,
+            45.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.007325597194931457,
+      "inertia_diag_kg_m2": [
+        7.144516229780599e-07,
+        6.501606007606943e-07,
+        3.2714945042648075e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.05916844291989304,
+        0.704626919271778,
+        -0.7049760629036222,
+        -0.05485208047931778
+      ],
+      "com_base_m": [
+        0.012058,
+        -0.081015,
+        -0.085656
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/middle1.stl",
+      "visual_geom_index": null,
+      "material_category": "orange_accent",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/middle1.stl",
+        "bytes": 410484,
+        "vertices": 4084,
+        "triangles": 8208,
+        "watertight": true,
+        "volume_mm3": 4250.7,
+        "area_mm2": 3434.9,
+        "raw_bbox_mm": [
+          [
+            2.09,
+            -106.19,
+            72.57
+          ],
+          [
+            22.09,
+            -69.19,
+            91.46
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.00209,
+            -0.09146,
+            -0.10619
+          ],
+          [
+            0.02209,
+            -0.07257,
+            -0.06919
+          ]
+        ],
+        "base_centroid_m": [
+          0.01208,
+          -0.08151,
+          -0.08102
+        ]
+      }
+    },
+    {
+      "body": "middle2",
+      "index": 7,
+      "parent": "middle1",
+      "children": [
+        "middle3"
+      ],
+      "joint": "middle_2",
+      "joints": [
+        {
+          "name": "middle_2",
+          "type": "hinge",
+          "qpos_adr": 5,
+          "dof_adr": 5,
+          "anchor_base_m": [
+            0.0085,
+            -0.0821,
+            -0.0962
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            90.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.018872876714901874,
+      "inertia_diag_kg_m2": [
+        3.5005448385076946e-06,
+        3.46103373345694e-06,
+        6.587002192352114e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.0012603739868585762,
+        0.7346203478604683,
+        -0.678463959539125,
+        -0.004244004391326328
+      ],
+      "com_base_m": [
+        0.012271,
+        -0.08202,
+        -0.118291
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/middle2.stl",
+      "visual_geom_index": null,
+      "material_category": "graphite_polymer",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/middle2.stl",
+        "bytes": 1121984,
+        "vertices": 11163,
+        "triangles": 22438,
+        "watertight": true,
+        "volume_mm3": 9980.4,
+        "area_mm2": 8156.1,
+        "raw_bbox_mm": [
+          [
+            3.47,
+            -142.89,
+            71.14
+          ],
+          [
+            20.72,
+            -85.19,
+            93.14
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.00347,
+            -0.09314,
+            -0.14289
+          ],
+          [
+            0.02072,
+            -0.07114,
+            -0.08519
+          ]
+        ],
+        "base_centroid_m": [
+          0.01221,
+          -0.07935,
+          -0.11662
+        ]
+      }
+    },
+    {
+      "body": "middle3",
+      "index": 8,
+      "parent": "middle2",
+      "children": [
+        "middle4"
+      ],
+      "joint": "middle_3",
+      "joints": [
+        {
+          "name": "middle_3",
+          "type": "hinge",
+          "qpos_adr": 6,
+          "dof_adr": 6,
+          "anchor_base_m": [
+            0.0107,
+            -0.0859,
+            -0.142
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.006208540786141526,
+      "inertia_diag_kg_m2": [
+        2.67322502742232e-07,
+        2.3184343173064845e-07,
+        2.0348854948396766e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        5.551115123125783e-17,
+        0.7071067811865483,
+        -0.7071067811865483,
+        5.551115123125783e-17
+      ],
+      "com_base_m": [
+        0.012223,
+        -0.081099,
+        -0.152987
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/middle3.stl",
+      "visual_geom_index": null,
+      "material_category": "satin_titanium",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/middle3.stl",
+        "bytes": 513084,
+        "vertices": 5074,
+        "triangles": 10260,
+        "watertight": true,
+        "volume_mm3": 2860.6,
+        "area_mm2": 3592.3,
+        "raw_bbox_mm": [
+          [
+            3.72,
+            -164.74,
+            74.24
+          ],
+          [
+            20.72,
+            -141.24,
+            90.89
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.00372,
+            -0.09089,
+            -0.16474
+          ],
+          [
+            0.02072,
+            -0.07424,
+            -0.14124
+          ]
+        ],
+        "base_centroid_m": [
+          0.01223,
+          -0.07969,
+          -0.15299
+        ]
+      }
+    },
+    {
+      "body": "middle4",
+      "index": 9,
+      "parent": "middle3",
+      "children": [],
+      "joint": "middle_4",
+      "joints": [
+        {
+          "name": "middle_4",
+          "type": "hinge",
+          "qpos_adr": 7,
+          "dof_adr": 7,
+          "anchor_base_m": [
+            0.0107,
+            -0.0859,
+            -0.164
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.010888517932213257,
+      "inertia_diag_kg_m2": [
+        5.937627239614222e-07,
+        5.364856086870615e-07,
+        4.020789198389059e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.05710701830811832,
+        0.7047969838612802,
+        -0.7047969838612802,
+        0.05710701830811832
+      ],
+      "com_base_m": [
+        0.012213,
+        -0.082421,
+        -0.17724
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/middle4.stl",
+      "visual_geom_index": null,
+      "material_category": "soft_black_rubber",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/middle4.stl",
+        "bytes": 597384,
+        "vertices": 5919,
+        "triangles": 11946,
+        "watertight": true,
+        "volume_mm3": 4901.8,
+        "area_mm2": 5295.7,
+        "raw_bbox_mm": [
+          [
+            3.68,
+            -189.06,
+            74.14
+          ],
+          [
+            20.72,
+            -163.09,
+            92.68
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.00368,
+            -0.09268,
+            -0.18906
+          ],
+          [
+            0.02072,
+            -0.07414,
+            -0.16309
+          ]
+        ],
+        "base_centroid_m": [
+          0.01221,
+          -0.0787,
+          -0.1789
+        ]
+      }
+    },
+    {
+      "body": "ring1",
+      "index": 10,
+      "parent": "base",
+      "children": [
+        "ring2"
+      ],
+      "joint": "ring_1",
+      "joints": [
+        {
+          "name": "ring_1",
+          "type": "hinge",
+          "qpos_adr": 8,
+          "dof_adr": 8,
+          "anchor_base_m": [
+            0.033,
+            -0.0927,
+            -0.0683
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "range_deg": [
+            -45.0,
+            45.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.00732559766198953,
+      "inertia_diag_kg_m2": [
+        7.144516849076671e-07,
+        6.501606725242275e-07,
+        3.27149470558091e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.05916846010216137,
+        0.7046269178289603,
+        -0.7049760655280791,
+        -0.054852046748966266
+      ],
+      "com_base_m": [
+        0.032858,
+        -0.081015,
+        -0.075656
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/ring1.stl",
+      "visual_geom_index": null,
+      "material_category": "orange_accent",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/ring1.stl",
+        "bytes": 410484,
+        "vertices": 4084,
+        "triangles": 8208,
+        "watertight": true,
+        "volume_mm3": 4250.7,
+        "area_mm2": 3434.9,
+        "raw_bbox_mm": [
+          [
+            22.89,
+            -96.19,
+            72.57
+          ],
+          [
+            42.89,
+            -59.19,
+            91.46
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.02289,
+            -0.09146,
+            -0.09619
+          ],
+          [
+            0.04289,
+            -0.07257,
+            -0.05919
+          ]
+        ],
+        "base_centroid_m": [
+          0.03288,
+          -0.08151,
+          -0.07102
+        ]
+      }
+    },
+    {
+      "body": "ring2",
+      "index": 11,
+      "parent": "ring1",
+      "children": [
+        "ring3"
+      ],
+      "joint": "ring_2",
+      "joints": [
+        {
+          "name": "ring_2",
+          "type": "hinge",
+          "qpos_adr": 9,
+          "dof_adr": 9,
+          "anchor_base_m": [
+            0.0293,
+            -0.0821,
+            -0.0862
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            90.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.018872878193530764,
+      "inertia_diag_kg_m2": [
+        3.5005451446736555e-06,
+        3.461034012751604e-06,
+        6.587003111877784e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.0012603732225679454,
+        0.7346203226398074,
+        -0.678463986820061,
+        -0.004244008972183966
+      ],
+      "com_base_m": [
+        0.033071,
+        -0.08202,
+        -0.108291
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/ring2.stl",
+      "visual_geom_index": null,
+      "material_category": "graphite_polymer",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/ring2.stl",
+        "bytes": 1121984,
+        "vertices": 11163,
+        "triangles": 22438,
+        "watertight": true,
+        "volume_mm3": 9980.4,
+        "area_mm2": 8156.1,
+        "raw_bbox_mm": [
+          [
+            24.27,
+            -132.89,
+            71.14
+          ],
+          [
+            41.52,
+            -75.19,
+            93.14
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.02427,
+            -0.09314,
+            -0.13289
+          ],
+          [
+            0.04152,
+            -0.07114,
+            -0.07519
+          ]
+        ],
+        "base_centroid_m": [
+          0.03301,
+          -0.07935,
+          -0.10662
+        ]
+      }
+    },
+    {
+      "body": "ring3",
+      "index": 12,
+      "parent": "ring2",
+      "children": [
+        "ring4"
+      ],
+      "joint": "ring_3",
+      "joints": [
+        {
+          "name": "ring_3",
+          "type": "hinge",
+          "qpos_adr": 10,
+          "dof_adr": 10,
+          "anchor_base_m": [
+            0.0301,
+            -0.0859,
+            -0.132
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.00620854105183015,
+      "inertia_diag_kg_m2": [
+        2.6732254209781933e-07,
+        2.3184343470345796e-07,
+        2.0348858916862533e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        5.551115123125783e-17,
+        0.7071067811865483,
+        -0.7071067811865483,
+        5.551115123125783e-17
+      ],
+      "com_base_m": [
+        0.033023,
+        -0.081099,
+        -0.142987
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/ring3.stl",
+      "visual_geom_index": null,
+      "material_category": "satin_titanium",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/ring3.stl",
+        "bytes": 513084,
+        "vertices": 5074,
+        "triangles": 10260,
+        "watertight": true,
+        "volume_mm3": 2860.6,
+        "area_mm2": 3592.3,
+        "raw_bbox_mm": [
+          [
+            24.52,
+            -154.74,
+            74.24
+          ],
+          [
+            41.52,
+            -131.24,
+            90.89
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.02452,
+            -0.09089,
+            -0.15474
+          ],
+          [
+            0.04152,
+            -0.07424,
+            -0.13124
+          ]
+        ],
+        "base_centroid_m": [
+          0.03303,
+          -0.07969,
+          -0.14299
+        ]
+      }
+    },
+    {
+      "body": "ring4",
+      "index": 13,
+      "parent": "ring3",
+      "children": [],
+      "joint": "ring_4",
+      "joints": [
+        {
+          "name": "ring_4",
+          "type": "hinge",
+          "qpos_adr": 11,
+          "dof_adr": 11,
+          "anchor_base_m": [
+            0.0315,
+            -0.0859,
+            -0.154
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.010888518202618144,
+      "inertia_diag_kg_m2": [
+        5.937627570369568e-07,
+        5.364856315274582e-07,
+        4.020789414240803e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.057107013678105445,
+        0.7047969842364324,
+        -0.7047969842364324,
+        0.057107013678105445
+      ],
+      "com_base_m": [
+        0.033013,
+        -0.082421,
+        -0.16724
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/ring4.stl",
+      "visual_geom_index": null,
+      "material_category": "soft_black_rubber",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/ring4.stl",
+        "bytes": 597384,
+        "vertices": 5919,
+        "triangles": 11946,
+        "watertight": true,
+        "volume_mm3": 4901.8,
+        "area_mm2": 5295.7,
+        "raw_bbox_mm": [
+          [
+            24.48,
+            -179.06,
+            74.14
+          ],
+          [
+            41.52,
+            -153.09,
+            92.68
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.02448,
+            -0.09268,
+            -0.17906
+          ],
+          [
+            0.04152,
+            -0.07414,
+            -0.15309
+          ]
+        ],
+        "base_centroid_m": [
+          0.03301,
+          -0.0787,
+          -0.1689
+        ]
+      }
+    },
+    {
+      "body": "pinky1",
+      "index": 14,
+      "parent": "base",
+      "children": [
+        "pinky2"
+      ],
+      "joint": "pinky_1",
+      "joints": [
+        {
+          "name": "pinky_1",
+          "type": "hinge",
+          "qpos_adr": 12,
+          "dof_adr": 12,
+          "anchor_base_m": [
+            0.054,
+            -0.0927,
+            -0.0583
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "range_deg": [
+            -45.0,
+            45.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.007325597596998647,
+      "inertia_diag_kg_m2": [
+        7.144516631032488e-07,
+        6.501606468636554e-07,
+        3.271494671514853e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.05916846372628698,
+        0.7046269175246376,
+        -0.704976065743725,
+        -0.05485204397741822
+      ],
+      "com_base_m": [
+        0.053858,
+        -0.081015,
+        -0.065656
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/pinky1.stl",
+      "visual_geom_index": null,
+      "material_category": "orange_accent",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/pinky1.stl",
+        "bytes": 410484,
+        "vertices": 4084,
+        "triangles": 8208,
+        "watertight": true,
+        "volume_mm3": 4250.7,
+        "area_mm2": 3434.9,
+        "raw_bbox_mm": [
+          [
+            43.89,
+            -86.19,
+            72.57
+          ],
+          [
+            63.89,
+            -49.19,
+            91.46
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.04389,
+            -0.09146,
+            -0.08619
+          ],
+          [
+            0.06389,
+            -0.07257,
+            -0.04919
+          ]
+        ],
+        "base_centroid_m": [
+          0.05388,
+          -0.08151,
+          -0.06102
+        ]
+      }
+    },
+    {
+      "body": "pinky2",
+      "index": 15,
+      "parent": "pinky1",
+      "children": [
+        "pinky3"
+      ],
+      "joint": "pinky_2",
+      "joints": [
+        {
+          "name": "pinky_2",
+          "type": "hinge",
+          "qpos_adr": 13,
+          "dof_adr": 13,
+          "anchor_base_m": [
+            0.0574,
+            -0.0821,
+            -0.0762
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            90.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.01887287803367258,
+      "inertia_diag_kg_m2": [
+        3.500545231818591e-06,
+        3.461034148636058e-06,
+        6.587002697354641e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        -0.0012603801647990132,
+        0.7346204603619055,
+        -0.6784638377170891,
+        -0.0042440039708613875
+      ],
+      "com_base_m": [
+        0.054071,
+        -0.08202,
+        -0.098291
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/pinky2.stl",
+      "visual_geom_index": null,
+      "material_category": "graphite_polymer",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/pinky2.stl",
+        "bytes": 1121984,
+        "vertices": 11163,
+        "triangles": 22438,
+        "watertight": true,
+        "volume_mm3": 9980.4,
+        "area_mm2": 8156.1,
+        "raw_bbox_mm": [
+          [
+            45.27,
+            -122.89,
+            71.14
+          ],
+          [
+            62.52,
+            -65.19,
+            93.14
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.04527,
+            -0.09314,
+            -0.12289
+          ],
+          [
+            0.06252,
+            -0.07114,
+            -0.06519
+          ]
+        ],
+        "base_centroid_m": [
+          0.05401,
+          -0.07935,
+          -0.09662
+        ]
+      }
+    },
+    {
+      "body": "pinky3",
+      "index": 16,
+      "parent": "pinky2",
+      "children": [
+        "pinky4"
+      ],
+      "joint": "pinky_3",
+      "joints": [
+        {
+          "name": "pinky_3",
+          "type": "hinge",
+          "qpos_adr": 14,
+          "dof_adr": 14,
+          "anchor_base_m": [
+            0.0525,
+            -0.0859,
+            -0.122
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.006208540925733453,
+      "inertia_diag_kg_m2": [
+        2.6732251584648646e-07,
+        2.3184343856290863e-07,
+        2.0348855963286037e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        5.551115123125783e-17,
+        0.7071067811865483,
+        -0.7071067811865483,
+        5.551115123125783e-17
+      ],
+      "com_base_m": [
+        0.054023,
+        -0.081099,
+        -0.132987
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/pinky3.stl",
+      "visual_geom_index": null,
+      "material_category": "satin_titanium",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/pinky3.stl",
+        "bytes": 513084,
+        "vertices": 5074,
+        "triangles": 10260,
+        "watertight": true,
+        "volume_mm3": 2860.6,
+        "area_mm2": 3592.3,
+        "raw_bbox_mm": [
+          [
+            45.52,
+            -144.74,
+            74.24
+          ],
+          [
+            62.52,
+            -121.24,
+            90.89
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.04552,
+            -0.09089,
+            -0.14474
+          ],
+          [
+            0.06252,
+            -0.07424,
+            -0.12124
+          ]
+        ],
+        "base_centroid_m": [
+          0.05403,
+          -0.07969,
+          -0.13299
+        ]
+      }
+    },
+    {
+      "body": "pinky4",
+      "index": 17,
+      "parent": "pinky3",
+      "children": [],
+      "joint": "pinky_4",
+      "joints": [
+        {
+          "name": "pinky_4",
+          "type": "hinge",
+          "qpos_adr": 15,
+          "dof_adr": 15,
+          "anchor_base_m": [
+            0.0525,
+            -0.0859,
+            -0.144
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.010888517826345104,
+      "inertia_diag_kg_m2": [
+        5.937627245514671e-07,
+        5.364856065450166e-07,
+        4.020789145002389e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.05710701605205731,
+        0.7047969840440802,
+        -0.7047969840440802,
+        0.05710701605205731
+      ],
+      "com_base_m": [
+        0.054013,
+        -0.082421,
+        -0.15724
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/pinky4.stl",
+      "visual_geom_index": null,
+      "material_category": "soft_black_rubber",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/pinky4.stl",
+        "bytes": 597384,
+        "vertices": 5919,
+        "triangles": 11946,
+        "watertight": true,
+        "volume_mm3": 4901.8,
+        "area_mm2": 5295.7,
+        "raw_bbox_mm": [
+          [
+            45.48,
+            -169.06,
+            74.14
+          ],
+          [
+            62.52,
+            -143.09,
+            92.68
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            0.04548,
+            -0.09268,
+            -0.16906
+          ],
+          [
+            0.06252,
+            -0.07414,
+            -0.14309
+          ]
+        ],
+        "base_centroid_m": [
+          0.05401,
+          -0.0787,
+          -0.1589
+        ]
+      }
+    },
+    {
+      "body": "thumbmcp",
+      "index": 18,
+      "parent": "base",
+      "children": [
+        "thumb2"
+      ],
+      "joint": "thumb_mcp",
+      "joints": [
+        {
+          "name": "thumb_mcp",
+          "type": "hinge",
+          "qpos_adr": 16,
+          "dof_adr": 16,
+          "anchor_base_m": [
+            0.006,
+            -0.092,
+            -0.029
+          ],
+          "axis": [
+            -0.570771,
+            0.0,
+            -0.821109
+          ],
+          "range_deg": [
+            -170.0,
+            0.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.007086456111886084,
+      "inertia_diag_kg_m2": [
+        6.294922305857988e-07,
+        5.692439598152285e-07,
+        3.26321656547283e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.0023218602941043054,
+        0.9036661804942009,
+        -0.0011002845776580394,
+        0.4282298828545805
+      ],
+      "com_base_m": [
+        -0.00172,
+        -0.091724,
+        -0.031425
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/thumbmcp.stl",
+      "visual_geom_index": null,
+      "material_category": "orange_accent",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/thumbmcp.stl",
+        "bytes": 338984,
+        "vertices": 3369,
+        "triangles": 6778,
+        "watertight": true,
+        "volume_mm3": 4265.9,
+        "area_mm2": 3542.8,
+        "raw_bbox_mm": [
+          [
+            -20.96,
+            -45.27,
+            80.2
+          ],
+          [
+            14.35,
+            -13.62,
+            103.2
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.02096,
+            -0.1032,
+            -0.04527
+          ],
+          [
+            0.01435,
+            -0.0802,
+            -0.01362
+          ]
+        ],
+        "base_centroid_m": [
+          -0.0002,
+          -0.09168,
+          -0.03283
+        ]
+      }
+    },
+    {
+      "body": "thumb2",
+      "index": 19,
+      "parent": "thumbmcp",
+      "children": [
+        "thumb3"
+      ],
+      "joint": "thumb_2",
+      "joints": [
+        {
+          "name": "thumb_2",
+          "type": "hinge",
+          "qpos_adr": 17,
+          "dof_adr": 17,
+          "anchor_base_m": [
+            -0.013,
+            -0.1,
+            -0.022
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "range_deg": [
+            0.0,
+            90.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.019268041004421223,
+      "inertia_diag_kg_m2": [
+        3.63479300018992e-06,
+        3.5812307233287143e-06,
+        6.887112067187401e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.14076339645839364,
+        0.8518232772544089,
+        -0.46374919052208285,
+        -0.1987950171286274
+      ],
+      "com_base_m": [
+        -0.022141,
+        -0.092836,
+        -0.042185
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/thumb2.stl",
+      "visual_geom_index": null,
+      "material_category": "graphite_polymer",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/thumb2.stl",
+        "bytes": 1079084,
+        "vertices": 10734,
+        "triangles": 21580,
+        "watertight": true,
+        "volume_mm3": 9974.0,
+        "area_mm2": 8194.4,
+        "raw_bbox_mm": [
+          [
+            -41.88,
+            -66.99,
+            81.91
+          ],
+          [
+            -1.7,
+            -11.26,
+            104.49
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.04188,
+            -0.10449,
+            -0.06699
+          ],
+          [
+            -0.0017,
+            -0.08191,
+            -0.01126
+          ]
+        ],
+        "base_centroid_m": [
+          -0.02339,
+          -0.09131,
+          -0.03975
+        ]
+      }
+    },
+    {
+      "body": "thumb3",
+      "index": 20,
+      "parent": "thumb2",
+      "children": [
+        "thumb4"
+      ],
+      "joint": "thumb_3",
+      "joints": [
+        {
+          "name": "thumb_3",
+          "type": "hinge",
+          "qpos_adr": 18,
+          "dof_adr": 18,
+          "anchor_base_m": [
+            -0.034,
+            -0.098,
+            -0.063
+          ],
+          "axis": [
+            -0.469484,
+            -0.819099,
+            0.329638
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.006208915228565432,
+      "inertia_diag_kg_m2": [
+        2.673114867122326e-07,
+        2.3183081419287734e-07,
+        2.0350643758178195e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.04367469386518008,
+        0.8969999045561664,
+        -0.28019604580309043,
+        -0.3390779678161432
+      ],
+      "com_base_m": [
+        -0.041978,
+        -0.091797,
+        -0.070091
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/thumb3.stl",
+      "visual_geom_index": null,
+      "material_category": "satin_titanium",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/thumb3.stl",
+        "bytes": 481684,
+        "vertices": 4760,
+        "triangles": 9632,
+        "watertight": true,
+        "volume_mm3": 2860.9,
+        "area_mm2": 3592.4,
+        "raw_bbox_mm": [
+          [
+            -53.7,
+            -82.79,
+            80.39
+          ],
+          [
+            -29.06,
+            -58.34,
+            103.2
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.0537,
+            -0.1032,
+            -0.08279
+          ],
+          [
+            -0.02906,
+            -0.08039,
+            -0.05834
+          ]
+        ],
+        "base_centroid_m": [
+          -0.04294,
+          -0.09095,
+          -0.06918
+        ]
+      }
+    },
+    {
+      "body": "thumb4",
+      "index": 21,
+      "parent": "thumb3",
+      "children": [],
+      "joint": "thumb_4",
+      "joints": [
+        {
+          "name": "thumb_4",
+          "type": "hinge",
+          "qpos_adr": 19,
+          "dof_adr": 19,
+          "anchor_base_m": [
+            -0.047,
+            -0.096,
+            -0.081
+          ],
+          "axis": [
+            -0.477878,
+            -0.836287,
+            0.268806
+          ],
+          "range_deg": [
+            0.0,
+            110.0
+          ],
+          "limited": true
+        }
+      ],
+      "mass_kg": 0.010888085003341973,
+      "inertia_diag_kg_m2": [
+        5.936783400729842e-07,
+        5.36395921435256e-07,
+        4.020400271275805e-07
+      ],
+      "inertia_frame_iquat_wxyz": [
+        0.06931168301353458,
+        0.9213176874149897,
+        -0.2743126658306749,
+        -0.2666874028127243
+      ],
+      "com_base_m": [
+        -0.056529,
+        -0.089807,
+        -0.089438
+      ],
+      "position_base_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_base_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual_mesh": "assets/hand/CRAFT-hand-MJCF/meshes/thumb4.stl",
+      "visual_geom_index": null,
+      "material_category": "soft_black_rubber",
+      "mesh": {
+        "file": "CRAFT-hand-MJCF/meshes/thumb4.stl",
+        "bytes": 556584,
+        "vertices": 5511,
+        "triangles": 11130,
+        "watertight": true,
+        "volume_mm3": 4901.9,
+        "area_mm2": 5295.6,
+        "raw_bbox_mm": [
+          [
+            -70.53,
+            -103.5,
+            77.42
+          ],
+          [
+            -41.78,
+            -74.34,
+            101.02
+          ]
+        ],
+        "base_bbox_m": [
+          [
+            -0.07053,
+            -0.10102,
+            -0.1035
+          ],
+          [
+            -0.04178,
+            -0.07742,
+            -0.07434
+          ]
+        ],
+        "base_centroid_m": [
+          -0.06005,
+          -0.0875,
+          -0.08849
+        ]
+      }
+    }
+  ],
+  "joints": [
+    {
+      "index": 0,
+      "name": "index_1",
+      "body": "index1",
+      "type": "hinge",
+      "qpos_adr": 0,
+      "dof_adr": 0,
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_print": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        -0.008969,
+        -0.092739,
+        -0.068253
+      ],
+      "anchor_world_m": [
+        -0.008969,
+        0.038253,
+        0.077261
+      ],
+      "range_deg": [
+        -10.0,
+        45.0
+      ],
+      "range_rad": [
+        -0.17453292519943295,
+        0.7853981633974483
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "index_1",
+      "actuator_index": 0,
+      "coupled": null,
+      "finger": "index",
+      "order_in_finger": 1,
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 1,
+      "name": "index_2",
+      "body": "index2",
+      "type": "hinge",
+      "qpos_adr": 1,
+      "dof_adr": 1,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        -0.0139,
+        -0.0821,
+        -0.0862
+      ],
+      "anchor_world_m": [
+        -0.0139,
+        0.0562,
+        0.0879
+      ],
+      "range_deg": [
+        0.0,
+        120.0
+      ],
+      "range_rad": [
+        0.0,
+        2.0943951023931953
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "index_2",
+      "actuator_index": 1,
+      "coupled": null,
+      "finger": "index",
+      "order_in_finger": 2,
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 2,
+      "name": "index_3",
+      "body": "index3",
+      "type": "hinge",
+      "qpos_adr": 2,
+      "dof_adr": 2,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        -0.016077,
+        -0.086888,
+        -0.131325
+      ],
+      "anchor_world_m": [
+        -0.016077,
+        0.101325,
+        0.083112
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "index_3",
+      "actuator_index": 2,
+      "coupled": {
+        "eq_index": 0,
+        "driven_joint": "index_4",
+        "relation": "q_driven = 1.0 * q"
+      },
+      "finger": "index",
+      "order_in_finger": 3,
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 3,
+      "name": "index_4",
+      "body": "index4",
+      "type": "hinge",
+      "qpos_adr": 3,
+      "dof_adr": 3,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        -0.0161,
+        -0.0869,
+        -0.1547
+      ],
+      "anchor_world_m": [
+        -0.0161,
+        0.1247,
+        0.0831
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": false,
+      "passive": true,
+      "actuator": null,
+      "actuator_index": null,
+      "coupled": {
+        "eq_index": 0,
+        "driver_joint": "index_3",
+        "relation": "q = 1.0 * q_driver (polycoef [0,1,0,0,0])"
+      },
+      "finger": "index",
+      "order_in_finger": 4
+    },
+    {
+      "index": 4,
+      "name": "middle_1",
+      "body": "middle1",
+      "type": "hinge",
+      "qpos_adr": 4,
+      "dof_adr": 4,
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_print": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.012,
+        -0.0927,
+        -0.0783
+      ],
+      "anchor_world_m": [
+        0.012,
+        0.0483,
+        0.0773
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "range_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "middle_1",
+      "actuator_index": 3,
+      "coupled": null,
+      "finger": "middle",
+      "order_in_finger": 1,
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 5,
+      "name": "middle_2",
+      "body": "middle2",
+      "type": "hinge",
+      "qpos_adr": 5,
+      "dof_adr": 5,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0085,
+        -0.0821,
+        -0.0962
+      ],
+      "anchor_world_m": [
+        0.0085,
+        0.0662,
+        0.0879
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "range_rad": [
+        0.0,
+        1.5707963267948966
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "middle_2",
+      "actuator_index": 4,
+      "coupled": null,
+      "finger": "middle",
+      "order_in_finger": 2,
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 6,
+      "name": "middle_3",
+      "body": "middle3",
+      "type": "hinge",
+      "qpos_adr": 6,
+      "dof_adr": 6,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0107,
+        -0.0859,
+        -0.142
+      ],
+      "anchor_world_m": [
+        0.0107,
+        0.112,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "middle_3",
+      "actuator_index": 5,
+      "coupled": {
+        "eq_index": 1,
+        "driven_joint": "middle_4",
+        "relation": "q_driven = 1.0 * q"
+      },
+      "finger": "middle",
+      "order_in_finger": 3,
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 7,
+      "name": "middle_4",
+      "body": "middle4",
+      "type": "hinge",
+      "qpos_adr": 7,
+      "dof_adr": 7,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0107,
+        -0.0859,
+        -0.164
+      ],
+      "anchor_world_m": [
+        0.0107,
+        0.134,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": false,
+      "passive": true,
+      "actuator": null,
+      "actuator_index": null,
+      "coupled": {
+        "eq_index": 1,
+        "driver_joint": "middle_3",
+        "relation": "q = 1.0 * q_driver (polycoef [0,1,0,0,0])"
+      },
+      "finger": "middle",
+      "order_in_finger": 4
+    },
+    {
+      "index": 8,
+      "name": "ring_1",
+      "body": "ring1",
+      "type": "hinge",
+      "qpos_adr": 8,
+      "dof_adr": 8,
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_print": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.033,
+        -0.0927,
+        -0.0683
+      ],
+      "anchor_world_m": [
+        0.033,
+        0.0383,
+        0.0773
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "range_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "ring_1",
+      "actuator_index": 6,
+      "coupled": null,
+      "finger": "ring",
+      "order_in_finger": 1,
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 9,
+      "name": "ring_2",
+      "body": "ring2",
+      "type": "hinge",
+      "qpos_adr": 9,
+      "dof_adr": 9,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0293,
+        -0.0821,
+        -0.0862
+      ],
+      "anchor_world_m": [
+        0.0293,
+        0.0562,
+        0.0879
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "range_rad": [
+        0.0,
+        1.5707963267948966
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "ring_2",
+      "actuator_index": 7,
+      "coupled": null,
+      "finger": "ring",
+      "order_in_finger": 2,
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 10,
+      "name": "ring_3",
+      "body": "ring3",
+      "type": "hinge",
+      "qpos_adr": 10,
+      "dof_adr": 10,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0301,
+        -0.0859,
+        -0.132
+      ],
+      "anchor_world_m": [
+        0.0301,
+        0.102,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "ring_3",
+      "actuator_index": 8,
+      "coupled": {
+        "eq_index": 2,
+        "driven_joint": "ring_4",
+        "relation": "q_driven = 1.0 * q"
+      },
+      "finger": "ring",
+      "order_in_finger": 3,
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 11,
+      "name": "ring_4",
+      "body": "ring4",
+      "type": "hinge",
+      "qpos_adr": 11,
+      "dof_adr": 11,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0315,
+        -0.0859,
+        -0.154
+      ],
+      "anchor_world_m": [
+        0.0315,
+        0.124,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": false,
+      "passive": true,
+      "actuator": null,
+      "actuator_index": null,
+      "coupled": {
+        "eq_index": 2,
+        "driver_joint": "ring_3",
+        "relation": "q = 1.0 * q_driver (polycoef [0,1,0,0,0])"
+      },
+      "finger": "ring",
+      "order_in_finger": 4
+    },
+    {
+      "index": 12,
+      "name": "pinky_1",
+      "body": "pinky1",
+      "type": "hinge",
+      "qpos_adr": 12,
+      "dof_adr": 12,
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_print": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.054,
+        -0.0927,
+        -0.0583
+      ],
+      "anchor_world_m": [
+        0.054,
+        0.0283,
+        0.0773
+      ],
+      "range_deg": [
+        -45.0,
+        45.0
+      ],
+      "range_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "pinky_1",
+      "actuator_index": 9,
+      "coupled": null,
+      "finger": "pinky",
+      "order_in_finger": 1,
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 13,
+      "name": "pinky_2",
+      "body": "pinky2",
+      "type": "hinge",
+      "qpos_adr": 13,
+      "dof_adr": 13,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0574,
+        -0.0821,
+        -0.0762
+      ],
+      "anchor_world_m": [
+        0.0574,
+        0.0462,
+        0.0879
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "range_rad": [
+        0.0,
+        1.5707963267948966
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "pinky_2",
+      "actuator_index": 10,
+      "coupled": null,
+      "finger": "pinky",
+      "order_in_finger": 2,
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 14,
+      "name": "pinky_3",
+      "body": "pinky3",
+      "type": "hinge",
+      "qpos_adr": 14,
+      "dof_adr": 14,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0525,
+        -0.0859,
+        -0.122
+      ],
+      "anchor_world_m": [
+        0.0525,
+        0.092,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "pinky_3",
+      "actuator_index": 11,
+      "coupled": {
+        "eq_index": 3,
+        "driven_joint": "pinky_4",
+        "relation": "q_driven = 1.0 * q"
+      },
+      "finger": "pinky",
+      "order_in_finger": 3,
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 15,
+      "name": "pinky_4",
+      "body": "pinky4",
+      "type": "hinge",
+      "qpos_adr": 15,
+      "dof_adr": 15,
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_print": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        0.0525,
+        -0.0859,
+        -0.144
+      ],
+      "anchor_world_m": [
+        0.0525,
+        0.114,
+        0.0841
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": false,
+      "passive": true,
+      "actuator": null,
+      "actuator_index": null,
+      "coupled": {
+        "eq_index": 3,
+        "driver_joint": "pinky_3",
+        "relation": "q = 1.0 * q_driver (polycoef [0,1,0,0,0])"
+      },
+      "finger": "pinky",
+      "order_in_finger": 4
+    },
+    {
+      "index": 16,
+      "name": "thumb_mcp",
+      "body": "thumbmcp",
+      "type": "hinge",
+      "qpos_adr": 16,
+      "dof_adr": 16,
+      "axis": [
+        -0.570771,
+        0.0,
+        -0.821109
+      ],
+      "axis_print": [
+        -0.5708,
+        0.0,
+        -0.8211
+      ],
+      "anchor_base_m": [
+        0.006,
+        -0.092,
+        -0.029
+      ],
+      "anchor_world_m": [
+        0.006,
+        -0.001,
+        0.078
+      ],
+      "range_deg": [
+        -170.0,
+        0.0
+      ],
+      "range_rad": [
+        -2.9670597283903604,
+        0.0
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "thumb_mcp",
+      "actuator_index": 12,
+      "coupled": null,
+      "finger": "thumb",
+      "order_in_finger": 0,
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 17,
+      "name": "thumb_2",
+      "body": "thumb2",
+      "type": "hinge",
+      "qpos_adr": 17,
+      "dof_adr": 17,
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_print": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "anchor_base_m": [
+        -0.013,
+        -0.1,
+        -0.022
+      ],
+      "anchor_world_m": [
+        -0.013,
+        -0.008,
+        0.07
+      ],
+      "range_deg": [
+        0.0,
+        90.0
+      ],
+      "range_rad": [
+        0.0,
+        1.5707963267948966
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "thumb_2",
+      "actuator_index": 13,
+      "coupled": null,
+      "finger": "thumb",
+      "order_in_finger": 2,
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 18,
+      "name": "thumb_3",
+      "body": "thumb3",
+      "type": "hinge",
+      "qpos_adr": 18,
+      "dof_adr": 18,
+      "axis": [
+        -0.469484,
+        -0.819099,
+        0.329638
+      ],
+      "axis_print": [
+        -0.4695,
+        -0.8191,
+        0.3296
+      ],
+      "anchor_base_m": [
+        -0.034,
+        -0.098,
+        -0.063
+      ],
+      "anchor_world_m": [
+        -0.034,
+        0.033,
+        0.072
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": true,
+      "passive": false,
+      "actuator": "thumb_3",
+      "actuator_index": 14,
+      "coupled": {
+        "eq_index": 4,
+        "driven_joint": "thumb_4",
+        "relation": "q_driven = 1.0 * q"
+      },
+      "finger": "thumb",
+      "order_in_finger": 3,
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds"
+    },
+    {
+      "index": 19,
+      "name": "thumb_4",
+      "body": "thumb4",
+      "type": "hinge",
+      "qpos_adr": 19,
+      "dof_adr": 19,
+      "axis": [
+        -0.477878,
+        -0.836287,
+        0.268806
+      ],
+      "axis_print": [
+        -0.4779,
+        -0.8363,
+        0.2688
+      ],
+      "anchor_base_m": [
+        -0.047,
+        -0.096,
+        -0.081
+      ],
+      "anchor_world_m": [
+        -0.047,
+        0.051,
+        0.074
+      ],
+      "range_deg": [
+        0.0,
+        110.0
+      ],
+      "range_rad": [
+        0.0,
+        1.9198621771937625
+      ],
+      "limited": true,
+      "armature": 0.01,
+      "damping": 0.0,
+      "frictionloss": 0.0,
+      "active": false,
+      "passive": true,
+      "actuator": null,
+      "actuator_index": null,
+      "coupled": {
+        "eq_index": 4,
+        "driver_joint": "thumb_3",
+        "relation": "q = 1.0 * q_driver (polycoef [0,1,0,0,0])"
+      },
+      "finger": "thumb",
+      "order_in_finger": 4
+    }
+  ],
+  "actuators": [
+    {
+      "index": 0,
+      "name": "index_1",
+      "joint": "index_1",
+      "joint_index": 0,
+      "qpos_adr": 0,
+      "dof_adr": 0,
+      "type": "position",
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 1,
+      "name": "index_2",
+      "joint": "index_2",
+      "joint_index": 1,
+      "qpos_adr": 1,
+      "dof_adr": 1,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 2,
+      "name": "index_3",
+      "joint": "index_3",
+      "joint_index": 2,
+      "qpos_adr": 2,
+      "dof_adr": 2,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.1,
+      "kv": 0.1,
+      "gainprm": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.1,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 3,
+      "name": "middle_1",
+      "joint": "middle_1",
+      "joint_index": 4,
+      "qpos_adr": 4,
+      "dof_adr": 4,
+      "type": "position",
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 4,
+      "name": "middle_2",
+      "joint": "middle_2",
+      "joint_index": 5,
+      "qpos_adr": 5,
+      "dof_adr": 5,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 5,
+      "name": "middle_3",
+      "joint": "middle_3",
+      "joint_index": 6,
+      "qpos_adr": 6,
+      "dof_adr": 6,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.1,
+      "kv": 0.1,
+      "gainprm": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.1,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 6,
+      "name": "ring_1",
+      "joint": "ring_1",
+      "joint_index": 8,
+      "qpos_adr": 8,
+      "dof_adr": 8,
+      "type": "position",
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 7,
+      "name": "ring_2",
+      "joint": "ring_2",
+      "joint_index": 9,
+      "qpos_adr": 9,
+      "dof_adr": 9,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 8,
+      "name": "ring_3",
+      "joint": "ring_3",
+      "joint_index": 10,
+      "qpos_adr": 10,
+      "dof_adr": 10,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.1,
+      "kv": 0.1,
+      "gainprm": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.1,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 9,
+      "name": "pinky_1",
+      "joint": "pinky_1",
+      "joint_index": 12,
+      "qpos_adr": 12,
+      "dof_adr": 12,
+      "type": "position",
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 10,
+      "name": "pinky_2",
+      "joint": "pinky_2",
+      "joint_index": 13,
+      "qpos_adr": 13,
+      "dof_adr": 13,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 11,
+      "name": "pinky_3",
+      "joint": "pinky_3",
+      "joint_index": 14,
+      "qpos_adr": 14,
+      "dof_adr": 14,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.1,
+      "kv": 0.1,
+      "gainprm": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.1,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 12,
+      "name": "thumb_mcp",
+      "joint": "thumb_mcp",
+      "joint_index": 16,
+      "qpos_adr": 16,
+      "dof_adr": 16,
+      "type": "position",
+      "ctrlrange_deg": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_native_stored": [
+        -45.0,
+        45.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 13,
+      "name": "thumb_2",
+      "joint": "thumb_2",
+      "joint_index": 17,
+      "qpos_adr": 17,
+      "dof_adr": 17,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        90.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.5,
+      "kv": 0.1,
+      "gainprm": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.5,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    },
+    {
+      "index": 14,
+      "name": "thumb_3",
+      "joint": "thumb_3",
+      "joint_index": 18,
+      "qpos_adr": 18,
+      "dof_adr": 18,
+      "type": "position",
+      "ctrlrange_deg": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_native_stored": [
+        0.0,
+        110.0
+      ],
+      "ctrlrange_effective": "non-binding metadata in source; joint range binds",
+      "ctrl_limited": true,
+      "kp": 0.1,
+      "kv": 0.1,
+      "gainprm": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "biasprm": [
+        0.0,
+        -0.1,
+        -0.1
+      ],
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armature": 0.01
+    }
+  ],
+  "equality": [
+    {
+      "index": 0,
+      "type": "joint",
+      "joint1": "index_3",
+      "joint2": "index_4",
+      "polycoef": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relation": "q_joint2 = 1.0 * q_joint1",
+      "active": true
+    },
+    {
+      "index": 1,
+      "type": "joint",
+      "joint1": "middle_3",
+      "joint2": "middle_4",
+      "polycoef": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relation": "q_joint2 = 1.0 * q_joint1",
+      "active": true
+    },
+    {
+      "index": 2,
+      "type": "joint",
+      "joint1": "ring_3",
+      "joint2": "ring_4",
+      "polycoef": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relation": "q_joint2 = 1.0 * q_joint1",
+      "active": true
+    },
+    {
+      "index": 3,
+      "type": "joint",
+      "joint1": "pinky_3",
+      "joint2": "pinky_4",
+      "polycoef": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relation": "q_joint2 = 1.0 * q_joint1",
+      "active": true
+    },
+    {
+      "index": 4,
+      "type": "joint",
+      "joint1": "thumb_3",
+      "joint2": "thumb_4",
+      "polycoef": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relation": "q_joint2 = 1.0 * q_joint1",
+      "active": true
+    }
+  ],
+  "coupling": {
+    "pairs": [
+      {
+        "driver": "index_3",
+        "follower": "index_4",
+        "polycoef": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "relation": "q_follower = q_driver",
+        "driver_qpos_adr": 2,
+        "follower_qpos_adr": 3,
+        "driver_dof_adr": 2,
+        "follower_dof_adr": 3
+      },
+      {
+        "driver": "middle_3",
+        "follower": "middle_4",
+        "polycoef": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "relation": "q_follower = q_driver",
+        "driver_qpos_adr": 6,
+        "follower_qpos_adr": 7,
+        "driver_dof_adr": 6,
+        "follower_dof_adr": 7
+      },
+      {
+        "driver": "ring_3",
+        "follower": "ring_4",
+        "polycoef": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "relation": "q_follower = q_driver",
+        "driver_qpos_adr": 10,
+        "follower_qpos_adr": 11,
+        "driver_dof_adr": 10,
+        "follower_dof_adr": 11
+      },
+      {
+        "driver": "pinky_3",
+        "follower": "pinky_4",
+        "polycoef": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "relation": "q_follower = q_driver",
+        "driver_qpos_adr": 14,
+        "follower_qpos_adr": 15,
+        "driver_dof_adr": 14,
+        "follower_dof_adr": 15
+      },
+      {
+        "driver": "thumb_3",
+        "follower": "thumb_4",
+        "polycoef": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "relation": "q_follower = q_driver",
+        "driver_qpos_adr": 18,
+        "follower_qpos_adr": 19,
+        "driver_dof_adr": 18,
+        "follower_dof_adr": 19
+      }
+    ],
+    "note": "MuJoCo mjEQ_JOINT with polycoef=[0,1,0,0,0]: the follower (DIP) is slaved 1:1 to the preceding active joint (PIP). The follower has a passive hinge DOF and no actuator; equality is enforced by the constraint solver during stepping (not by mj_forward alone)."
+  },
+  "chains": [
+    {
+      "finger": "index",
+      "kind": "finger",
+      "bodies": [
+        "index1",
+        "index2",
+        "index3",
+        "index4"
+      ],
+      "joints": [
+        "index_1",
+        "index_2",
+        "index_3",
+        "index_4"
+      ],
+      "active_joints": [
+        "index_1",
+        "index_2",
+        "index_3"
+      ],
+      "passive_joints": [
+        "index_4"
+      ],
+      "actuators": [
+        "index_1",
+        "index_2",
+        "index_3"
+      ],
+      "n_dof": 4,
+      "n_actuated": 3,
+      "n_passive": 1,
+      "coupling": "index_3 = index_4",
+      "tip_body": "index4",
+      "tip_site": "index_tip",
+      "pad_site": "index_pad",
+      "workspace_anchor": "mount"
+    },
+    {
+      "finger": "middle",
+      "kind": "finger",
+      "bodies": [
+        "middle1",
+        "middle2",
+        "middle3",
+        "middle4"
+      ],
+      "joints": [
+        "middle_1",
+        "middle_2",
+        "middle_3",
+        "middle_4"
+      ],
+      "active_joints": [
+        "middle_1",
+        "middle_2",
+        "middle_3"
+      ],
+      "passive_joints": [
+        "middle_4"
+      ],
+      "actuators": [
+        "middle_1",
+        "middle_2",
+        "middle_3"
+      ],
+      "n_dof": 4,
+      "n_actuated": 3,
+      "n_passive": 1,
+      "coupling": "middle_3 = middle_4",
+      "tip_body": "middle4",
+      "tip_site": "middle_tip",
+      "pad_site": "middle_pad",
+      "workspace_anchor": "mount"
+    },
+    {
+      "finger": "ring",
+      "kind": "finger",
+      "bodies": [
+        "ring1",
+        "ring2",
+        "ring3",
+        "ring4"
+      ],
+      "joints": [
+        "ring_1",
+        "ring_2",
+        "ring_3",
+        "ring_4"
+      ],
+      "active_joints": [
+        "ring_1",
+        "ring_2",
+        "ring_3"
+      ],
+      "passive_joints": [
+        "ring_4"
+      ],
+      "actuators": [
+        "ring_1",
+        "ring_2",
+        "ring_3"
+      ],
+      "n_dof": 4,
+      "n_actuated": 3,
+      "n_passive": 1,
+      "coupling": "ring_3 = ring_4",
+      "tip_body": "ring4",
+      "tip_site": "ring_tip",
+      "pad_site": "ring_pad",
+      "workspace_anchor": "mount"
+    },
+    {
+      "finger": "pinky",
+      "kind": "finger",
+      "bodies": [
+        "pinky1",
+        "pinky2",
+        "pinky3",
+        "pinky4"
+      ],
+      "joints": [
+        "pinky_1",
+        "pinky_2",
+        "pinky_3",
+        "pinky_4"
+      ],
+      "active_joints": [
+        "pinky_1",
+        "pinky_2",
+        "pinky_3"
+      ],
+      "passive_joints": [
+        "pinky_4"
+      ],
+      "actuators": [
+        "pinky_1",
+        "pinky_2",
+        "pinky_3"
+      ],
+      "n_dof": 4,
+      "n_actuated": 3,
+      "n_passive": 1,
+      "coupling": "pinky_3 = pinky_4",
+      "tip_body": "pinky4",
+      "tip_site": "pinky_tip",
+      "pad_site": "pinky_pad",
+      "workspace_anchor": "mount"
+    },
+    {
+      "finger": "thumb",
+      "kind": "thumb",
+      "bodies": [
+        "thumbmcp",
+        "thumb2",
+        "thumb3",
+        "thumb4"
+      ],
+      "joints": [
+        "thumb_mcp",
+        "thumb_2",
+        "thumb_3",
+        "thumb_4"
+      ],
+      "active_joints": [
+        "thumb_mcp",
+        "thumb_2",
+        "thumb_3"
+      ],
+      "passive_joints": [
+        "thumb_4"
+      ],
+      "actuators": [
+        "thumb_mcp",
+        "thumb_2",
+        "thumb_3"
+      ],
+      "n_dof": 4,
+      "n_actuated": 3,
+      "n_passive": 1,
+      "coupling": "thumb_3 = thumb_4",
+      "tip_body": "thumb4",
+      "tip_site": "thumb_tip",
+      "pad_site": "thumb_pad",
+      "workspace_anchor": "mount"
+    }
+  ],
+  "tip_sites": {
+    "declared_in_source": {
+      "index_tip": {
+        "body": "index4",
+        "local_pos_m": [
+          0.0,
+          -0.012,
+          -0.015
+        ],
+        "rest_world_m": [
+          0.0,
+          -0.015,
+          0.158
+        ]
+      },
+      "middle_tip": {
+        "body": "middle4",
+        "local_pos_m": [
+          0.0,
+          -0.012,
+          -0.015
+        ],
+        "rest_world_m": [
+          0.0,
+          -0.015,
+          0.158
+        ]
+      },
+      "thumb_tip": {
+        "body": "thumb4",
+        "local_pos_m": [
+          0.0,
+          -0.012,
+          -0.015
+        ],
+        "rest_world_m": [
+          0.0,
+          -0.015,
+          0.158
+        ]
+      }
+    },
+    "defect": "The source XML declares only index_tip, middle_tip, thumb_tip with local pos (0,-0.012,-0.015). Because every body frame coincides with the base frame, those sites sit at the wrist origin, not at the fingertips (they coincide at rest and are ~16-18 cm from the real tips). ring/pinky have no sites. The derived sim/visual XML replaces them with five corrected sites.",
+    "derived": {
+      "index": {
+        "finger": "index",
+        "body": "index4",
+        "method": "centroid of vertices with z <= z_min + 3 mm (finger points -Z)",
+        "tip_base_m": [
+          -0.009023,
+          -0.084135,
+          -0.177926
+        ],
+        "tip_world_m": [
+          -0.009023,
+          0.147926,
+          0.085865
+        ],
+        "pad_center_base_m": [
+          -0.009001,
+          -0.083412,
+          -0.171059
+        ],
+        "pad_center_world_m": [
+          -0.009001,
+          0.141059,
+          0.086588
+        ],
+        "pad_radius_m": 0.008,
+        "pad_tangent_base_m": [
+          -0.009001,
+          -0.083412,
+          -0.179059
+        ],
+        "declared_site": {
+          "body": "index4",
+          "local_pos_m": [
+            0.0,
+            -0.012,
+            -0.015
+          ],
+          "rest_world_m": [
+            0.0,
+            -0.015,
+            0.158
+          ]
+        },
+        "site_valid": false
+      },
+      "middle": {
+        "finger": "middle",
+        "body": "middle4",
+        "method": "centroid of vertices with z <= z_min + 3 mm (finger points -Z)",
+        "tip_base_m": [
+          0.012177,
+          -0.084135,
+          -0.187926
+        ],
+        "tip_world_m": [
+          0.012177,
+          0.157926,
+          0.085865
+        ],
+        "pad_center_base_m": [
+          0.012199,
+          -0.083412,
+          -0.181059
+        ],
+        "pad_center_world_m": [
+          0.012199,
+          0.151059,
+          0.086588
+        ],
+        "pad_radius_m": 0.008,
+        "pad_tangent_base_m": [
+          0.012199,
+          -0.083412,
+          -0.189059
+        ],
+        "declared_site": {
+          "body": "middle4",
+          "local_pos_m": [
+            0.0,
+            -0.012,
+            -0.015
+          ],
+          "rest_world_m": [
+            0.0,
+            -0.015,
+            0.158
+          ]
+        },
+        "site_valid": false
+      },
+      "ring": {
+        "finger": "ring",
+        "body": "ring4",
+        "method": "centroid of vertices with z <= z_min + 3 mm (finger points -Z)",
+        "tip_base_m": [
+          0.032977,
+          -0.084135,
+          -0.177926
+        ],
+        "tip_world_m": [
+          0.032977,
+          0.147926,
+          0.085865
+        ],
+        "pad_center_base_m": [
+          0.032999,
+          -0.083412,
+          -0.171059
+        ],
+        "pad_center_world_m": [
+          0.032999,
+          0.141059,
+          0.086588
+        ],
+        "pad_radius_m": 0.008,
+        "pad_tangent_base_m": [
+          0.032999,
+          -0.083412,
+          -0.179059
+        ],
+        "declared_site": null,
+        "site_valid": false
+      },
+      "pinky": {
+        "finger": "pinky",
+        "body": "pinky4",
+        "method": "centroid of vertices with z <= z_min + 3 mm (finger points -Z)",
+        "tip_base_m": [
+          0.053977,
+          -0.084135,
+          -0.167926
+        ],
+        "tip_world_m": [
+          0.053977,
+          0.137926,
+          0.085865
+        ],
+        "pad_center_base_m": [
+          0.053999,
+          -0.083412,
+          -0.161059
+        ],
+        "pad_center_world_m": [
+          0.053999,
+          0.131059,
+          0.086588
+        ],
+        "pad_radius_m": 0.008,
+        "pad_tangent_base_m": [
+          0.053999,
+          -0.083412,
+          -0.169059
+        ],
+        "declared_site": null,
+        "site_valid": false
+      },
+      "thumb": {
+        "finger": "thumb",
+        "body": "thumb4",
+        "method": "centroid of distal-most 3 mm slab along the distal link axis (thumb)",
+        "tip_base_m": [
+          -0.060436,
+          -0.082729,
+          -0.098905
+        ],
+        "tip_world_m": [
+          -0.060436,
+          0.068905,
+          0.087271
+        ],
+        "pad_center_base_m": [
+          -0.056772,
+          -0.086732,
+          -0.093525
+        ],
+        "pad_center_world_m": [
+          -0.056772,
+          0.063525,
+          0.083268
+        ],
+        "pad_radius_m": 0.0092,
+        "pad_tangent_base_m": [
+          -0.061661,
+          -0.082096,
+          -0.09979
+        ],
+        "declared_site": {
+          "body": "thumb4",
+          "local_pos_m": [
+            0.0,
+            -0.012,
+            -0.015
+          ],
+          "rest_world_m": [
+            0.0,
+            -0.015,
+            0.158
+          ]
+        },
+        "site_valid": false
+      }
+    },
+    "derived_all_five": true
+  },
+  "mass_summary": {
+    "total_mass_kg": 1.815443,
+    "base_mass_kg": 1.598809,
+    "finger_links_mass_kg": 0.216634,
+    "finger_links_share_pct": 11.93,
+    "per_finger_mass_kg": {
+      "index": 0.043296,
+      "middle": 0.043296,
+      "ring": 0.043296,
+      "pinky": 0.043296,
+      "thumb": 0.043451
+    },
+    "total_com_base_m": [
+      0.020897,
+      -0.078827,
+      0.04371
+    ],
+    "total_com_world_m": [
+      0.020897,
+      -0.07371,
+      0.091173
+    ],
+    "whole_hand_inertia_about_com_kg_m2": [
+      [
+        0.01221333146027648,
+        -2.9474599717136533e-05,
+        -0.00034197708607992236
+      ],
+      [
+        -2.9474599717136536e-05,
+        0.012503689752871451,
+        -0.0002161442417126579
+      ],
+      [
+        -0.00034197708607992236,
+        -0.0002161442417126579,
+        0.0012698019980895295
+      ]
+    ],
+    "whole_hand_inertia_about_com_diag_kg_m2": [
+      0.01221333146027648,
+      0.012503689752871451,
+      0.0012698019980895295
+    ],
+    "base_inertia_diag_kg_m2": [
+      0.006135081613887026,
+      0.00606497647781406,
+      0.001021823798914878
+    ],
+    "note": "Masses/inertias are the compiler values from the original mesh geoms (uniform density). The derived sim XML copies these exactly via explicit <inertial>; collision proxies add no mass."
+  },
+  "mesh_stats": {
+    "total_stl_bytes": 21926464,
+    "total_vertices": 217971,
+    "total_triangles": 438494,
+    "base_vertices": 88637,
+    "base_triangles": 177966,
+    "all_watertight": true,
+    "per_body": {
+      "base": {
+        "vertices": 88637,
+        "triangles": 177966,
+        "bytes": 8898384
+      },
+      "index1": {
+        "vertices": 4084,
+        "triangles": 8208,
+        "bytes": 410484
+      },
+      "index2": {
+        "vertices": 11163,
+        "triangles": 22438,
+        "bytes": 1121984
+      },
+      "index3": {
+        "vertices": 5074,
+        "triangles": 10260,
+        "bytes": 513084
+      },
+      "index4": {
+        "vertices": 5919,
+        "triangles": 11946,
+        "bytes": 597384
+      },
+      "middle1": {
+        "vertices": 4084,
+        "triangles": 8208,
+        "bytes": 410484
+      },
+      "middle2": {
+        "vertices": 11163,
+        "triangles": 22438,
+        "bytes": 1121984
+      },
+      "middle3": {
+        "vertices": 5074,
+        "triangles": 10260,
+        "bytes": 513084
+      },
+      "middle4": {
+        "vertices": 5919,
+        "triangles": 11946,
+        "bytes": 597384
+      },
+      "ring1": {
+        "vertices": 4084,
+        "triangles": 8208,
+        "bytes": 410484
+      },
+      "ring2": {
+        "vertices": 11163,
+        "triangles": 22438,
+        "bytes": 1121984
+      },
+      "ring3": {
+        "vertices": 5074,
+        "triangles": 10260,
+        "bytes": 513084
+      },
+      "ring4": {
+        "vertices": 5919,
+        "triangles": 11946,
+        "bytes": 597384
+      },
+      "pinky1": {
+        "vertices": 4084,
+        "triangles": 8208,
+        "bytes": 410484
+      },
+      "pinky2": {
+        "vertices": 11163,
+        "triangles": 22438,
+        "bytes": 1121984
+      },
+      "pinky3": {
+        "vertices": 5074,
+        "triangles": 10260,
+        "bytes": 513084
+      },
+      "pinky4": {
+        "vertices": 5919,
+        "triangles": 11946,
+        "bytes": 597384
+      },
+      "thumbmcp": {
+        "vertices": 3369,
+        "triangles": 6778,
+        "bytes": 338984
+      },
+      "thumb2": {
+        "vertices": 10734,
+        "triangles": 21580,
+        "bytes": 1079084
+      },
+      "thumb3": {
+        "vertices": 4760,
+        "triangles": 9632,
+        "bytes": 481684
+      },
+      "thumb4": {
+        "vertices": 5511,
+        "triangles": 11130,
+        "bytes": 556584
+      }
+    }
+  },
+  "material_assignment": {
+    "base": "gunmetal",
+    "index1": "orange_accent",
+    "index2": "graphite_polymer",
+    "index3": "satin_titanium",
+    "index4": "soft_black_rubber",
+    "middle1": "orange_accent",
+    "middle2": "graphite_polymer",
+    "middle3": "satin_titanium",
+    "middle4": "soft_black_rubber",
+    "ring1": "orange_accent",
+    "ring2": "graphite_polymer",
+    "ring3": "satin_titanium",
+    "ring4": "soft_black_rubber",
+    "pinky1": "orange_accent",
+    "pinky2": "graphite_polymer",
+    "pinky3": "satin_titanium",
+    "pinky4": "soft_black_rubber",
+    "thumbmcp": "orange_accent",
+    "thumb2": "graphite_polymer",
+    "thumb3": "satin_titanium",
+    "thumb4": "soft_black_rubber"
+  },
+  "workspace": {
+    "index": {
+      "sampling": "grid 9x10x12 over q1/q2/q3; q4=q3; 1080 samples",
+      "n_samples": 1080,
+      "world_min_m": [
+        -0.08169,
+        -0.00897,
+        0.00254
+      ],
+      "world_max_m": [
+        0.02445,
+        0.14091,
+        0.08659
+      ],
+      "world_extent_mm": [
+        106.1,
+        149.9,
+        84.1
+      ],
+      "convex_hull_volume_l": 0.567,
+      "distance_from_mount_min_mm": 101.3,
+      "distance_from_mount_max_mm": 204.7,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "middle": {
+      "sampling": "grid 9x10x12 over q1/q2/q3; q4=q3; 1080 samples",
+      "n_samples": 1080,
+      "world_min_m": [
+        -0.06052,
+        0.02733,
+        0.0029
+      ],
+      "world_max_m": [
+        0.0848,
+        0.15106,
+        0.08659
+      ],
+      "world_extent_mm": [
+        145.3,
+        123.7,
+        83.7
+      ],
+      "convex_hull_volume_l": 0.556,
+      "distance_from_mount_min_mm": 130.5,
+      "distance_from_mount_max_mm": 212.2,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "ring": {
+      "sampling": "grid 9x10x12 over q1/q2/q3; q4=q3; 1080 samples",
+      "n_samples": 1080,
+      "world_min_m": [
+        -0.03966,
+        0.01733,
+        0.0029
+      ],
+      "world_max_m": [
+        0.10566,
+        0.14106,
+        0.08659
+      ],
+      "world_extent_mm": [
+        145.3,
+        123.7,
+        83.7
+      ],
+      "convex_hull_volume_l": 0.556,
+      "distance_from_mount_min_mm": 128.7,
+      "distance_from_mount_max_mm": 209.5,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "pinky": {
+      "sampling": "grid 9x10x12 over q1/q2/q3; q4=q3; 1080 samples",
+      "n_samples": 1080,
+      "world_min_m": [
+        -0.01866,
+        0.00733,
+        0.0029
+      ],
+      "world_max_m": [
+        0.12666,
+        0.13106,
+        0.08659
+      ],
+      "world_extent_mm": [
+        145.3,
+        123.7,
+        83.7
+      ],
+      "convex_hull_volume_l": 0.556,
+      "distance_from_mount_min_mm": 130.6,
+      "distance_from_mount_max_mm": 212.4,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "thumb": {
+      "sampling": "grid 18x10x12 over thumb_mcp/thumb_2/thumb_3; thumb_4=thumb_3; full joint range (-170..0)",
+      "n_samples": 2160,
+      "world_min_m": [
+        -0.0985,
+        -0.05177,
+        -0.02628
+      ],
+      "world_max_m": [
+        0.08309,
+        0.09981,
+        0.10564
+      ],
+      "world_extent_mm": [
+        181.6,
+        151.6,
+        131.9
+      ],
+      "convex_hull_volume_l": 1.101,
+      "distance_from_mount_min_mm": 93.2,
+      "distance_from_mount_max_mm": 202.5,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "thumb_mcp45_limited": {
+      "sampling": "hypothetical 45-deg opposition cap (thumb_mcp >= -45 deg); NOT what MuJoCo enforces for the original model, whose stored ctrlrange [-45,45] is numerically non-binding",
+      "n_samples": 600,
+      "world_min_m": [
+        -0.0985,
+        -0.05177,
+        0.00682
+      ],
+      "world_max_m": [
+        0.00199,
+        0.07527,
+        0.08327
+      ],
+      "world_extent_mm": [
+        100.5,
+        127.0,
+        76.4
+      ],
+      "convex_hull_volume_l": 0.325,
+      "distance_from_mount_min_mm": 111.3,
+      "distance_from_mount_max_mm": 178.0,
+      "note": "fingertip PAD CENTRE positions in the mounted workcell frame (m); convex hull is a coarse reach envelope."
+    },
+    "rest_pad_world_m": {
+      "index": [
+        -0.009,
+        0.14106,
+        0.08659
+      ],
+      "middle": [
+        0.0122,
+        0.15106,
+        0.08659
+      ],
+      "ring": [
+        0.033,
+        0.14106,
+        0.08659
+      ],
+      "pinky": [
+        0.054,
+        0.13106,
+        0.08659
+      ],
+      "thumb": [
+        -0.05677,
+        0.06353,
+        0.08327
+      ]
+    },
+    "rest_thumb_index_pad_distance_mm": 91.13,
+    "rest_thumb_middle_pad_distance_mm": 111.49
+  },
+  "grip_capability": {
+    "effective_mobility": {
+      "generalized_coordinates": 20,
+      "equality_constraints": 5,
+      "independent_dof": 15,
+      "actuated_dof": 15,
+      "note": "5 DIP joints are slaved 1:1 to their PIP drivers, so the hand has 15 independent DOF driven by 15 position servos."
+    },
+    "thumb_opposition": {
+      "joint": "thumb_mcp",
+      "axis": [
+        -0.5708,
+        0.0,
+        -0.8211
+      ],
+      "range_deg": [
+        -170.0,
+        0.0
+      ],
+      "servo_ctrlrange_original_deg": [
+        -45.0,
+        45.0
+      ],
+      "servo_ctrlrange_derived_deg": [
+        -170.0,
+        0.0
+      ],
+      "usable_travel_joint_deg": 170.0,
+      "pad_y_full_range_mm": [
+        -51.8,
+        99.8
+      ],
+      "pad_y_if_capped_at_45deg_mm": [
+        -51.8,
+        75.3
+      ],
+      "pad_z_full_range_mm": [
+        -26.3,
+        105.6
+      ],
+      "finding": "Full opposition travel is -170 deg and reaches world y = 99.8 mm. If thumb_mcp is restricted to the first 45 deg of travel (e.g. a tool clamps ctrlrange as if it were degrees), the pad only reaches y = 75.3 mm and cannot oppose the gear rim. The source ctrlrange [-45,45] is stored verbatim by MuJoCo as native radians, so it is numerically non-binding and the ORIGINAL actuator can also command the full thumb travel; the derived XML normalises ctrlrange to [-170,0] so metadata-based clamps cannot cut opposition to 45 deg. This is a metadata/robustness correction, not a change in available joint motion."
+    },
+    "tripod_grasp": {
+      "17T": {
+        "grasp": {
+          "pose": "grasp_17T",
+          "gear": {
+            "teeth": 17,
+            "od_mm": 38.0,
+            "rim_radius_m": 0.019,
+            "center_world_m": [
+              0.012,
+              0.098
+            ],
+            "thickness_m": 0.01,
+            "top_z_m": 0.02,
+            "bottom_z_m": 0.01
+          },
+          "gear_center_world_m": [
+            0.012,
+            0.098,
+            0.015
+          ],
+          "contact_azimuths_deg": {
+            "thumb": 270,
+            "index": 150,
+            "middle": 30
+          },
+          "pad_world_m": {
+            "thumb": [
+              0.01115,
+              0.0714,
+              0.02506
+            ],
+            "index": [
+              -0.01014,
+              0.11086,
+              0.0246
+            ],
+            "middle": [
+              0.03423,
+              0.11082,
+              0.02458
+            ]
+          },
+          "gear_clearance_mm": {
+            "thumb": -0.06,
+            "index": 0.05,
+            "middle": 0.09
+          },
+          "min_pad_bottom_z_mm": 15.9
+        },
+        "pre_grasp": {
+          "pose": "pre_grasp_17T",
+          "gear": {
+            "teeth": 17,
+            "od_mm": 38.0,
+            "rim_radius_m": 0.019,
+            "center_world_m": [
+              0.012,
+              0.098
+            ],
+            "thickness_m": 0.01,
+            "top_z_m": 0.02,
+            "bottom_z_m": 0.01
+          },
+          "gear_center_world_m": [
+            0.012,
+            0.098,
+            0.015
+          ],
+          "contact_azimuths_deg": {
+            "thumb": 270,
+            "index": 150,
+            "middle": 30
+          },
+          "pad_world_m": {
+            "thumb": [
+              0.01124,
+              0.05978,
+              0.03932
+            ],
+            "index": [
+              -0.02,
+              0.11648,
+              0.04401
+            ],
+            "middle": [
+              0.04401,
+              0.11647,
+              0.04401
+            ]
+          },
+          "gear_clearance_mm": {
+            "thumb": 18.06,
+            "index": 21.98,
+            "middle": 21.98
+          },
+          "min_pad_bottom_z_mm": 30.1
+        }
+      },
+      "31T": {
+        "grasp": {
+          "pose": "grasp_31T",
+          "gear": {
+            "teeth": 31,
+            "od_mm": 66.0,
+            "rim_radius_m": 0.033,
+            "center_world_m": [
+              0.012,
+              0.092
+            ],
+            "thickness_m": 0.01,
+            "top_z_m": 0.02,
+            "bottom_z_m": 0.01
+          },
+          "gear_center_world_m": [
+            0.012,
+            0.092,
+            0.015
+          ],
+          "contact_azimuths_deg": {
+            "thumb": 240,
+            "index": 150,
+            "middle": 30
+          },
+          "pad_world_m": {
+            "thumb": [
+              -0.00861,
+              0.05624,
+              0.02401
+            ],
+            "index": [
+              -0.02235,
+              0.11173,
+              0.02451
+            ],
+            "middle": [
+              0.04627,
+              0.1118,
+              0.02455
+            ]
+          },
+          "gear_clearance_mm": {
+            "thumb": -0.0,
+            "index": 0.01,
+            "middle": 0.0
+          },
+          "min_pad_bottom_z_mm": 14.8
+        },
+        "pre_grasp": {
+          "pose": "pre_grasp_31T",
+          "gear": {
+            "teeth": 31,
+            "od_mm": 66.0,
+            "rim_radius_m": 0.033,
+            "center_world_m": [
+              0.012,
+              0.092
+            ],
+            "thickness_m": 0.01,
+            "top_z_m": 0.02,
+            "bottom_z_m": 0.01
+          },
+          "gear_center_world_m": [
+            0.012,
+            0.092,
+            0.015
+          ],
+          "contact_azimuths_deg": {
+            "thumb": 240,
+            "index": 150,
+            "middle": 30
+          },
+          "pad_world_m": {
+            "thumb": [
+              -0.01412,
+              0.04675,
+              0.042
+            ],
+            "index": [
+              -0.03219,
+              0.11753,
+              0.04608
+            ],
+            "middle": [
+              0.05617,
+              0.11753,
+              0.04609
+            ]
+          },
+          "gear_clearance_mm": {
+            "thumb": 20.03,
+            "index": 23.7,
+            "middle": 23.7
+          },
+          "min_pad_bottom_z_mm": 32.8
+        }
+      }
+    },
+    "pinch": {
+      "pose": "pinch",
+      "thumb_index_pad_separation_mm": 18.13,
+      "surface_gap_mm": 0.93,
+      "note": "Thumb + index tip-to-tip pinch; middle/ring/pinky are splayed and curled clear (no self-contact at the preset)."
+    },
+    "rest_aperture": {
+      "thumb_index_pad_distance_mm": 91.13,
+      "thumb_middle_pad_distance_mm": 111.49
+    },
+    "assessment": {
+      "three_finger_precision": "Supported. Thumb + index + middle form a tripod on both the 17T (OD 38 mm, azimuths 270/150/30 deg) and 31T (OD 66 mm, azimuths 240/150/30 deg) gear rims. Solved pad-to-rim clearances are within +/-0.5 mm of tangent for both grasps; with the proxies, only the intended pad contacts occur at grasp_17T (plus a 0.08 mm thumb4-capsule graze on the 31T rim).",
+      "pinch": "Supported between thumb and index pads (0.93 mm actual surface gap at the preset; ~15 mm object height available under the pads, table clearance > 15 mm). Not a lateral/key pinch: the pads face each other.",
+      "grasp_aperture": "Demonstrated for 38 mm and 66 mm gear OD. In the mounted world frame the three pads span up to ~95 mm (thumb-index) at rest and the index/middle workspaces extend to y ~ 0.15 m.",
+      "limitations": [
+        "Underactuated: 4 joints per finger but only 3 motors; DIP is slaved 1:1 to PIP by equality, so the distal joint cannot conform independently to a gear tooth.",
+        "Thumb has 3 motors; thumb_4 is slaved to thumb_3. There is no independent thumb CMC abduction/adduction or palmar abduction axis beyond thumb_mcp.",
+        "No tendons/compliance model: position servos with fixed kp (0.5 N*m/rad on links 1-2, 0.1 on link3) are stiff/weak approximations; kp=0.1 link3 actuators can be back-driven by gear contact forces.",
+        "No tactile/pressure sensing; contact is rigid-body only with capsule/pad proxies.",
+        "Original collision geometry was convex-hull mesh collision for all 21 parts (438k triangles) - not used for physics here.",
+        "Grasp presets assume the gear rim top plane is at z = 0.020 m and the table at z = 0; shift the mount z by -(rim_top_z - 0.020) for other gear heights.",
+        "Proxies are conservative/slim capsule envelopes (see HAND_COLLISION_PROXY.md); 10-20% corner vertices lie outside, so fine tooth-level contact is approximate."
+      ]
+    }
+  }
+}

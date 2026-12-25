@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06080c" />
+    <meta
+      name="description"
+  content="Bionic Hand Lab — a recorded MuJoCo workcell for transmission verification, CRAFT hand dexterity, retractable-pin free lift/transfer (P1.5) and single-gear shaft insertion (P2). P1.5 + P2 PASS their scopes; P3/P4 and full V1.1 hand-only assembly are not claimed."
+    />
+    <title>Bionic Hand Lab — Precision Dexterous Gear Assembly</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="stage-bg" aria-hidden="true"></div>
+    <canvas
+      id="stage"
+      aria-label="Interactive 3D workcell: a CRAFT hand mounted over a 17T handling gear, and a 17T to 31T gear meshing test rig on a machined tooling plate"
+    ></canvas>
+    <div class="atmos" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <div id="app">
+      <!-- ─────────────── Left rail ─────────────── -->
+      <aside class="rail" id="rail" aria-label="Experiment navigation">
+        <a class="brand" href="/" aria-label="Bionic Hand Lab home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="21.25" stroke="currentColor" stroke-opacity=".22" />
+              <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="1.1 3.1" />
+              <circle cx="24" cy="24" r="11.2" stroke="#ffb264" stroke-width="1.2" />
+              <circle cx="24" cy="24" r="5.2" stroke="currentColor" stroke-opacity=".75" />
+              <path d="M24 2.75v7.4M24 37.85v7.4M2.75 24h7.4M37.85 24h7.4" stroke="currentColor" stroke-opacity=".5" />
+              <circle cx="33.2" cy="14.8" r="2.5" fill="#6adce6" />
+              <circle cx="24" cy="24" r="1.7" fill="#ffb264" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">BIONIC HAND <span>LAB</span></span>
+            <span class="brand-sub">Precision dexterous gear assembly</span>
+          </span>
+        </a>
+
+        <div class="rail-label"><span>Experiment</span><span class="rail-rule"></span><span class="mono">P0 / P1</span></div>
+        <nav class="mode-switch" id="mode-switch" aria-label="Experiment mode"></nav>
+
+        <div class="rail-label"><span>Run sequence</span><span class="rail-rule"></span><span class="mono" id="stage-count">04 stages</span></div>
+        <ol class="stage-list" id="stage-list" aria-label="Run stages"></ol>
+
+        <div class="scope-card" id="scope-card">
+          <div class="scope-top"><span class="scope-dot"></span><span>Scope note</span><span class="mono">V1.1</span></div>
+          <p id="scope-copy">These runs are a gear meshing test rig and a contact grasp &amp; arbor-guided lift test. Full hand-only assembly is <strong>not claimed</strong>.</p>
+          <button class="text-link" id="scope-evidence" type="button">
+            <span>Read evidence &amp; acceptance</span>
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+
+        <div class="rail-foot">
+          <p class="attribution" id="attribution">CRAFT Hand (MIT, © 2026 Leo Lin) · Poly Haven (CC0) · parametric gears</p>
+          <div class="rail-links">
+            <button class="foot-link" id="btn-credits" type="button">Assets &amp; credits</button>
+            <span class="dot-sep">·</span>
+            <a class="foot-link" href="/assets/gallery/index.html" target="_blank" rel="noopener">Asset gallery ↗</a>
+            <span class="dot-sep">·</span>
+            <span class="foot-link mono" id="app-version">v0.1.0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ─────────────── Top bar ─────────────── -->
+      <header class="topbar" id="topbar">
+        <div class="cam-rail" id="camera-chips" role="group" aria-label="Camera presets"></div>
+        <div class="topbar-right">
+          <button class="source-chip" id="source-chip" type="button" title="Data source" aria-label="Data source">
+            <span class="src-dot"></span><span id="source-text">Loading</span>
+          </button>
+          <button class="status-chip" id="status-chip" type="button" data-testid="evidence-open" aria-haspopup="dialog" title="Open evidence &amp; acceptance (E)">
+            <span class="status-pip"></span>
+        <span class="status-main">P1.5 + P2 PASS</span>
+            <span class="status-sep"></span>
+        <span class="status-sub">V1.1: P3/P4 NOT ACHIEVED</span>
+        <span class="status-fail" id="status-fail">PARTIAL</span>
+          </button>
+          <button class="icon-btn" id="btn-about" type="button" data-testid="about-open" aria-label="About this workcell and asset credits" title="About &amp; assets (I)">
+            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.2" /><path d="M9 8.2v4.1M9 5.6v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </button>
+          <button class="icon-btn" id="btn-help" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true"><path d="M6.3 6.6a2.8 2.8 0 1 1 4.5 2.3c-.9.6-1.5 1.1-1.5 2.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /><circle cx="9.2" cy="13.6" r=".9" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ─────────────── Editorial hero ─────────────── -->
+      <section class="hero" id="hero" aria-label="Current experiment">
+        <div class="hero-kicker">
+          <span class="hero-index mono" id="hero-index">01</span>
+          <span class="hero-kicker-line"></span>
+          <span id="hero-kicker-text">Gear Meshing Test Rig</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">Transmission<br /><em>Verification</em></h1>
+        <p class="hero-sub" id="hero-sub">A fixed-centre 17T → 31T involute spur gear pair, measured tooth by tooth.</p>
+        <div class="hero-meta" id="hero-meta"></div>
+      </section>
+
+      <!-- ─────────────── Telemetry panel (built by JS) ─────────────── -->
+      <aside class="telemetry" id="telemetry" aria-label="Live telemetry"></aside>
+
+      <!-- ─────────────── Playback dock ─────────────── -->
+      <footer class="dock" id="dock" aria-label="Playback controls">
+        <div class="transport">
+          <button class="play-btn" id="btn-play" type="button" data-testid="play-toggle" aria-label="Play" title="Play / pause (Space)">
+            <svg class="ico-play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4.4v11.2a.6.6 0 0 0 .92.5l8.6-5.6a.6.6 0 0 0 0-1L7.92 3.9A.6.6 0 0 0 7 4.4Z" fill="currentColor" /></svg>
+            <svg class="ico-pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="5.2" y="4.2" width="3.4" height="11.6" rx="1" fill="currentColor" /><rect x="11.4" y="4.2" width="3.4" height="11.6" rx="1" fill="currentColor" /></svg>
+          </button>
+          <button class="ghost-btn" id="btn-restart" type="button" data-testid="restart" aria-label="Restart run" title="Restart (R)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M4.2 7.1A6.4 6.4 0 1 1 4 11.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /><path d="M4.1 3.2v4.2h4.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="dock-head">
+          <div class="dock-stage">
+            <span class="mono dock-stage-index" id="dock-stage-index">01</span>
+            <span class="dock-stage-name" id="dock-stage-name">Spin-up</span>
+            <span class="dock-stage-status" id="dock-stage-status"></span>
+          </div>
+          <div class="dock-time" aria-live="off">
+            <span class="time-now mono" id="time-now">00:00.00</span>
+            <span class="time-sep">/</span>
+            <span class="time-total mono" id="time-total">00:11.00</span>
+          </div>
+        </div>
+        <div class="dock-tools">
+          <div class="speed-group" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="0.5" data-testid="speed-toggle" aria-pressed="false">0.5×</button>
+            <button type="button" data-speed="1" data-testid="speed-toggle" aria-pressed="true" class="on">1×</button>
+            <button type="button" data-speed="2" data-testid="speed-toggle" aria-pressed="false">2×</button>
+          </div>
+          <button class="loop-btn on" id="btn-loop" type="button" data-testid="loop-toggle" aria-pressed="true" title="Loop playback (L)">
+            <svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><path d="M4 6.3h9.2a2 2 0 0 1 2 2v.4M14 11.7H4.8a2 2 0 0 1-2-2v-.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /><path d="M11.2 3.8 13.7 6.3l-2.5 2.5M6.8 14.2l-2.5-2.5 2.5-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>Loop</span>
+          </button>
+        </div>
+        <div class="timeline" id="timeline" data-testid="timeline" role="slider" tabindex="0" aria-label="Trajectory timeline" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-valuetext="0.00 seconds">
+          <div class="tl-track" id="tl-track">
+            <div class="tl-stages" id="tl-stages"></div>
+            <div class="tl-progress" id="tl-progress"></div>
+            <div class="tl-events" id="tl-events"></div>
+            <div class="tl-playhead" id="tl-playhead"><span class="tl-knob"></span></div>
+          </div>
+        </div>
+        <div class="tl-tip" id="tl-tip" role="tooltip" hidden></div>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="stage-fallback" id="stage-fallback" hidden>
+        <div class="sf-title">3D stage unavailable</div>
+        <p id="stage-fallback-text">The WebGL workcell could not be initialised. Telemetry and recorded data are still live.</p>
+      </div>
+
+      <!-- ─────────────── Modals ─────────────── -->
+      <div class="modal-root" id="modal-root"></div>
+
+      <!-- ─────────────── Boot veil ─────────────── -->
+      <div class="boot" id="boot" role="status" aria-live="polite">
+        <div class="boot-inner">
+          <div class="boot-mark" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <circle cx="48" cy="48" r="44" stroke="rgba(255,255,255,.14)" />
+              <circle class="boot-orbit" cx="48" cy="48" r="37" stroke="rgba(255,178,100,.55)" stroke-dasharray="2 7" />
+              <circle cx="48" cy="48" r="26" stroke="rgba(255,255,255,.4)" />
+              <circle cx="48" cy="48" r="12" stroke="#ffb264" stroke-width="1.4" />
+              <circle cx="48" cy="48" r="3.6" fill="#ffb264" />
+              <circle cx="80" cy="29" r="3" fill="#6adce6" />
+            </svg>
+          </div>
+          <div class="boot-brand">BIONIC HAND <span>LAB</span></div>
+          <div class="boot-tag">Precision dexterous gear assembly</div>
+          <div class="boot-status"><span id="boot-step">Initialising workcell</span><span class="mono" id="boot-pct">00</span></div>
+          <div class="boot-bar"><span id="boot-bar-fill"></span></div>
+      <div class="boot-foot mono">RECORDED MUJOCO STATES · P0–P2 VERIFICATION</div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">Bionic Hand Lab needs JavaScript and WebGL to render the recorded workcell.</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

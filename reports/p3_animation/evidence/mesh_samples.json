@@ -1,0 +1,124 @@
+{
+ "samples": [
+  {
+   "t": 44.2,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.03605476170479947,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": false
+  },
+  {
+   "t": 45,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.030698072762320686,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": false
+  },
+  {
+   "t": 46,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.027667762460657396,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": false
+  },
+  {
+   "t": 47,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.02700820645718605,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": false
+  },
+  {
+   "t": 48,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 52,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 54.5,
+   "gear17YawDeg": 0,
+   "gear31YawDeg": 174.1935483870968,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 57,
+   "gear17YawDeg": 18.31874618359455,
+   "gear31YawDeg": 164.14778435093206,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 59,
+   "gear17YawDeg": 104.96641563199674,
+   "gear31YawDeg": 116.63132045987278,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 61,
+   "gear17YawDeg": 170.62080195399957,
+   "gear31YawDeg": 80.62730215425833,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 63,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.48387096774196,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 65,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.48387096774196,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  },
+  {
+   "t": 72,
+   "gear17YawDeg": 180,
+   "gear31YawDeg": 75.48387096774196,
+   "z31": 0.027,
+   "phaseErrorDeg": 0,
+   "meshEngaged": true,
+   "seated": true
+  }
+ ],
+ "meshYaw31Deg": 174.1935483870968,
+ "ratio": -0.5483870967741935,
+ "centerDistanceMm": 48
+}

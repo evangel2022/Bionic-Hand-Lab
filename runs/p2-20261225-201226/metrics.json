@@ -1,0 +1,227 @@
+{
+  "schema": "bhl.metrics.v1",
+  "run_id": "p2-20261225-201226",
+  "mode": "p2",
+  "created_at": "2026-12-25T20:12:26+08:00",
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.8.1",
+    "dt": 0.001,
+    "dt_ms": 1.0,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 80,
+    "cone": "pyramidal",
+    "sample_hz": 60,
+    "gravity_m_s2": 9.81,
+    "solver_warnings": 0
+  },
+  "summary": {
+    "verdict": "pass",
+    "headline": "Single gear inserted: 8.5 mm engagement, offA 0.07 mm, axis tilt 0.00 deg, hand clear",
+    "metrics": {
+      "pin_travel_mm": 12.015,
+      "pin_up_force_max_n": 0.0507,
+      "gear_rise_during_retract_mm": -0.138,
+      "pin_contacts_after_release": 0,
+      "lift_peak_mm": 11.589,
+      "lift_verify_min_mm": 11.156,
+      "tilt_at_target_deg": 7.95,
+      "offA_at_target_mm": 0.062,
+      "stage_travel_max_mm": 30.038,
+      "deploy_gear_displacement_mm": 0.223,
+      "deploy_gear_contact_frames": 0,
+      "insertion_depth_max_mm": 8.5,
+      "insertion_offA_mm": 0.25,
+      "insertion_tilt_deg": 2.269,
+      "insertion_force_max_n": 0.187,
+      "p2_force_peak_all_n": 3.659,
+      "release_hand_clear_fraction": 1.0,
+      "seat_fraction": 0.9889,
+      "final_tilt_deg": 0.0,
+      "final_offA_mm": 0.067,
+      "final_drift_mm": 0.0,
+      "final_speed_m_s": 0.008,
+      "final_pos_mm": [
+        12.04,
+        68.12,
+        26.92
+      ],
+      "final_seat_contacts": 120,
+      "final_shaft_contacts": 0,
+      "duration_s": 14.0,
+      "finite": true,
+      "solver_warnings": 0
+    },
+    "checks": [
+      {
+        "id": "single_hand_fixed",
+        "label": "One CRAFT hand; fixed base; no arm/wrist",
+        "status": "pass",
+        "value": "15 hand actuators; mount unchanged; 0 added arm/wrist DOF"
+      },
+      {
+        "id": "pin_release",
+        "label": "P1.5 pin releases after verified grasp",
+        "status": "pass",
+        "value": "travel 12.02 mm; up force max 0.051 N; gear rise -0.14 mm; pin contacts after release 0"
+      },
+      {
+        "id": "free_lift",
+        "label": "Flat hand-only free lift",
+        "status": "pass",
+        "value": "peak 11.59 mm; verify min 11.16 mm; tilt max 10.0 deg"
+      },
+      {
+        "id": "transport",
+        "label": "Free transport to shaft A above target",
+        "status": "pass",
+        "value": "offA 0.06 mm; axis tilt 7.95 deg; 0 fixture contacts in transport"
+      },
+      {
+        "id": "alignment",
+        "label": "Bore/shaft alignment verified before insertion",
+        "status": "pass",
+        "value": "shaft A=(12.1,68.1) mm; radial clearance 0.1 mm (Ø4.6 shaft in Ø5.2 bore); pre-insert tilt 7.95 deg"
+      },
+      {
+        "id": "stage_deploy",
+        "label": "Stage deploys 30 mm without touching/lifting gear",
+        "status": "pass",
+        "value": "travel 30.04 mm; gear displacement 0.22 mm; gear contact frames during deployment 0"
+      },
+      {
+        "id": "insertion",
+        "label": "Hand-driven lowering onto real shaft with contact",
+        "status": "pass",
+        "value": "insertion depth 8.50 mm (shaft top 28.5 - seat 20.0); offA at insertion 0.25 mm; axis tilt 2.27 deg; contact force max 3.66 N"
+      },
+      {
+        "id": "seating",
+        "label": "Gear seated on fixed stage (no nest/table support)",
+        "status": "pass",
+        "value": "seat contact/hub z guard 99% of release window; z=26.92 mm; seat top 20.0 mm"
+      },
+      {
+        "id": "release",
+        "label": "Fingers clear; gear independently retained",
+        "status": "pass",
+        "value": "hand clear 100%; axis tilt 0.00 deg; offA 0.07 mm; drift 0.000 mm over 1.5 s; speed 0.0080 m/s"
+      },
+      {
+        "id": "no_cheat",
+        "label": "No teleport / fixed grasp constraint / forced object pose",
+        "status": "pass",
+        "value": "free 6-DOF gear; no qpos/qvel writes after init; 0 solver warnings"
+      }
+    ],
+    "stats": {
+      "frames": 841,
+      "steps": 14000,
+      "hand_contact_frames": 508,
+      "seated_frames": 204,
+      "wall_seconds": 2.09
+    }
+  },
+  "acceptance": {
+    "stage_scope": "P2 single-gear insertion: flat free lift -> shaft alignment -> hand-driven lowering -> seating -> release -> independent retention",
+    "p2_verdict": "pass",
+    "full_v11_assembly": "not_claimed",
+    "note": "P2 verifies single-gear insertion/seating/release on shaft A only. Second gear, phase alignment, hand-driven meshing and full V1.1 assembly are NOT claimed.",
+    "shaft": {
+      "xy_m": [
+        0.0121,
+        0.0681
+      ],
+      "radius_mm": 2.5,
+      "top_z_mm": 28.5,
+      "seat_z_mm": 20.0,
+      "engagement_mm": 8.5,
+      "bore_diameter_mm": 5.2,
+      "radial_clearance_mm": 0.1
+    },
+    "stage": {
+      "park_x_mm": 42.1,
+      "travel_mm": 30.0
+    }
+  },
+  "stages": [
+    {
+      "id": "INITIALIZE",
+      "label": "Initialize",
+      "start_s": 0.0,
+      "end_s": 0.9,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_APPROACH",
+      "label": "First Gear Approach",
+      "start_s": 0.9,
+      "end_s": 2.7,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_GRASP",
+      "label": "First Gear Grasp",
+      "start_s": 2.7,
+      "end_s": 3.85,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_PIN_RETRACT",
+      "label": "First Pin Retract",
+      "start_s": 3.85,
+      "end_s": 4.81,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_FREE_LIFT",
+      "label": "First Gear Free Lift",
+      "start_s": 4.81,
+      "end_s": 6.41,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_TRANSPORT",
+      "label": "First Gear Transport",
+      "start_s": 6.41,
+      "end_s": 7.91,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_SHAFT_ALIGNMENT",
+      "label": "First Shaft Alignment",
+      "start_s": 7.91,
+      "end_s": 8.76,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_INSERTION",
+      "label": "First Gear Insertion",
+      "start_s": 8.76,
+      "end_s": 10.46,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_SEATING",
+      "label": "First Gear Seating",
+      "start_s": 10.46,
+      "end_s": 12.06,
+      "status": "pass"
+    },
+    {
+      "id": "FIRST_GEAR_RELEASE",
+      "label": "First Gear Release",
+      "start_s": 12.06,
+      "end_s": 13.56,
+      "status": "pass"
+    },
+    {
+      "id": "P2_SUCCESS",
+      "label": "P2 Success",
+      "start_s": 13.56,
+      "end_s": 14.0,
+      "status": "pass"
+    }
+  ]
+}

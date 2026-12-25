@@ -1,0 +1,6502 @@
+{
+  "schema": "bhl.free_lift_attempt.v1",
+  "created_at": "2026-12-25T18:15:26+08:00",
+  "study": "CRAFT hand free-lift gait search on the production handling nest",
+  "protocol": {
+    "base_state": "INIT -> 0.9 s settle -> PRE (0.9 s) -> UNDER (0.9 s), then candidate target 0.9 s ramp + 0.8 s hold",
+    "timestep_ms": 1.0,
+    "hand_actuators": {
+      "kp": 3.0,
+      "kv": 0.2,
+      "force_limit_nm": 1.2,
+      "friction": 1.3
+    },
+    "handling_gear_mass_kg": 0.0202,
+    "pin_top_mm": 28.0,
+    "hub_radius_mm": 7.0,
+    "free_lift_definition": ">=1 hand pad contact AND gear hub bottom >= pin top (pin clearance >= 0 mm)",
+    "candidate_count": 147
+  },
+  "summary": {
+    "free_lift_candidates": 0,
+    "candidate_count": 147,
+    "best_center_z_mm": 33.992,
+    "best_pin_clearance_mm": -1.008,
+    "best_hand_contact_count": 3,
+    "best_hand_contact_force_n": 0.147,
+    "best_candidate": {
+      "tag": "asymmetric",
+      "idx": [
+        0,
+        4,
+        62
+      ],
+      "mid": [
+        0,
+        12,
+        62
+      ],
+      "ring": [
+        0,
+        20,
+        62
+      ],
+      "pinky": [
+        4,
+        20,
+        62
+      ],
+      "thumb": [
+        -110,
+        65,
+        48
+      ]
+    },
+    "production_run_peak_lift_mm": 8.55,
+    "production_run_pin_clearance_mm": -1.45,
+    "conclusion": "No tested gait lifts the gear clear of the locating pin. The best candidate reaches centre z=34.0 mm (hub bottom 27.0 mm vs pin top 28.0 mm, clearance -1.0 mm) with only 3 hand contacts and 0.15 N. The production hand test therefore remains an arbor-guided lift; transport/insertion stay unimplemented."
+  },
+  "top10": [
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          4,
+          62
+        ],
+        "mid": [
+          0,
+          12,
+          62
+        ],
+        "ring": [
+          0,
+          20,
+          62
+        ],
+        "pinky": [
+          4,
+          20,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.992,
+      "hub_bottom_mm": 26.992,
+      "pin_clearance_mm": -1.008,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.147,
+      "free_lift": false,
+      "position_mm": [
+        12.02,
+        73.01,
+        33.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          10,
+          62
+        ],
+        "mid": [
+          0,
+          18,
+          62
+        ],
+        "ring": [
+          0,
+          26,
+          62
+        ],
+        "pinky": [
+          4,
+          26,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.776,
+      "hub_bottom_mm": 26.776,
+      "pin_clearance_mm": -1.224,
+      "hand_contact_count": 11,
+      "hand_contact_force_n": 6.374,
+      "free_lift": false,
+      "position_mm": [
+        11.69,
+        75.79,
+        33.78
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 33.48,
+      "hub_bottom_mm": 26.48,
+      "pin_clearance_mm": -1.52,
+      "hand_contact_count": 6,
+      "hand_contact_force_n": 0.823,
+      "free_lift": false,
+      "position_mm": [
+        14.05,
+        74.42,
+        33.48
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 33.337,
+      "hub_bottom_mm": 26.337,
+      "pin_clearance_mm": -1.663,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.057,
+      "free_lift": false,
+      "position_mm": [
+        12.86,
+        75.48,
+        33.34
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 33.114,
+      "hub_bottom_mm": 26.114,
+      "pin_clearance_mm": -1.886,
+      "hand_contact_count": 7,
+      "hand_contact_force_n": 1.537,
+      "free_lift": false,
+      "position_mm": [
+        12.46,
+        76.07,
+        33.11
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 33.106,
+      "hub_bottom_mm": 26.106,
+      "pin_clearance_mm": -1.894,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.589,
+      "free_lift": false,
+      "position_mm": [
+        14.92,
+        73.54,
+        33.11
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          18,
+          62
+        ],
+        "mid": [
+          0,
+          18,
+          62
+        ],
+        "ring": [
+          0,
+          18,
+          62
+        ],
+        "pinky": [
+          4,
+          18,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.073,
+      "hub_bottom_mm": 26.073,
+      "pin_clearance_mm": -1.927,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.121,
+      "free_lift": false,
+      "position_mm": [
+        14.06,
+        72.03,
+        33.07
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 33.069,
+      "hub_bottom_mm": 26.069,
+      "pin_clearance_mm": -1.931,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.168,
+      "free_lift": false,
+      "position_mm": [
+        13.88,
+        71.7,
+        33.07
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          14,
+          72
+        ],
+        "mid": [
+          0,
+          6,
+          72
+        ],
+        "ring": [
+          0,
+          -2,
+          72
+        ],
+        "pinky": [
+          4,
+          -2,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.031,
+      "hub_bottom_mm": 26.031,
+      "pin_clearance_mm": -1.969,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.553,
+      "free_lift": false,
+      "position_mm": [
+        13.71,
+        77.24,
+        33.03
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 32.95,
+      "hub_bottom_mm": 25.95,
+      "pin_clearance_mm": -2.05,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 1.779,
+      "free_lift": false,
+      "position_mm": [
+        12.45,
+        76.29,
+        32.95
+      ]
+    }
+  ],
+  "results": [
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          4,
+          62
+        ],
+        "mid": [
+          0,
+          12,
+          62
+        ],
+        "ring": [
+          0,
+          20,
+          62
+        ],
+        "pinky": [
+          4,
+          20,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.992,
+      "hub_bottom_mm": 26.992,
+      "pin_clearance_mm": -1.008,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.147,
+      "free_lift": false,
+      "position_mm": [
+        12.02,
+        73.01,
+        33.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          10,
+          62
+        ],
+        "mid": [
+          0,
+          18,
+          62
+        ],
+        "ring": [
+          0,
+          26,
+          62
+        ],
+        "pinky": [
+          4,
+          26,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.776,
+      "hub_bottom_mm": 26.776,
+      "pin_clearance_mm": -1.224,
+      "hand_contact_count": 11,
+      "hand_contact_force_n": 6.374,
+      "free_lift": false,
+      "position_mm": [
+        11.69,
+        75.79,
+        33.78
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 33.48,
+      "hub_bottom_mm": 26.48,
+      "pin_clearance_mm": -1.52,
+      "hand_contact_count": 6,
+      "hand_contact_force_n": 0.823,
+      "free_lift": false,
+      "position_mm": [
+        14.05,
+        74.42,
+        33.48
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 33.337,
+      "hub_bottom_mm": 26.337,
+      "pin_clearance_mm": -1.663,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.057,
+      "free_lift": false,
+      "position_mm": [
+        12.86,
+        75.48,
+        33.34
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 33.114,
+      "hub_bottom_mm": 26.114,
+      "pin_clearance_mm": -1.886,
+      "hand_contact_count": 7,
+      "hand_contact_force_n": 1.537,
+      "free_lift": false,
+      "position_mm": [
+        12.46,
+        76.07,
+        33.11
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 33.106,
+      "hub_bottom_mm": 26.106,
+      "pin_clearance_mm": -1.894,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.589,
+      "free_lift": false,
+      "position_mm": [
+        14.92,
+        73.54,
+        33.11
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          18,
+          62
+        ],
+        "mid": [
+          0,
+          18,
+          62
+        ],
+        "ring": [
+          0,
+          18,
+          62
+        ],
+        "pinky": [
+          4,
+          18,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.073,
+      "hub_bottom_mm": 26.073,
+      "pin_clearance_mm": -1.927,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.121,
+      "free_lift": false,
+      "position_mm": [
+        14.06,
+        72.03,
+        33.07
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 33.069,
+      "hub_bottom_mm": 26.069,
+      "pin_clearance_mm": -1.931,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.168,
+      "free_lift": false,
+      "position_mm": [
+        13.88,
+        71.7,
+        33.07
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          14,
+          72
+        ],
+        "mid": [
+          0,
+          6,
+          72
+        ],
+        "ring": [
+          0,
+          -2,
+          72
+        ],
+        "pinky": [
+          4,
+          -2,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 33.031,
+      "hub_bottom_mm": 26.031,
+      "pin_clearance_mm": -1.969,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.553,
+      "free_lift": false,
+      "position_mm": [
+        13.71,
+        77.24,
+        33.03
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 32.95,
+      "hub_bottom_mm": 25.95,
+      "pin_clearance_mm": -2.05,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 1.779,
+      "free_lift": false,
+      "position_mm": [
+        12.45,
+        76.29,
+        32.95
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 32.912,
+      "hub_bottom_mm": 25.912,
+      "pin_clearance_mm": -2.088,
+      "hand_contact_count": 6,
+      "hand_contact_force_n": 0.35,
+      "free_lift": false,
+      "position_mm": [
+        12.54,
+        76.63,
+        32.91
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 32.902,
+      "hub_bottom_mm": 25.902,
+      "pin_clearance_mm": -2.098,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.193,
+      "free_lift": false,
+      "position_mm": [
+        12.29,
+        76.61,
+        32.9
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 32.691,
+      "hub_bottom_mm": 25.691,
+      "pin_clearance_mm": -2.309,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.244,
+      "free_lift": false,
+      "position_mm": [
+        15.04,
+        74.29,
+        32.69
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 32.408,
+      "hub_bottom_mm": 25.408,
+      "pin_clearance_mm": -2.592,
+      "hand_contact_count": 8,
+      "hand_contact_force_n": 2.298,
+      "free_lift": false,
+      "position_mm": [
+        12.08,
+        76.82,
+        32.41
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.388,
+      "hub_bottom_mm": 25.388,
+      "pin_clearance_mm": -2.612,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.097,
+      "free_lift": false,
+      "position_mm": [
+        13.07,
+        78.21,
+        32.39
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.387,
+      "hub_bottom_mm": 25.387,
+      "pin_clearance_mm": -2.613,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.091,
+      "free_lift": false,
+      "position_mm": [
+        13.11,
+        78.17,
+        32.39
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.377,
+      "hub_bottom_mm": 25.377,
+      "pin_clearance_mm": -2.623,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.088,
+      "free_lift": false,
+      "position_mm": [
+        13.04,
+        78.32,
+        32.38
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.324,
+      "hub_bottom_mm": 25.324,
+      "pin_clearance_mm": -2.676,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.108,
+      "free_lift": false,
+      "position_mm": [
+        13.0,
+        78.33,
+        32.32
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.324,
+      "hub_bottom_mm": 25.324,
+      "pin_clearance_mm": -2.676,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.111,
+      "free_lift": false,
+      "position_mm": [
+        12.99,
+        78.34,
+        32.32
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.32,
+      "hub_bottom_mm": 25.32,
+      "pin_clearance_mm": -2.68,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.113,
+      "free_lift": false,
+      "position_mm": [
+        12.98,
+        78.35,
+        32.32
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.311,
+      "hub_bottom_mm": 25.311,
+      "pin_clearance_mm": -2.689,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.472,
+      "free_lift": false,
+      "position_mm": [
+        13.07,
+        78.01,
+        32.31
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 32.299,
+      "hub_bottom_mm": 25.299,
+      "pin_clearance_mm": -2.701,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.116,
+      "free_lift": false,
+      "position_mm": [
+        12.97,
+        78.38,
+        32.3
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          58
+        ],
+        "mid": [
+          0,
+          20,
+          58
+        ],
+        "ring": [
+          0,
+          20,
+          58
+        ],
+        "pinky": [
+          4,
+          20,
+          58
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 32.202,
+      "hub_bottom_mm": 25.202,
+      "pin_clearance_mm": -2.798,
+      "hand_contact_count": 6,
+      "hand_contact_force_n": 2.059,
+      "free_lift": false,
+      "position_mm": [
+        12.3,
+        76.97,
+        32.2
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 32.076,
+      "hub_bottom_mm": 25.076,
+      "pin_clearance_mm": -2.924,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.112,
+      "free_lift": false,
+      "position_mm": [
+        12.94,
+        78.13,
+        32.08
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 32.018,
+      "hub_bottom_mm": 25.018,
+      "pin_clearance_mm": -2.982,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.11,
+      "free_lift": false,
+      "position_mm": [
+        12.94,
+        78.12,
+        32.02
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 32.01,
+      "hub_bottom_mm": 25.01,
+      "pin_clearance_mm": -2.99,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.112,
+      "free_lift": false,
+      "position_mm": [
+        12.93,
+        78.14,
+        32.01
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 31.919,
+      "hub_bottom_mm": 24.919,
+      "pin_clearance_mm": -3.081,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.115,
+      "free_lift": false,
+      "position_mm": [
+        12.87,
+        78.15,
+        31.92
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 31.905,
+      "hub_bottom_mm": 24.905,
+      "pin_clearance_mm": -3.095,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.117,
+      "free_lift": false,
+      "position_mm": [
+        12.87,
+        78.11,
+        31.9
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 31.823,
+      "hub_bottom_mm": 24.823,
+      "pin_clearance_mm": -3.177,
+      "hand_contact_count": 7,
+      "hand_contact_force_n": 0.357,
+      "free_lift": false,
+      "position_mm": [
+        12.84,
+        78.03,
+        31.82
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          10,
+          72
+        ],
+        "mid": [
+          0,
+          18,
+          72
+        ],
+        "ring": [
+          0,
+          26,
+          72
+        ],
+        "pinky": [
+          4,
+          26,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.73,
+      "hub_bottom_mm": 24.73,
+      "pin_clearance_mm": -3.27,
+      "hand_contact_count": 8,
+      "hand_contact_force_n": 0.196,
+      "free_lift": false,
+      "position_mm": [
+        8.4,
+        64.85,
+        31.73
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          26,
+          62
+        ],
+        "mid": [
+          0,
+          18,
+          62
+        ],
+        "ring": [
+          0,
+          10,
+          62
+        ],
+        "pinky": [
+          4,
+          10,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.486,
+      "hub_bottom_mm": 24.486,
+      "pin_clearance_mm": -3.514,
+      "hand_contact_count": 12,
+      "hand_contact_force_n": 4.972,
+      "free_lift": false,
+      "position_mm": [
+        12.54,
+        77.22,
+        31.49
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.459,
+      "hub_bottom_mm": 24.459,
+      "pin_clearance_mm": -3.541,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.18,
+      "free_lift": false,
+      "position_mm": [
+        12.68,
+        78.24,
+        31.46
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.374,
+      "hub_bottom_mm": 24.374,
+      "pin_clearance_mm": -3.626,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.183,
+      "free_lift": false,
+      "position_mm": [
+        12.67,
+        78.18,
+        31.37
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.361,
+      "hub_bottom_mm": 24.361,
+      "pin_clearance_mm": -3.639,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.182,
+      "free_lift": false,
+      "position_mm": [
+        12.67,
+        78.19,
+        31.36
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.359,
+      "hub_bottom_mm": 24.359,
+      "pin_clearance_mm": -3.641,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.184,
+      "free_lift": false,
+      "position_mm": [
+        12.66,
+        78.18,
+        31.36
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.351,
+      "hub_bottom_mm": 24.351,
+      "pin_clearance_mm": -3.649,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.307,
+      "free_lift": false,
+      "position_mm": [
+        18.75,
+        74.35,
+        31.35
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.309,
+      "hub_bottom_mm": 24.309,
+      "pin_clearance_mm": -3.691,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.388,
+      "free_lift": false,
+      "position_mm": [
+        12.62,
+        77.87,
+        31.31
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.305,
+      "hub_bottom_mm": 24.305,
+      "pin_clearance_mm": -3.695,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.182,
+      "free_lift": false,
+      "position_mm": [
+        12.65,
+        78.2,
+        31.3
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.293,
+      "hub_bottom_mm": 24.293,
+      "pin_clearance_mm": -3.707,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.176,
+      "free_lift": false,
+      "position_mm": [
+        12.66,
+        78.1,
+        31.29
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.268,
+      "hub_bottom_mm": 24.268,
+      "pin_clearance_mm": -3.732,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.173,
+      "free_lift": false,
+      "position_mm": [
+        12.65,
+        78.13,
+        31.27
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 31.253,
+      "hub_bottom_mm": 24.253,
+      "pin_clearance_mm": -3.747,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.19,
+      "free_lift": false,
+      "position_mm": [
+        12.64,
+        78.18,
+        31.25
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.247,
+      "hub_bottom_mm": 24.247,
+      "pin_clearance_mm": -3.753,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.178,
+      "free_lift": false,
+      "position_mm": [
+        12.65,
+        78.1,
+        31.25
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.228,
+      "hub_bottom_mm": 24.228,
+      "pin_clearance_mm": -3.772,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.179,
+      "free_lift": false,
+      "position_mm": [
+        12.65,
+        78.1,
+        31.23
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.223,
+      "hub_bottom_mm": 24.223,
+      "pin_clearance_mm": -3.777,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.185,
+      "free_lift": false,
+      "position_mm": [
+        12.65,
+        78.1,
+        31.22
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.188,
+      "hub_bottom_mm": 24.188,
+      "pin_clearance_mm": -3.812,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.189,
+      "free_lift": false,
+      "position_mm": [
+        12.63,
+        78.1,
+        31.19
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          -2,
+          62
+        ],
+        "mid": [
+          0,
+          6,
+          62
+        ],
+        "ring": [
+          0,
+          14,
+          62
+        ],
+        "pinky": [
+          4,
+          14,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.177,
+      "hub_bottom_mm": 24.177,
+      "pin_clearance_mm": -3.823,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.167,
+      "free_lift": false,
+      "position_mm": [
+        12.62,
+        77.98,
+        31.18
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          6,
+          72
+        ],
+        "mid": [
+          0,
+          6,
+          72
+        ],
+        "ring": [
+          0,
+          6,
+          72
+        ],
+        "pinky": [
+          4,
+          6,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.108,
+      "hub_bottom_mm": 24.108,
+      "pin_clearance_mm": -3.892,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.189,
+      "free_lift": false,
+      "position_mm": [
+        12.57,
+        78.21,
+        31.11
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 31.08,
+      "hub_bottom_mm": 24.08,
+      "pin_clearance_mm": -3.92,
+      "hand_contact_count": 6,
+      "hand_contact_force_n": 0.277,
+      "free_lift": false,
+      "position_mm": [
+        12.62,
+        78.09,
+        31.08
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          6,
+          62
+        ],
+        "mid": [
+          0,
+          6,
+          62
+        ],
+        "ring": [
+          0,
+          6,
+          62
+        ],
+        "pinky": [
+          4,
+          6,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.076,
+      "hub_bottom_mm": 24.076,
+      "pin_clearance_mm": -3.924,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.185,
+      "free_lift": false,
+      "position_mm": [
+        12.59,
+        78.15,
+        31.08
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          12,
+          62
+        ],
+        "mid": [
+          0,
+          12,
+          62
+        ],
+        "ring": [
+          0,
+          12,
+          62
+        ],
+        "pinky": [
+          4,
+          12,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 31.014,
+      "hub_bottom_mm": 24.014,
+      "pin_clearance_mm": -3.986,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.183,
+      "free_lift": false,
+      "position_mm": [
+        12.58,
+        78.14,
+        31.01
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          20,
+          62
+        ],
+        "mid": [
+          0,
+          12,
+          62
+        ],
+        "ring": [
+          0,
+          4,
+          62
+        ],
+        "pinky": [
+          4,
+          4,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 30.984,
+      "hub_bottom_mm": 23.984,
+      "pin_clearance_mm": -4.016,
+      "hand_contact_count": 7,
+      "hand_contact_force_n": 1.423,
+      "free_lift": false,
+      "position_mm": [
+        12.64,
+        77.81,
+        30.98
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          14,
+          62
+        ],
+        "mid": [
+          0,
+          6,
+          62
+        ],
+        "ring": [
+          0,
+          -2,
+          62
+        ],
+        "pinky": [
+          4,
+          -2,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 30.932,
+      "hub_bottom_mm": 23.932,
+      "pin_clearance_mm": -4.068,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.191,
+      "free_lift": false,
+      "position_mm": [
+        12.53,
+        78.2,
+        30.93
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.706,
+      "hub_bottom_mm": 23.706,
+      "pin_clearance_mm": -4.294,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.172,
+      "free_lift": false,
+      "position_mm": [
+        12.48,
+        78.24,
+        30.71
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.696,
+      "hub_bottom_mm": 23.696,
+      "pin_clearance_mm": -4.304,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.168,
+      "free_lift": false,
+      "position_mm": [
+        12.49,
+        78.22,
+        30.7
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.644,
+      "hub_bottom_mm": 23.644,
+      "pin_clearance_mm": -4.356,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.173,
+      "free_lift": false,
+      "position_mm": [
+        12.48,
+        78.23,
+        30.64
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.642,
+      "hub_bottom_mm": 23.642,
+      "pin_clearance_mm": -4.358,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.17,
+      "free_lift": false,
+      "position_mm": [
+        12.48,
+        78.22,
+        30.64
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.547,
+      "hub_bottom_mm": 23.547,
+      "pin_clearance_mm": -4.453,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.172,
+      "free_lift": false,
+      "position_mm": [
+        12.46,
+        78.22,
+        30.55
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.514,
+      "hub_bottom_mm": 23.514,
+      "pin_clearance_mm": -4.486,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.171,
+      "free_lift": false,
+      "position_mm": [
+        12.46,
+        78.21,
+        30.51
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 30.471,
+      "hub_bottom_mm": 23.471,
+      "pin_clearance_mm": -4.529,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.277,
+      "free_lift": false,
+      "position_mm": [
+        12.44,
+        78.25,
+        30.47
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.449,
+      "hub_bottom_mm": 23.449,
+      "pin_clearance_mm": -4.551,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.223,
+      "free_lift": false,
+      "position_mm": [
+        12.49,
+        78.08,
+        30.45
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          66
+        ],
+        "mid": [
+          0,
+          8,
+          66
+        ],
+        "ring": [
+          0,
+          8,
+          66
+        ],
+        "pinky": [
+          4,
+          8,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.298,
+      "hub_bottom_mm": 23.298,
+      "pin_clearance_mm": -4.702,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.169,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.17,
+        30.3
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          58
+        ],
+        "mid": [
+          0,
+          12,
+          58
+        ],
+        "ring": [
+          0,
+          12,
+          58
+        ],
+        "pinky": [
+          4,
+          12,
+          58
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.298,
+      "hub_bottom_mm": 23.298,
+      "pin_clearance_mm": -4.702,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.17,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.17,
+        30.3
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          66
+        ],
+        "mid": [
+          0,
+          4,
+          66
+        ],
+        "ring": [
+          0,
+          4,
+          66
+        ],
+        "pinky": [
+          4,
+          4,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.278,
+      "hub_bottom_mm": 23.278,
+      "pin_clearance_mm": -4.722,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.176,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.17,
+        30.28
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          58
+        ],
+        "mid": [
+          0,
+          8,
+          58
+        ],
+        "ring": [
+          0,
+          8,
+          58
+        ],
+        "pinky": [
+          4,
+          8,
+          58
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.273,
+      "hub_bottom_mm": 23.273,
+      "pin_clearance_mm": -4.727,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.187,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.17,
+        30.27
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.272,
+      "hub_bottom_mm": 23.272,
+      "pin_clearance_mm": -4.728,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.188,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.17,
+        30.27
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.264,
+      "hub_bottom_mm": 23.264,
+      "pin_clearance_mm": -4.736,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.175,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.18,
+        30.26
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.256,
+      "hub_bottom_mm": 23.256,
+      "pin_clearance_mm": -4.744,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.185,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.18,
+        30.26
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          58
+        ],
+        "mid": [
+          0,
+          4,
+          58
+        ],
+        "ring": [
+          0,
+          4,
+          58
+        ],
+        "pinky": [
+          4,
+          4,
+          58
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.243,
+      "hub_bottom_mm": 23.243,
+      "pin_clearance_mm": -4.757,
+      "hand_contact_count": 2,
+      "hand_contact_force_n": 0.19,
+      "free_lift": false,
+      "position_mm": [
+        12.43,
+        78.18,
+        30.24
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.229,
+      "hub_bottom_mm": 23.229,
+      "pin_clearance_mm": -4.771,
+      "hand_contact_count": 4,
+      "hand_contact_force_n": 0.277,
+      "free_lift": false,
+      "position_mm": [
+        14.72,
+        67.16,
+        30.23
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          58
+        ],
+        "mid": [
+          0,
+          16,
+          58
+        ],
+        "ring": [
+          0,
+          16,
+          58
+        ],
+        "pinky": [
+          4,
+          16,
+          58
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 30.154,
+      "hub_bottom_mm": 23.154,
+      "pin_clearance_mm": -4.846,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.384,
+      "free_lift": false,
+      "position_mm": [
+        12.42,
+        78.16,
+        30.15
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          4,
+          72
+        ],
+        "mid": [
+          0,
+          12,
+          72
+        ],
+        "ring": [
+          0,
+          20,
+          72
+        ],
+        "pinky": [
+          4,
+          20,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 29.873,
+      "hub_bottom_mm": 22.873,
+      "pin_clearance_mm": -5.127,
+      "hand_contact_count": 12,
+      "hand_contact_force_n": 0.655,
+      "free_lift": false,
+      "position_mm": [
+        13.31,
+        64.88,
+        29.87
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 27.271,
+      "hub_bottom_mm": 20.271,
+      "pin_clearance_mm": -7.729,
+      "hand_contact_count": 5,
+      "hand_contact_force_n": 0.116,
+      "free_lift": false,
+      "position_mm": [
+        16.88,
+        65.06,
+        27.27
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 24.395,
+      "hub_bottom_mm": 17.395,
+      "pin_clearance_mm": -10.605,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        20.81,
+        67.11,
+        24.39
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 19.076,
+      "hub_bottom_mm": 12.076,
+      "pin_clearance_mm": -15.924,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        27.71,
+        65.88,
+        19.08
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 18.871,
+      "hub_bottom_mm": 11.871,
+      "pin_clearance_mm": -16.129,
+      "hand_contact_count": 1,
+      "hand_contact_force_n": 0.131,
+      "free_lift": false,
+      "position_mm": [
+        25.73,
+        66.44,
+        18.87
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          26,
+          72
+        ],
+        "mid": [
+          0,
+          18,
+          72
+        ],
+        "ring": [
+          0,
+          10,
+          72
+        ],
+        "pinky": [
+          4,
+          10,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 18.742,
+      "hub_bottom_mm": 11.742,
+      "pin_clearance_mm": -16.258,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        26.19,
+        51.99,
+        18.74
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 18.74,
+      "hub_bottom_mm": 11.74,
+      "pin_clearance_mm": -16.26,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        29.24,
+        60.14,
+        18.74
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 18.739,
+      "hub_bottom_mm": 11.739,
+      "pin_clearance_mm": -16.261,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        34.43,
+        62.11,
+        18.74
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 18.739,
+      "hub_bottom_mm": 11.739,
+      "pin_clearance_mm": -16.261,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        28.18,
+        58.95,
+        18.74
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          -2,
+          82
+        ],
+        "mid": [
+          0,
+          6,
+          82
+        ],
+        "ring": [
+          0,
+          14,
+          82
+        ],
+        "pinky": [
+          4,
+          14,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 18.739,
+      "hub_bottom_mm": 11.739,
+      "pin_clearance_mm": -16.261,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        38.33,
+        68.45,
+        18.74
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 18.71,
+      "hub_bottom_mm": 11.71,
+      "pin_clearance_mm": -16.29,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        30.64,
+        64.12,
+        18.71
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          18,
+          82
+        ],
+        "mid": [
+          0,
+          18,
+          82
+        ],
+        "ring": [
+          0,
+          18,
+          82
+        ],
+        "pinky": [
+          4,
+          18,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 18.636,
+      "hub_bottom_mm": 11.636,
+      "pin_clearance_mm": -16.364,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.005,
+      "free_lift": false,
+      "position_mm": [
+        23.07,
+        64.64,
+        18.64
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 18.467,
+      "hub_bottom_mm": 11.467,
+      "pin_clearance_mm": -16.533,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        25.24,
+        66.41,
+        18.47
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          20,
+          72
+        ],
+        "mid": [
+          0,
+          12,
+          72
+        ],
+        "ring": [
+          0,
+          4,
+          72
+        ],
+        "pinky": [
+          4,
+          4,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 18.26,
+      "hub_bottom_mm": 11.26,
+      "pin_clearance_mm": -16.74,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        29.59,
+        58.69,
+        18.26
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 18.194,
+      "hub_bottom_mm": 11.194,
+      "pin_clearance_mm": -16.806,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        25.65,
+        66.41,
+        18.19
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 17.894,
+      "hub_bottom_mm": 10.894,
+      "pin_clearance_mm": -17.106,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        24.7,
+        64.7,
+        17.89
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 17.376,
+      "hub_bottom_mm": 10.376,
+      "pin_clearance_mm": -17.624,
+      "hand_contact_count": 3,
+      "hand_contact_force_n": 0.009,
+      "free_lift": false,
+      "position_mm": [
+        24.73,
+        62.87,
+        17.38
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 17.283,
+      "hub_bottom_mm": 10.283,
+      "pin_clearance_mm": -17.717,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        26.97,
+        65.38,
+        17.28
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 17.149,
+      "hub_bottom_mm": 10.149,
+      "pin_clearance_mm": -17.851,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        24.63,
+        62.74,
+        17.15
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 15.595,
+      "hub_bottom_mm": 8.595,
+      "pin_clearance_mm": -19.405,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        28.22,
+        60.77,
+        15.59
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          66
+        ],
+        "mid": [
+          0,
+          12,
+          66
+        ],
+        "ring": [
+          0,
+          12,
+          66
+        ],
+        "pinky": [
+          4,
+          12,
+          66
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 15.178,
+      "hub_bottom_mm": 8.178,
+      "pin_clearance_mm": -19.822,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        25.35,
+        64.12,
+        15.18
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          74
+        ],
+        "mid": [
+          0,
+          4,
+          74
+        ],
+        "ring": [
+          0,
+          4,
+          74
+        ],
+        "pinky": [
+          4,
+          4,
+          74
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        58.71,
+        47.72,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.42,
+        39.63,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        44.95,
+        41.73,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        62.05,
+        51.11,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          4,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        43.85,
+        42.48,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.57,
+        42.64,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        44.49,
+        45.16,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        52.72,
+        42.21,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        49.96,
+        50.18,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        56.88,
+        55.2,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          82
+        ],
+        "mid": [
+          0,
+          8,
+          82
+        ],
+        "ring": [
+          0,
+          8,
+          82
+        ],
+        "pinky": [
+          4,
+          8,
+          82
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        47.44,
+        48.52,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        40.19,
+        43.95,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        25.89,
+        33.04,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        46.48,
+        47.17,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        50.95,
+        47.4,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          74
+        ],
+        "mid": [
+          0,
+          12,
+          74
+        ],
+        "ring": [
+          0,
+          12,
+          74
+        ],
+        "pinky": [
+          4,
+          12,
+          74
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        41.96,
+        40.48,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        56.33,
+        48.43,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        49.31,
+        49.97,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.07,
+        49.82,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        52.17,
+        54.83,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        53.5,
+        60.37,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        39.52,
+        39.65,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        46.41,
+        45.06,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        39.5,
+        38.49,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.17,
+        47.82,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        40.46,
+        43.71,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        50.44,
+        53.39,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        54.35,
+        53.27,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        52.22,
+        46.22,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        47.32,
+        40.9,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          82
+        ],
+        "mid": [
+          0,
+          16,
+          82
+        ],
+        "ring": [
+          0,
+          16,
+          82
+        ],
+        "pinky": [
+          4,
+          16,
+          82
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        51.67,
+        50.58,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        45.59,
+        43.06,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        43.83,
+        45.99,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -110,
+          70,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        45.94,
+        48.5,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        45.3,
+        45.95,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.71,
+        52.63,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -115,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        51.45,
+        56.04,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        46.55,
+        48.68,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        51.24,
+        46.96,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          6,
+          82
+        ],
+        "mid": [
+          0,
+          6,
+          82
+        ],
+        "ring": [
+          0,
+          6,
+          82
+        ],
+        "pinky": [
+          4,
+          6,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        47.52,
+        46.63,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          14,
+          82
+        ],
+        "mid": [
+          0,
+          6,
+          82
+        ],
+        "ring": [
+          0,
+          -2,
+          82
+        ],
+        "pinky": [
+          4,
+          -2,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        49.91,
+        40.66,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          12,
+          72
+        ],
+        "mid": [
+          0,
+          12,
+          72
+        ],
+        "ring": [
+          0,
+          12,
+          72
+        ],
+        "pinky": [
+          4,
+          12,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        51.73,
+        42.89,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          4,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        61.46,
+        52.72,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          12,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          12,
+          82
+        ],
+        "pinky": [
+          4,
+          12,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        45.49,
+        47.21,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          12,
+          82
+        ],
+        "ring": [
+          0,
+          4,
+          82
+        ],
+        "pinky": [
+          4,
+          4,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        54.73,
+        46.12,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          10,
+          82
+        ],
+        "mid": [
+          0,
+          18,
+          82
+        ],
+        "ring": [
+          0,
+          26,
+          82
+        ],
+        "pinky": [
+          4,
+          26,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        46.86,
+        45.28,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          26,
+          82
+        ],
+        "mid": [
+          0,
+          18,
+          82
+        ],
+        "ring": [
+          0,
+          10,
+          82
+        ],
+        "pinky": [
+          4,
+          10,
+          82
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.997,
+      "hub_bottom_mm": -0.003,
+      "pin_clearance_mm": -28.003,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        51.99,
+        45.51,
+        7.0
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          66
+        ],
+        "mid": [
+          0,
+          16,
+          66
+        ],
+        "ring": [
+          0,
+          16,
+          66
+        ],
+        "pinky": [
+          4,
+          16,
+          66
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.994,
+      "hub_bottom_mm": -0.006,
+      "pin_clearance_mm": -28.006,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        49.62,
+        36.06,
+        6.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          18,
+          72
+        ],
+        "mid": [
+          0,
+          18,
+          72
+        ],
+        "ring": [
+          0,
+          18,
+          72
+        ],
+        "pinky": [
+          4,
+          18,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.989,
+      "hub_bottom_mm": -0.011,
+      "pin_clearance_mm": -28.011,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        55.34,
+        53.56,
+        6.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          66
+        ],
+        "mid": [
+          0,
+          20,
+          66
+        ],
+        "ring": [
+          0,
+          20,
+          66
+        ],
+        "pinky": [
+          4,
+          20,
+          66
+        ],
+        "thumb": [
+          -110,
+          60,
+          45
+        ]
+      },
+      "center_z_mm": 6.988,
+      "hub_bottom_mm": -0.012,
+      "pin_clearance_mm": -28.012,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        48.03,
+        42.74,
+        6.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -100,
+          65,
+          50
+        ]
+      },
+      "center_z_mm": 6.988,
+      "hub_bottom_mm": -0.012,
+      "pin_clearance_mm": -28.012,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        33.06,
+        40.42,
+        6.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          82
+        ],
+        "mid": [
+          0,
+          20,
+          82
+        ],
+        "ring": [
+          0,
+          20,
+          82
+        ],
+        "pinky": [
+          4,
+          20,
+          82
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.987,
+      "hub_bottom_mm": -0.013,
+      "pin_clearance_mm": -28.013,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        38.77,
+        30.87,
+        6.99
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          16,
+          74
+        ],
+        "mid": [
+          0,
+          16,
+          74
+        ],
+        "ring": [
+          0,
+          16,
+          74
+        ],
+        "pinky": [
+          4,
+          16,
+          74
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.927,
+      "hub_bottom_mm": -0.073,
+      "pin_clearance_mm": -28.073,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        39.49,
+        38.0,
+        6.93
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          20,
+          74
+        ],
+        "mid": [
+          0,
+          20,
+          74
+        ],
+        "ring": [
+          0,
+          20,
+          74
+        ],
+        "pinky": [
+          4,
+          20,
+          74
+        ],
+        "thumb": [
+          -105,
+          55,
+          40
+        ]
+      },
+      "center_z_mm": 6.914,
+      "hub_bottom_mm": -0.086,
+      "pin_clearance_mm": -28.086,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        32.82,
+        39.48,
+        6.91
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "symmetric",
+        "idx": [
+          0,
+          8,
+          74
+        ],
+        "mid": [
+          0,
+          8,
+          74
+        ],
+        "ring": [
+          0,
+          8,
+          74
+        ],
+        "pinky": [
+          4,
+          8,
+          74
+        ],
+        "thumb": [
+          -118,
+          55,
+          45
+        ]
+      },
+      "center_z_mm": 6.904,
+      "hub_bottom_mm": -0.096,
+      "pin_clearance_mm": -28.096,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        40.97,
+        41.23,
+        6.9
+      ]
+    },
+    {
+      "candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          -2,
+          72
+        ],
+        "mid": [
+          0,
+          6,
+          72
+        ],
+        "ring": [
+          0,
+          14,
+          72
+        ],
+        "pinky": [
+          4,
+          14,
+          72
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "center_z_mm": 6.674,
+      "hub_bottom_mm": -0.326,
+      "pin_clearance_mm": -28.326,
+      "hand_contact_count": 0,
+      "hand_contact_force_n": 0.0,
+      "free_lift": false,
+      "position_mm": [
+        50.5,
+        36.71,
+        6.67
+      ]
+    }
+  ],
+  "wall_seconds": 32.28,
+  "note": "Exploratory controller search; all candidates use real MuJoCo contact. No candidate is used to claim assembly."
+}

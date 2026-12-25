@@ -1,0 +1,45 @@
+# ── Bionic Hand Lab v1.1.0 public repository ignore rules ────────────────────
+# Local environments / tooling
+.venv/
+_wheels/
+_research/
+__pycache__/
+*.pyc
+.pytest_cache/
+MUJOCO_LOG.TXT
+node_modules/
+web/node_modules/
+web/.vite/
+web/.cache/
+
+# Local / temp / render scratch (kept in the research archive on the author's machine)
+captures/
+web/screenshots/
+*.tmp
+*.part
+*.pid
+server.*.log
+reports/**/server.*.log
+reports/**/video_frames/
+reports/**/_bench/
+
+# Large archives & unpacked release artifacts:
+#   - the v1.1.0 consumer ZIP is distributed as a GitHub Release asset
+#   - older release ZIPs and unpacked release trees remain in the local research archive
+*.zip
+release/*/
+reports/**/release/
+# duplicate copies of films already stored canonically in docs/media/
+reports/**/video/*.mp4
+
+# Third-party nested git metadata (the CRAFT-hand source/licences are committed as files)
+assets/hand/CRAFT-hand-MJCF/.git/
+
+# Local secrets / machine config (defensive; none are committed)
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519

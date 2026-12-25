@@ -1,0 +1,310 @@
+{
+ "url": "http://127.0.0.1:8765/animation/?paused=1&t=0",
+ "viewport": "1440x900",
+ "passed": 60,
+ "failed": 0,
+ "total": 60,
+ "consoleErrors": [],
+ "results": [
+  {
+   "name": "boot: real hand rig loaded with dynamic joints",
+   "ok": true,
+   "detail": "{\"handDynamic\":true,\"errors\":[]}"
+  },
+  {
+   "name": "boot: 2 gear GLBs + HDRI + 5 decor assets loaded",
+   "ok": true,
+   "detail": "{\"handDynamic\":true,\"gearGLBs\":2,\"env\":true,\"decor\":[\"crate\",\"chest\",\"screwdriver\",\"vice\",\"wrench\"],\"errors\":[],\"disposed\":false,\"info\":{\"disposed\":false,\"composer\":true,\"render\":{\"frame\":36,\"calls\":1,\"triangles\":1,\"points\":0,\"lines\":0},\"memory\":{\"geometries\":221,\"textures\":35}}}"
+  },
+  {
+   "name": "initial state: stage 1, 12 stages, time 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initial UI: 12 stage items and 8 cameras",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "honest label: preset / not physics-verified visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v1.1.0 identity visible in UI and hook",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "honest data: physicsVerified=false, input=preset-animation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initial telemetry: 48.000 mm, ratio −17/31, pin 0.0, depth 0.00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "play advances timeline",
+   "ok": true,
+   "detail": "t=0.63"
+  },
+  {
+   "name": "pause halts timeline",
+   "ok": true,
+   "detail": "t1=0.63 t2=0.63"
+  },
+  {
+   "name": "pause icon reflected in DOM",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2× speed advances timeline past 1.35 s in one real-time second",
+   "ok": true,
+   "detail": "t=1.44"
+  },
+  {
+   "name": "2× button active state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scrub to 25.0 s → ATTITUDE stage",
+   "ok": true,
+   "detail": "ATTITUDE t=25"
+  },
+  {
+   "name": "attitude telemetry: tilt > 12°, yaw between 0 and 30°",
+   "ok": true,
+   "detail": "tilt=13.32 yaw=13.27"
+  },
+  {
+   "name": "joint telemetry: 15 target cells, non-zero values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "click stage 9 → LOWER_MESH at 41.0 s",
+   "ok": true,
+   "detail": "LOWER_MESH 41"
+  },
+  {
+   "name": "next stage button → RELEASE_RETRACT at 48.0 s",
+   "ok": true,
+   "detail": "RELEASE_RETRACT 48"
+  },
+  {
+   "name": "previous stage button → LOWER_MESH",
+   "ok": true,
+   "detail": "LOWER_MESH 41"
+  },
+  {
+   "name": "auto camera follows GRASP stage → hand camera",
+   "ok": true,
+   "detail": "hand"
+  },
+  {
+   "name": "manual camera selection → mesh, auto off",
+   "ok": true,
+   "detail": "mesh / Mesh & Seat"
+  },
+  {
+   "name": "auto camera button re-enables stage camera",
+   "ok": true,
+   "detail": "hand"
+  },
+  {
+   "name": "language switch → zh",
+   "ok": true,
+   "detail": "手指闭合"
+  },
+  {
+   "name": "zh UI keeps preset disclaimer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "info modal opens with honest limits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "language switch back → en",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "deterministic seek across out-of-order jumps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phase lock at 41.0 s: LOCKED · 0.00°",
+   "ok": true,
+   "detail": "LOCKED · 0.00°"
+  },
+  {
+   "name": "seated at 48.0 s: depth 8.50 mm, phase locked",
+   "ok": true,
+   "detail": "8.50 mm seated=true"
+  },
+  {
+   "name": "seated gear at B = (60.10, 68.10, 27.00) mm; 17T at A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "transmission mid: 17T and 31T rotate opposite; ratio −17/31",
+   "ok": true,
+   "detail": "ω17=31.65 ω31=-17.36"
+  },
+  {
+   "name": "final: 17T yaw 180.0°, 31T yaw 75.48°, depth 8.50, hand home",
+   "ok": true,
+   "detail": "y17=180.00 y31=75.48"
+  },
+  {
+   "name": "final UI: 12 / 12 and 100%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reset button → paused at 0, INITIALIZE",
+   "ok": true,
+   "detail": "t=0 playing=false"
+  },
+  {
+   "name": "loop enabled: wraps past 72 s and keeps playing",
+   "ok": true,
+   "detail": "t=0.01 playing=true"
+  },
+  {
+   "name": "Space toggles play/pause",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R resets to 0 and pauses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard 3 selects Locating Pin camera",
+   "ok": true,
+   "detail": "pin"
+  },
+  {
+   "name": "keyboard A re-enables auto camera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "responsive 1280×800: no page horizontal scroll, dock in viewport, controls present",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"dock\":{\"left\":14,\"right\":1266,\"top\":692,\"bottom\":790,\"display\":\"flex\"},\"rightHidden\":false}"
+  },
+  {
+   "name": "responsive 1024×768: no page horizontal scroll, dock in viewport, controls present",
+   "ok": true,
+   "detail": "{\"scrollW\":1024,\"dock\":{\"left\":14,\"right\":1010,\"top\":660,\"bottom\":758,\"display\":\"flex\"},\"rightHidden\":false}"
+  },
+  {
+   "name": "responsive 768×900: no page horizontal scroll, dock in viewport, controls present",
+   "ok": true,
+   "detail": "{\"scrollW\":768,\"dock\":{\"left\":14,\"right\":754,\"top\":792,\"bottom\":890,\"display\":\"flex\"},\"rightHidden\":false}"
+  },
+  {
+   "name": "responsive 768×900: side panels collapse",
+   "ok": true,
+   "detail": "left=none right=flex"
+  },
+  {
+   "name": "responsive 390×844: no page horizontal scroll, dock in viewport, controls present",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"dock\":{\"left\":6,\"right\":384,\"top\":703,\"bottom\":838,\"display\":\"flex\"},\"rightHidden\":true}"
+  },
+  {
+   "name": "responsive 390×844: side panels collapse",
+   "ok": true,
+   "detail": "left=none right=none"
+  },
+  {
+   "name": "cinema button enters promo mode with overlay",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cinema mode hides product panels/controls, keeps stage overlay",
+   "ok": true,
+   "detail": "Finger Closure"
+  },
+  {
+   "name": "cinema overlay uses stage camera & chapter metadata",
+   "ok": true,
+   "detail": "hand / 03"
+  },
+  {
+   "name": "exit cinema restores product UI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "long-run: 2 full passes over 0..72 s remain finite, no console errors",
+   "ok": true,
+   "detail": "geometries 221→221, textures 36→36"
+  },
+  {
+   "name": "long-run: GPU geometries/textures stable (no leak)",
+   "ok": true,
+   "detail": "{\"memBefore\":{\"geometries\":221,\"textures\":36},\"memAfter\":{\"geometries\":221,\"textures\":36}}"
+  },
+  {
+   "name": "1920×1080: full panels visible, no scroll, dock in viewport",
+   "ok": true,
+   "detail": "{\"scrollW\":1920,\"innerW\":1920,\"dock\":{\"left\":18,\"right\":1902,\"top\":968,\"bottom\":1066},\"left\":\"flex\",\"right\":\"flex\",\"stages\":12}"
+  },
+  {
+   "name": "v1.1.0 lifecycle hooks exposed (promo/dispose/renderer info)",
+   "ok": true,
+   "detail": "{\"enterPromo\":\"function\",\"exitPromo\":\"function\",\"dispose\":\"function\",\"renderer\":\"function\"}"
+  },
+  {
+   "name": "dispose releases WebGL resources and stops playback without fatal overlay",
+   "ok": true,
+   "detail": "{\"before\":{\"geometries\":221,\"textures\":35},\"after\":{\"geometries\":1,\"textures\":14},\"disposed\":true,\"fatalHidden\":true}"
+  },
+  {
+   "name": "page refresh / re-enter rebuilds animation cleanly",
+   "ok": true,
+   "detail": "{\"hand\":true,\"gears\":2,\"disposed\":false}"
+  },
+  {
+   "name": "direct ?promo=1 URL opens chapter overlay at requested time",
+   "ok": true,
+   "detail": "09 / Lower & Mesh"
+  },
+  {
+   "name": "asset failure → explicit fatal message + retry button (no silent hang)",
+   "ok": true,
+   "detail": "P3-ANIMATION could not start: Failed to fetch. The real CRAFT hand, gear GLBs and HDRI are served from /assets"
+  },
+  {
+   "name": "retry / reload after asset failure recovers the demo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors or page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,1104 @@
+{
+  "schema": "bhl.p3_reach_analysis.v1",
+  "created_at": "2026-12-25T20:40:27+08:00",
+  "status": "ANALYSIS_ONLY_NOT_IMPLEMENTED",
+  "question": "Can the fixed CRAFT hand surround the 31T gear at a second shaft B exactly 48 mm from shaft A, and is a second loading nest/pin + flat transport feasible?",
+  "inputs": {
+    "workspace_pads_file": "experiments/p3_workspace_pads.npy",
+    "workspace_samples": 6000,
+    "method": "random hand configurations (tools/p20_workspace.py); pad centres; no IK, no contact/force validation",
+    "shaft_A_xy_mm": [
+      12.1,
+      68.1
+    ],
+    "B_candidates": "48.000 mm circle around A, every 10 deg",
+    "gear_31T": {
+      "teeth": 31,
+      "tip_radius_mm": 33.0,
+      "tip_diameter_mm": 66.0,
+      "bore_diameter_mm": 6.2,
+      "hub_outer_diameter_mm": 19.0,
+      "hub_height_mm": 14.0,
+      "mass_kg": 0.0456
+    },
+    "gear_17T": {
+      "teeth": 17,
+      "tip_radius_mm": 19.0,
+      "mass_kg": 0.0202
+    },
+    "grasp_annulus_mm": [
+      38.0,
+      46.0
+    ],
+    "min_pads": 3,
+    "min_angular_coverage": 0.55
+  },
+  "summary": {
+    "candidate_B_count": 36,
+    "candidate_B_with_3pad_surround_inside_hand_region": 0,
+    "feasible_B": [],
+    "verdict": "NOT ACHIEVED",
+    "interpretation": "No candidate B on the 48 mm circle is simultaneously inside the sampled hand region and surroundable by 3+ pads for the 31T gear in this coarse probe. A P3.1 experimental scene and rim/hub grasp screens were added later (experiments/p3_scene_attempts.json) but no robust 31T grasp/lift, transport, insertion, phase alignment or 48 mm assembly was validated. P3 remains NOT ACHIEVED.",
+    "why_not_reused": [
+      "P2 flat transport is tuned to the 17T gear and lands only ~10 mm from its source nest; it was not validated for the 31T (Ø66 mm, 45.6 g, 2.26x mass, 1.74x tip radius).",
+      "A second shaft 48 mm from A lies outside the P2 transport region; the 31T gear also needs a Ø6.2 mm bore / larger pin / larger nest.",
+      "31T surround postures, if any, differ from the P2 thumb-back pinch; grasp, lift, transport, and phase alignment would all need independent validation and 20-trial/fault studies.",
+      "Phase alignment (17T/31T tooth phase at 48 mm) and locking are not implemented."
+    ]
+  },
+  "candidates": [
+    {
+      "angle_deg": 0,
+      "xy_mm": [
+        60.1,
+        68.1
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.178,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 10,
+      "xy_mm": [
+        59.37,
+        76.44
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.422,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 20,
+      "xy_mm": [
+        57.21,
+        84.52
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.172,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.494,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.494,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 30,
+      "xy_mm": [
+        53.67,
+        92.1
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.434,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.434,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 40,
+      "xy_mm": [
+        48.87,
+        98.95
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.498,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.347,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 50,
+      "xy_mm": [
+        42.95,
+        104.87
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.082,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.25,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 60,
+      "xy_mm": [
+        36.1,
+        109.67
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.084,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 70,
+      "xy_mm": [
+        28.52,
+        113.21
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.083,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.394,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 80,
+      "xy_mm": [
+        20.44,
+        115.37
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 90,
+      "xy_mm": [
+        12.1,
+        116.1
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.308,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.308,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 100,
+      "xy_mm": [
+        3.76,
+        115.37
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 110,
+      "xy_mm": [
+        -4.32,
+        113.21
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.232,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 120,
+      "xy_mm": [
+        -11.9,
+        109.67
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 130,
+      "xy_mm": [
+        -18.75,
+        104.87
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 140,
+      "xy_mm": [
+        -24.67,
+        98.95
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 150,
+      "xy_mm": [
+        -29.47,
+        92.1
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.118,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 160,
+      "xy_mm": [
+        -33.01,
+        84.52
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.37,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.446,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 170,
+      "xy_mm": [
+        -35.17,
+        76.44
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.471,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.183,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 180,
+      "xy_mm": [
+        -35.9,
+        68.1
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 190,
+      "xy_mm": [
+        -35.17,
+        59.76
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 200,
+      "xy_mm": [
+        -33.01,
+        51.68
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": true,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.604,
+          "surround_ok": true
+        }
+      ]
+    },
+    {
+      "angle_deg": 210,
+      "xy_mm": [
+        -29.47,
+        44.1
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 220,
+      "xy_mm": [
+        -24.67,
+        37.25
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 230,
+      "xy_mm": [
+        -18.75,
+        31.33
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 240,
+      "xy_mm": [
+        -11.9,
+        26.53
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 250,
+      "xy_mm": [
+        -4.32,
+        22.99
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 260,
+      "xy_mm": [
+        3.76,
+        20.83
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.117,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.117,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 270,
+      "xy_mm": [
+        12.1,
+        20.1
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.144,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.144,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 280,
+      "xy_mm": [
+        20.44,
+        20.83
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.139,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.356,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 290,
+      "xy_mm": [
+        28.52,
+        22.99
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.215,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.318,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 300,
+      "xy_mm": [
+        36.1,
+        26.53
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.327,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 310,
+      "xy_mm": [
+        42.95,
+        31.33
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 320,
+      "xy_mm": [
+        48.87,
+        37.25
+      ],
+      "in_hand_xy_region": false,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.245,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.245,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 330,
+      "xy_mm": [
+        53.67,
+        44.1
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 340,
+      "xy_mm": [
+        57.21,
+        51.68
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.371,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.443,
+          "surround_ok": false
+        }
+      ]
+    },
+    {
+      "angle_deg": 350,
+      "xy_mm": [
+        59.37,
+        59.76
+      ],
+      "in_hand_xy_region": true,
+      "surround_possible": false,
+      "samples": [
+        {
+          "z_mm": 30.0,
+          "max_pad_contacts": 3,
+          "coverage": 0.423,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 36.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        },
+        {
+          "z_mm": 42.0,
+          "max_pad_contacts": 2,
+          "coverage": 0.0,
+          "surround_ok": false
+        }
+      ]
+    }
+  ],
+  "not_claimed": [
+    "P3 implementation",
+    "second gear assembly",
+    "phase alignment",
+    "locking",
+    "P4 hand-driven meshing",
+    "20/20 full V1.1",
+    "full V1.1 video"
+  ]
+}

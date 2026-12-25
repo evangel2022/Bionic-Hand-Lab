@@ -1,0 +1,71 @@
+{
+ "release": "release\\Bionic-Hand-Lab-v1.1.0.zip",
+ "zip_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "zip_bytes": 230005504,
+ "zip_testzip": null,
+ "zip_entries": 603,
+ "inner_sha_files": 540,
+ "inner_sha_mismatches": 0,
+ "forbidden_paths": [],
+ "server_port": 8791,
+ "standalone_extract": true,
+ "checks": {
+  "health_ok": true,
+  "animation": [
+   200,
+   14910
+  ],
+  "legacy": [
+   200,
+   12864
+  ],
+  "api_meta": [
+   200,
+   52400
+  ],
+  "gear": [
+   200,
+   938776
+  ],
+  "video": [
+   200,
+   45030190
+  ],
+  "doc": [
+   200,
+   10435
+  ],
+  "animation_version_1_1_0": true,
+  "legacy_four_modes": [
+   {
+    "id": "meshing",
+    "label": "Transmission Verification",
+    "kicker": "Gear Meshing Test Rig",
+    "description": "A velocity-servoed 17T gear drives a free 31T gear on fixed centres 48.000 mm apart. The ratio is estimated from recorded angles, not from commanded values.",
+    "verdict": "pass"
+   },
+   {
+    "id": "dexterity",
+    "label": "Hand Dexterity Test",
+    "kicker": "Contact Grasp & Arbor-Guided Lift",
+    "description": "Historical P0/P1 run: the CRAFT five-finger hand closes pads around a 17T gear on a fixed pin, lifts it and returns it. The pin never clears; free transport is not achieved. Preserved as recorded evidence.",
+    "verdict": "partial"
+   },
+   {
+    "id": "p15",
+    "label": "P1.5 \u00b7 Retractable Pin",
+    "kicker": "Fixture Recovery \u00b7 Free Lift & Transfer",
+    "description": "User-authorized fixture change: after a verified thumb-back grasp the locating pin physically retracts 12 mm; the hand alone lifts the gear clear and carries it to the fixed transfer zone for a stable free hold.",
+    "verdict": "pass"
+   },
+   {
+    "id": "p2",
+    "label": "P2 \u00b7 Single-Gear Insertion",
+    "kicker": "Alignment \u00b7 Insertion \u00b7 Seating \u00b7 Release",
+    "description": "Flat free transport to shaft A, contact-free 30 mm stage deployment, hand-driven lowering onto a \u00d85.0 mm tapered shaft (8.5 mm engagement), seating, finger release and independent retention.",
+    "verdict": "pass"
+   }
+  ]
+ },
+ "smoke_ok": true
+}

@@ -1,0 +1,4 @@
+load_torque_mNm,verdict,ratio_measured,ratio_error_pct,ratio_residual_rms_deg,max_force_n,mean_force_on_contact_n,contact_fraction,penetration_mm,solver_warnings,stable
+10.0,pass,-0.54844241,0.010087,0.03217,11.708,2.6494,0.13309,0.0019,0,True
+25.0,pass,-0.54839294,0.001065,0.01268,58.738,3.7001,0.20887,0.0009,0,True
+40.0,pass,-0.54839594,0.001612,0.00873,31.902,3.7716,0.2403,0.0014,0,True

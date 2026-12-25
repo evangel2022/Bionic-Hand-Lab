@@ -1,0 +1,59 @@
+{
+  "schema": "bhl.run_analysis.v1",
+  "runs": {
+    "meshing": {
+      "run_id": "mesh-20261225-132157",
+      "frames": 661,
+      "duration_s": 11.0,
+      "contact_frames": 134,
+      "contact_fraction": 0.2027231467473525,
+      "force_p50_on_contact_N": 2.0140000000000002,
+      "force_p90_on_contact_N": 7.5437,
+      "force_p99_on_contact_N": 32.13065999999999,
+      "force_max_N": 58.738,
+      "force_max_time_s": 3.9170000000000003,
+      "force_mean_on_contact_N": 4.1160522388059695,
+      "penetration_mean_on_contact_mm": 0.0001962686567164179,
+      "penetration_p99_on_contact_mm": 0.0008009999999999962,
+      "penetration_max_mm": 0.0009,
+      "steady_mean_speed_drive_rad_s": 0.7551601719197707,
+      "steady_mean_speed_driven_rad_s": -0.41423065902578804,
+      "steady_velocity_ratio_contact_only": -0.5651891594981903,
+      "steady_angle_start_deg": [
+        172.487,
+        -94.436
+      ],
+      "steady_angle_end_deg": [
+        423.462,
+        -232.099
+      ],
+      "note": "Primary ratio estimator is the angle slope over the steady window (insensitive to intermittent backlash coasting). The contact-only velocity ratio is shown for comparison."
+    },
+    "dexterity": {
+      "run_id": "hand-20261225-132200",
+      "frames": 481,
+      "duration_s": 8.0,
+      "lift_peak_mm": 8.550228419183451,
+      "lift_peak_time_s": 2.367,
+      "lift_hold_mean_mm": 6.907355193161783,
+      "lift_hold_min_mm": 6.393235392321007,
+      "lift_hold_max_mm": 7.804549500831142,
+      "hand_contact_frames": 270,
+      "hold_contact_fraction": 1.0,
+      "hand_force_max_N": 9.899130522555222,
+      "hand_force_mean_while_contact_N": 3.695854818978553,
+      "hand_force_hold_mean_N": 0.18009730156354195,
+      "initial_gear_yaw_deg": 1.145915590261654e-05,
+      "hold_yaw_mean_deg": -5.345797074977327,
+      "hold_yaw_range_deg": [
+        -6.407876898677218,
+        -3.329218275055528
+      ],
+      "final_yaw_deg": -5.568855000552703,
+      "max_yaw_excursion_deg": 6.4600744662766765,
+      "final_seat_offset_mm": 0.141,
+      "pin_clearance_at_peak_mm": -1.45,
+      "note": "Yaw excursions are incidental contact-driven motion, not a controlled in-hand reorientation stage. The locating pin remains engaged throughout."
+    }
+  }
+}

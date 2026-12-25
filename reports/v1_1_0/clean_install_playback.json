@@ -1,0 +1,61 @@
+{
+ "started": "2026-12-25T15:34:37.594Z",
+ "url": "http://127.0.0.1:8765/animation/",
+ "checks": [
+  {
+   "name": "consumer boot: real hand + 2 gears + HDRI + 5 decor",
+   "ok": true,
+   "detail": "{\"hand\":true,\"gears\":2,\"env\":true,\"decor\":5,\"errors\":[]}"
+  },
+  {
+   "name": "consumer version 1.1.0 + preset labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full real-time animation playback reaches final state (12/12)",
+   "ok": true,
+   "detail": "elapsed=72.7s time=72.00 stage=FINAL playing=false"
+  },
+  {
+   "name": "seated state 8.50 mm & phase locked",
+   "ok": true,
+   "detail": "8.50 mm / LOCKED · 0.00°"
+  },
+  {
+   "name": "Chinese UI works",
+   "ok": true,
+   "detail": "手指释放"
+  },
+  {
+   "name": "legacy /api/meta still four modes, verdict FAIL",
+   "ok": true,
+   "detail": "meshing,dexterity,p15,p2"
+  },
+  {
+   "name": "legacy four-mode viewer loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v1.1.0 promo film served from release package",
+   "ok": true,
+   "detail": "status=200 length=45030190"
+  },
+  {
+   "name": "real 31T gear asset served",
+   "ok": true,
+   "detail": "status=200"
+  },
+  {
+   "name": "no browser console / page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "elapsed_playback_s": 72.7,
+ "passed": 10,
+ "total": 10,
+ "failed": 0,
+ "errors": []
+}

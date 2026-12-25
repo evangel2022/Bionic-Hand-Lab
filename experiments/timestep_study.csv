@@ -1,0 +1,4 @@
+dt_ms,verdict,ratio_measured,ratio_theoretical,ratio_error_pct,ratio_residual_rms_deg,max_contact_force_n,mean_contact_force_on_contact_n,contact_fraction,max_penetration_mm,mean_penetration_on_contact_mm,drive_speed_rad_s,driven_speed_rad_s,solver_warnings,finite,wall_seconds,steps,steady_window_s
+0.5,pass,-0.54838879,-0.5483871,0.000309,0.00335,28.991,2.6543,0.22181,0.0013,8e-05,0.7604,-0.4054,0,True,5.37,18000,"[5.0, 9.0]"
+1.0,pass,-0.54839294,-0.5483871,0.001065,0.01268,58.738,3.7001,0.20887,0.0009,0.00018,0.7569,-0.413,0,True,4.44,9000,"[5.0, 9.0]"
+2.0,pass,-0.54841053,-0.5483871,0.004273,0.05974,29.649,3.5363,0.15712,0.0035,0.00054,0.7554,-0.4248,0,True,2.62,4500,"[5.0, 9.0]"

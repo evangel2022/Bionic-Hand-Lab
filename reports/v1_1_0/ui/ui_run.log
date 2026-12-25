@@ -1,0 +1,62 @@
+PASS  boot: real hand rig loaded with dynamic joints — {"handDynamic":true,"errors":[]}
+PASS  boot: 2 gear GLBs + HDRI + 5 decor assets loaded — {"handDynamic":true,"gearGLBs":2,"env":true,"decor":["crate","chest","screwdriver","vice","wrench"],"errors":[],"disposed":false,"info":{"disposed":false,"composer":true,"render":{"frame":36,"calls":1,"triangles":1,"points":0,"lines":0},"memory":{"geometries":221,"textures":35}}}
+PASS  initial state: stage 1, 12 stages, time 0
+PASS  initial UI: 12 stage items and 8 cameras
+PASS  honest label: preset / not physics-verified visible
+PASS  v1.1.0 identity visible in UI and hook
+PASS  honest data: physicsVerified=false, input=preset-animation
+PASS  initial telemetry: 48.000 mm, ratio −17/31, pin 0.0, depth 0.00
+PASS  play advances timeline — t=0.63
+PASS  pause halts timeline — t1=0.63 t2=0.63
+PASS  pause icon reflected in DOM
+PASS  2× speed advances timeline past 1.35 s in one real-time second — t=1.44
+PASS  2× button active state
+PASS  scrub to 25.0 s → ATTITUDE stage — ATTITUDE t=25
+PASS  attitude telemetry: tilt > 12°, yaw between 0 and 30° — tilt=13.32 yaw=13.27
+PASS  joint telemetry: 15 target cells, non-zero values
+PASS  click stage 9 → LOWER_MESH at 41.0 s — LOWER_MESH 41
+PASS  next stage button → RELEASE_RETRACT at 48.0 s — RELEASE_RETRACT 48
+PASS  previous stage button → LOWER_MESH — LOWER_MESH 41
+PASS  auto camera follows GRASP stage → hand camera — hand
+PASS  manual camera selection → mesh, auto off — mesh / Mesh & Seat
+PASS  auto camera button re-enables stage camera — hand
+PASS  language switch → zh — 手指闭合
+PASS  zh UI keeps preset disclaimer
+PASS  info modal opens with honest limits
+PASS  Escape closes modal
+PASS  language switch back → en
+PASS  deterministic seek across out-of-order jumps
+PASS  phase lock at 41.0 s: LOCKED · 0.00° — LOCKED · 0.00°
+PASS  seated at 48.0 s: depth 8.50 mm, phase locked — 8.50 mm seated=true
+PASS  seated gear at B = (60.10, 68.10, 27.00) mm; 17T at A
+PASS  transmission mid: 17T and 31T rotate opposite; ratio −17/31 — ω17=31.65 ω31=-17.36
+PASS  final: 17T yaw 180.0°, 31T yaw 75.48°, depth 8.50, hand home — y17=180.00 y31=75.48
+PASS  final UI: 12 / 12 and 100%
+PASS  reset button → paused at 0, INITIALIZE — t=0 playing=false
+PASS  loop enabled: wraps past 72 s and keeps playing — t=0.01 playing=true
+PASS  Space toggles play/pause
+PASS  R resets to 0 and pauses
+PASS  keyboard 3 selects Locating Pin camera — pin
+PASS  keyboard A re-enables auto camera
+PASS  responsive 1280×800: no page horizontal scroll, dock in viewport, controls present — {"scrollW":1280,"dock":{"left":14,"right":1266,"top":692,"bottom":790,"display":"flex"},"rightHidden":false}
+PASS  responsive 1024×768: no page horizontal scroll, dock in viewport, controls present — {"scrollW":1024,"dock":{"left":14,"right":1010,"top":660,"bottom":758,"display":"flex"},"rightHidden":false}
+PASS  responsive 768×900: no page horizontal scroll, dock in viewport, controls present — {"scrollW":768,"dock":{"left":14,"right":754,"top":792,"bottom":890,"display":"flex"},"rightHidden":false}
+PASS  responsive 768×900: side panels collapse — left=none right=flex
+PASS  responsive 390×844: no page horizontal scroll, dock in viewport, controls present — {"scrollW":390,"dock":{"left":6,"right":384,"top":703,"bottom":838,"display":"flex"},"rightHidden":true}
+PASS  responsive 390×844: side panels collapse — left=none right=none
+PASS  cinema button enters promo mode with overlay
+PASS  cinema mode hides product panels/controls, keeps stage overlay — Finger Closure
+PASS  cinema overlay uses stage camera & chapter metadata — hand / 03
+PASS  exit cinema restores product UI
+PASS  long-run: 2 full passes over 0..72 s remain finite, no console errors — geometries 221→221, textures 36→36
+PASS  long-run: GPU geometries/textures stable (no leak) — {"memBefore":{"geometries":221,"textures":36},"memAfter":{"geometries":221,"textures":36}}
+PASS  1920×1080: full panels visible, no scroll, dock in viewport — {"scrollW":1920,"innerW":1920,"dock":{"left":18,"right":1902,"top":968,"bottom":1066},"left":"flex","right":"flex","stages":12}
+PASS  v1.1.0 lifecycle hooks exposed (promo/dispose/renderer info) — {"enterPromo":"function","exitPromo":"function","dispose":"function","renderer":"function"}
+PASS  dispose releases WebGL resources and stops playback without fatal overlay — {"before":{"geometries":221,"textures":35},"after":{"geometries":1,"textures":14},"disposed":true,"fatalHidden":true}
+PASS  page refresh / re-enter rebuilds animation cleanly — {"hand":true,"gears":2,"disposed":false}
+PASS  direct ?promo=1 URL opens chapter overlay at requested time — 09 / Lower & Mesh
+PASS  asset failure → explicit fatal message + retry button (no silent hang) — P3-ANIMATION could not start: Failed to fetch. The real CRAFT hand, gear GLBs and HDRI are served from /assets
+PASS  retry / reload after asset failure recovers the demo
+PASS  no console errors or page errors
+
+UI REGRESSION: 60/60 passed, 0 failed

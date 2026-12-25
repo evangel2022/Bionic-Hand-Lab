@@ -1,0 +1,191 @@
+<mujoco model="craft_hand_sim">
+  <!--
+    Bionic Hand Lab - derived CRAFT Hand simulation model.
+    Source: CRAFT Hand (CRAFT-hand-MJCF) (https://github.com/craft-hand/CRAFT-hand-MJCF.git, commit 473ea3e), MIT, Copyright (c) 2026 Leo Lin.
+    This file is derived, not the original: do not edit CRAFT-hand-MJCF/craft_hand.xml.
+    Changes vs. source:
+      * mounted at base pos (0,-0.03,0.17), quat R_x(+90 deg) for the workcell scene;
+      * collision = 20 capsule proxies + 5 tip-pad spheres (original 438k-tri meshes are NOT collision geoms);
+      * base body has no collision geom (palm/wrist excluded; optional box in hand_collision_proxies.json);
+      * actuator ctrlrange metadata normalised to degree-like joint ranges: thumb_mcp -45..45 -> -170..0, index_1 -> -10..45;
+        (MuJoCo clamps data.ctrl in native rad against ctrlrange; source values were degree-like and non-binding, so the
+        original still reaches the joint limits. The normalised ranges make metadata-based clamps behave correctly.)
+      * corrected `*_tip` sites (true geometric fingertip) + new `*_pad` sites (tip-pad sphere centres);
+      * explicit <inertial> copies original masses/inertias exactly; visual meshes are not included here.
+    Include-safe: no <mesh>/<asset file>, no <option>, no default class; only worldbody/contact/equality/actuator.
+    Include this file from a main MJCF whose compiler angle is degree (MuJoCo default).
+    Usage: <include file="assets/hand/craft_hand_sim.xml"/> (from the workspace root).
+  -->
+  <compiler angle="degree"/>
+  <worldbody>
+    <body name="base" pos="0 -0.03 0.17" quat="0.7071068 0.7071068 0 0">
+      <inertial pos="0.0221067 -0.0781518 0.0644381" mass="1.598808945" diaginertia="0.0061350816 0.0060649765 0.0010218238" quat="0.009886876 0.70697857 -0.707160134 -0.002845309"/>
+      <site name="base_origin" pos="0 0 0" size="0.002" rgba="1 0.5 0 0.6"/>
+      <body name="index1">
+        <joint name="index_1" type="hinge" pos="-0.008969 -0.092739 -0.068253" axis="0 1 0" limited="true" range="-10 45" armature="0.01"/>
+        <inertial pos="-0.0091415 -0.0810147 -0.0756564" mass="0.007325597" diaginertia="0.0000007145 0.0000006502 0.0000003271" quat="-0.059168447 0.704626919 -0.704976065 -0.054852055"/>
+        <geom name="col_index1_cap" type="capsule" fromto="-0.009107 -0.082012 -0.086467 -0.009107 -0.082012 -0.068907" size="0.00972" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+        <body name="index2">
+          <joint name="index_2" type="hinge" pos="-0.0139 -0.0821 -0.0862" axis="-1 0 0" limited="true" range="0 120" armature="0.01"/>
+          <inertial pos="-0.0089295 -0.0820201 -0.1082911" mass="0.018872878" diaginertia="0.0000035005 0.000003461 0.0000006587" quat="-0.001260377 0.734620293 -0.678464019 -0.004244004"/>
+          <geom name="col_index2_cap" type="capsule" fromto="-0.009106 -0.082138 -0.123078 -0.009106 -0.082138 -0.084998" size="0.00981" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+          <body name="index3">
+            <joint name="index_3" type="hinge" pos="-0.016077 -0.086888 -0.131325" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+            <inertial pos="-0.008977 -0.081099 -0.1429873" mass="0.006208541" diaginertia="0.0000002673 0.0000002318 0.0000002035" quat="0 0.707106781 -0.707106781 0"/>
+            <geom name="col_index3_cap" type="capsule" fromto="-0.008977 -0.082563 -0.146327 -0.008977 -0.082563 -0.139648" size="0.00841" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+            <body name="index4">
+              <joint name="index_4" type="hinge" pos="-0.0161 -0.0869 -0.1547" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+              <inertial pos="-0.0089867 -0.0824208 -0.1672403" mass="0.010888519" diaginertia="0.0000005938 0.0000005365 0.0000004021" quat="0.057107016 0.704796984 -0.704796984 0.057107016"/>
+              <geom name="col_index4_cap" type="capsule" fromto="-0.009001 -0.083412 -0.167559 -0.009001 -0.083412 -0.161588" size="0.0085" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+              <geom name="col_index4_pad" type="sphere" pos="-0.009001 -0.083412 -0.171059" size="0.008" contype="1" conaffinity="1" condim="4" rgba="0.1 0.8 1 0.45" group="3"/>
+              <site name="index_tip" pos="-0.009023 -0.084135 -0.177926" size="0.0025" rgba="1 0.55 0.08 1"/>
+              <site name="index_pad" pos="-0.009001 -0.083412 -0.171059" size="0.0025" rgba="0.1 0.9 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="middle1">
+        <joint name="middle_1" type="hinge" pos="0.012 -0.0927 -0.0783" axis="0 1 0" limited="true" range="-45 45" armature="0.01"/>
+        <inertial pos="0.0120585 -0.0810147 -0.0856564" mass="0.007325597" diaginertia="0.0000007145 0.0000006502 0.0000003271" quat="-0.059168443 0.704626919 -0.704976063 -0.05485208"/>
+        <geom name="col_middle1_cap" type="capsule" fromto="0.012093 -0.082012 -0.096467 0.012093 -0.082012 -0.078907" size="0.00972" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+        <body name="middle2">
+          <joint name="middle_2" type="hinge" pos="0.0085 -0.0821 -0.0962" axis="-1 0 0" limited="true" range="0 90" armature="0.01"/>
+          <inertial pos="0.0122705 -0.0820201 -0.1182911" mass="0.018872877" diaginertia="0.0000035005 0.000003461 0.0000006587" quat="-0.001260374 0.734620348 -0.67846396 -0.004244004"/>
+          <geom name="col_middle2_cap" type="capsule" fromto="0.012094 -0.082138 -0.133078 0.012094 -0.082138 -0.094998" size="0.00981" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+          <body name="middle3">
+            <joint name="middle_3" type="hinge" pos="0.0107 -0.0859 -0.142" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+            <inertial pos="0.012223 -0.081099 -0.1529873" mass="0.006208541" diaginertia="0.0000002673 0.0000002318 0.0000002035" quat="0 0.707106781 -0.707106781 0"/>
+            <geom name="col_middle3_cap" type="capsule" fromto="0.012223 -0.082563 -0.156327 0.012223 -0.082563 -0.149648" size="0.00841" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+            <body name="middle4">
+              <joint name="middle_4" type="hinge" pos="0.0107 -0.0859 -0.164" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+              <inertial pos="0.0122133 -0.0824208 -0.1772403" mass="0.010888518" diaginertia="0.0000005938 0.0000005365 0.0000004021" quat="0.057107018 0.704796984 -0.704796984 0.057107018"/>
+              <geom name="col_middle4_cap" type="capsule" fromto="0.012199 -0.083412 -0.177559 0.012199 -0.083412 -0.171588" size="0.0085" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+              <geom name="col_middle4_pad" type="sphere" pos="0.012199 -0.083412 -0.181059" size="0.008" contype="1" conaffinity="1" condim="4" rgba="0.1 0.8 1 0.45" group="3"/>
+              <site name="middle_tip" pos="0.012177 -0.084135 -0.187926" size="0.0025" rgba="1 0.75 0.1 1"/>
+              <site name="middle_pad" pos="0.012199 -0.083412 -0.181059" size="0.0025" rgba="0.1 0.9 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="ring1">
+        <joint name="ring_1" type="hinge" pos="0.033 -0.0927 -0.0683" axis="0 1 0" limited="true" range="-45 45" armature="0.01"/>
+        <inertial pos="0.0328585 -0.0810147 -0.0756564" mass="0.007325598" diaginertia="0.0000007145 0.0000006502 0.0000003271" quat="-0.05916846 0.704626918 -0.704976066 -0.054852047"/>
+        <geom name="col_ring1_cap" type="capsule" fromto="0.032893 -0.082012 -0.086467 0.032893 -0.082012 -0.068907" size="0.00972" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+        <body name="ring2">
+          <joint name="ring_2" type="hinge" pos="0.0293 -0.0821 -0.0862" axis="-1 0 0" limited="true" range="0 90" armature="0.01"/>
+          <inertial pos="0.0330705 -0.0820201 -0.1082911" mass="0.018872878" diaginertia="0.0000035005 0.000003461 0.0000006587" quat="-0.001260373 0.734620323 -0.678463987 -0.004244009"/>
+          <geom name="col_ring2_cap" type="capsule" fromto="0.032894 -0.082138 -0.123078 0.032894 -0.082138 -0.084998" size="0.00981" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+          <body name="ring3">
+            <joint name="ring_3" type="hinge" pos="0.0301 -0.0859 -0.132" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+            <inertial pos="0.033023 -0.081099 -0.1429873" mass="0.006208541" diaginertia="0.0000002673 0.0000002318 0.0000002035" quat="0 0.707106781 -0.707106781 0"/>
+            <geom name="col_ring3_cap" type="capsule" fromto="0.033023 -0.082563 -0.146327 0.033023 -0.082563 -0.139648" size="0.00841" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+            <body name="ring4">
+              <joint name="ring_4" type="hinge" pos="0.0315 -0.0859 -0.154" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+              <inertial pos="0.0330133 -0.0824208 -0.1672403" mass="0.010888518" diaginertia="0.0000005938 0.0000005365 0.0000004021" quat="0.057107014 0.704796984 -0.704796984 0.057107014"/>
+              <geom name="col_ring4_cap" type="capsule" fromto="0.032999 -0.083412 -0.167559 0.032999 -0.083412 -0.161588" size="0.0085" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+              <geom name="col_ring4_pad" type="sphere" pos="0.032999 -0.083412 -0.171059" size="0.008" contype="1" conaffinity="1" condim="4" rgba="0.1 0.8 1 0.45" group="3"/>
+              <site name="ring_tip" pos="0.032977 -0.084135 -0.177926" size="0.0025" rgba="0.9 0.9 0.2 1"/>
+              <site name="ring_pad" pos="0.032999 -0.083412 -0.171059" size="0.0025" rgba="0.1 0.9 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="pinky1">
+        <joint name="pinky_1" type="hinge" pos="0.054 -0.0927 -0.0583" axis="0 1 0" limited="true" range="-45 45" armature="0.01"/>
+        <inertial pos="0.0538585 -0.0810147 -0.0656564" mass="0.007325598" diaginertia="0.0000007145 0.0000006502 0.0000003271" quat="-0.059168464 0.704626918 -0.704976066 -0.054852044"/>
+        <geom name="col_pinky1_cap" type="capsule" fromto="0.053893 -0.082012 -0.076467 0.053893 -0.082012 -0.058907" size="0.00972" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+        <body name="pinky2">
+          <joint name="pinky_2" type="hinge" pos="0.0574 -0.0821 -0.0762" axis="-1 0 0" limited="true" range="0 90" armature="0.01"/>
+          <inertial pos="0.0540705 -0.0820201 -0.0982911" mass="0.018872878" diaginertia="0.0000035005 0.000003461 0.0000006587" quat="-0.00126038 0.73462046 -0.678463838 -0.004244004"/>
+          <geom name="col_pinky2_cap" type="capsule" fromto="0.053894 -0.082138 -0.113078 0.053894 -0.082138 -0.074998" size="0.00981" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+          <body name="pinky3">
+            <joint name="pinky_3" type="hinge" pos="0.0525 -0.0859 -0.122" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+            <inertial pos="0.054023 -0.081099 -0.1329873" mass="0.006208541" diaginertia="0.0000002673 0.0000002318 0.0000002035" quat="0 0.707106781 -0.707106781 0"/>
+            <geom name="col_pinky3_cap" type="capsule" fromto="0.054023 -0.082563 -0.136327 0.054023 -0.082563 -0.129648" size="0.00841" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+            <body name="pinky4">
+              <joint name="pinky_4" type="hinge" pos="0.0525 -0.0859 -0.144" axis="-1 0 0" limited="true" range="0 110" armature="0.01"/>
+              <inertial pos="0.0540133 -0.0824208 -0.1572403" mass="0.010888518" diaginertia="0.0000005938 0.0000005365 0.0000004021" quat="0.057107016 0.704796984 -0.704796984 0.057107016"/>
+              <geom name="col_pinky4_cap" type="capsule" fromto="0.053999 -0.083412 -0.157559 0.053999 -0.083412 -0.151588" size="0.0085" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+              <geom name="col_pinky4_pad" type="sphere" pos="0.053999 -0.083412 -0.161059" size="0.008" contype="1" conaffinity="1" condim="4" rgba="0.1 0.8 1 0.45" group="3"/>
+              <site name="pinky_tip" pos="0.053977 -0.084135 -0.167926" size="0.0025" rgba="0.6 0.95 0.4 1"/>
+              <site name="pinky_pad" pos="0.053999 -0.083412 -0.161059" size="0.0025" rgba="0.1 0.9 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="thumbmcp">
+        <joint name="thumb_mcp" type="hinge" pos="0.006 -0.092 -0.029" axis="-0.570771 0 -0.821109" limited="true" range="-170 0" armature="0.01"/>
+        <inertial pos="-0.0017204 -0.0917245 -0.031425" mass="0.007086456" diaginertia="0.0000006295 0.0000005692 0.0000003263" quat="0.00232186 0.90366618 -0.001100285 0.428229883"/>
+        <geom name="col_thumbmcp_cap" type="capsule" fromto="0.003299 -0.088624 -0.032257 -0.011605 -0.094899 -0.026766" size="0.01" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+        <body name="thumb2">
+          <joint name="thumb_2" type="hinge" pos="-0.013 -0.1 -0.022" axis="0 1 0" limited="true" range="0 90" armature="0.01"/>
+          <inertial pos="-0.0221407 -0.0928356 -0.0421847" mass="0.019268041" diaginertia="0.0000036348 0.0000035812 0.0000006887" quat="0.140763396 0.851823277 -0.463749191 -0.198795017"/>
+          <geom name="col_thumb2_cap" type="capsule" fromto="-0.011779 -0.094244 -0.022157 -0.02899 -0.092605 -0.05576" size="0.0105" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+          <body name="thumb3">
+            <joint name="thumb_3" type="hinge" pos="-0.034 -0.098 -0.063" axis="-0.469484 -0.819099 0.329638" limited="true" range="0 110" armature="0.01"/>
+            <inertial pos="-0.0419785 -0.0917971 -0.0700913" mass="0.006208915" diaginertia="0.0000002673 0.0000002318 0.0000002035" quat="0.043674694 0.896999905 -0.280196046 -0.339077968"/>
+            <geom name="col_thumb3_cap" type="capsule" fromto="-0.040074 -0.092137 -0.068677 -0.042815 -0.091715 -0.072474" size="0.0095" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+            <body name="thumb4">
+              <joint name="thumb_4" type="hinge" pos="-0.047 -0.096 -0.081" axis="-0.477878 -0.836287 0.268806" limited="true" range="0 110" armature="0.01"/>
+              <inertial pos="-0.0565291 -0.0898075 -0.0894376" mass="0.010888085" diaginertia="0.0000005937 0.0000005364 0.000000402" quat="0.069311683 0.921317687 -0.274312666 -0.266687403"/>
+              <geom name="col_thumb4_cap" type="capsule" fromto="-0.052883 -0.093137 -0.084389 -0.055389 -0.09076 -0.0876" size="0.009" contype="1" conaffinity="1" condim="4" rgba="0.9 0.45 0.08 0.35" group="3"/>
+              <geom name="col_thumb4_pad" type="sphere" pos="-0.056772 -0.086732 -0.093525" size="0.0092" contype="1" conaffinity="1" condim="4" rgba="0.1 0.8 1 0.45" group="3"/>
+              <site name="thumb_tip" pos="-0.060436 -0.082729 -0.098905" size="0.0025" rgba="1 0.35 0.1 1"/>
+              <site name="thumb_pad" pos="-0.056772 -0.086732 -0.093525" size="0.0025" rgba="0.1 0.9 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="index1"/>
+    <exclude body1="index1" body2="index2"/>
+    <exclude body1="index2" body2="index3"/>
+    <exclude body1="index3" body2="index4"/>
+    <exclude body1="base" body2="middle1"/>
+    <exclude body1="middle1" body2="middle2"/>
+    <exclude body1="middle2" body2="middle3"/>
+    <exclude body1="middle3" body2="middle4"/>
+    <exclude body1="base" body2="ring1"/>
+    <exclude body1="ring1" body2="ring2"/>
+    <exclude body1="ring2" body2="ring3"/>
+    <exclude body1="ring3" body2="ring4"/>
+    <exclude body1="base" body2="pinky1"/>
+    <exclude body1="pinky1" body2="pinky2"/>
+    <exclude body1="pinky2" body2="pinky3"/>
+    <exclude body1="pinky3" body2="pinky4"/>
+    <exclude body1="base" body2="thumbmcp"/>
+    <exclude body1="thumbmcp" body2="thumb2"/>
+    <exclude body1="thumb2" body2="thumb3"/>
+    <exclude body1="thumb3" body2="thumb4"/>
+  </contact>
+
+  <equality>
+    <!-- DIP follows PIP 1:1 for all four fingers and the thumb -->
+    <joint joint1="index_3" joint2="index_4" polycoef="0 1 0 0 0"/>
+    <joint joint1="middle_3" joint2="middle_4" polycoef="0 1 0 0 0"/>
+    <joint joint1="ring_3" joint2="ring_4" polycoef="0 1 0 0 0"/>
+    <joint joint1="pinky_3" joint2="pinky_4" polycoef="0 1 0 0 0"/>
+    <joint joint1="thumb_3" joint2="thumb_4" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="index_1" joint="index_1" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="-10 45"/>
+    <position name="index_2" joint="index_2" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="0 90"/>
+    <position name="index_3" joint="index_3" kp="0.1" kv="0.1" ctrllimited="true" ctrlrange="0 110"/>
+    <position name="middle_1" joint="middle_1" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="-45 45"/>
+    <position name="middle_2" joint="middle_2" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="0 90"/>
+    <position name="middle_3" joint="middle_3" kp="0.1" kv="0.1" ctrllimited="true" ctrlrange="0 110"/>
+    <position name="ring_1" joint="ring_1" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="-45 45"/>
+    <position name="ring_2" joint="ring_2" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="0 90"/>
+    <position name="ring_3" joint="ring_3" kp="0.1" kv="0.1" ctrllimited="true" ctrlrange="0 110"/>
+    <position name="pinky_1" joint="pinky_1" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="-45 45"/>
+    <position name="pinky_2" joint="pinky_2" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="0 90"/>
+    <position name="pinky_3" joint="pinky_3" kp="0.1" kv="0.1" ctrllimited="true" ctrlrange="0 110"/>
+    <position name="thumb_mcp" joint="thumb_mcp" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="-170 0"/>
+    <position name="thumb_2" joint="thumb_2" kp="0.5" kv="0.1" ctrllimited="true" ctrlrange="0 90"/>
+    <position name="thumb_3" joint="thumb_3" kp="0.1" kv="0.1" ctrllimited="true" ctrlrange="0 110"/>
+  </actuator>
+</mujoco>

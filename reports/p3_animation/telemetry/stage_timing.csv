@@ -1,0 +1,13 @@
+id,index,start_s,end_s,duration_s,camera,label_en,label_zh
+INITIALIZE,1,0,4,4.0,overview,"Workcell Initialize","场景初始化"
+APPROACH,2,4,8.5,4.5,hand,"Hand Approach","手部接近"
+GRASP,3,8.5,12.5,4.0,hand,"Finger Closure","手指闭合"
+PIN_RETRACT,4,12.5,16.5,4.0,pin,"Locating Pin Retract","定位销回缩"
+LIFT,5,16.5,22,5.5,hand,"Gear Lift","齿轮抬升"
+ATTITUDE,6,22,28.5,6.5,attitude,"Attitude Adjust","姿态调整"
+TRANSPORT,7,28.5,34.5,6.0,transport,"Transport to B","搬运至目标"
+PHASE_ALIGN,8,34.5,41,6.5,phase,"Phase Alignment","相位对准"
+LOWER_MESH,9,41,48,7.0,mesh,"Lower & Mesh","下放与啮合"
+RELEASE_RETRACT,10,48,54.5,6.5,overview,"Release & Withdraw","手指释放"
+TRANSMISSION,11,54.5,64.5,10.0,mesh,"Transmission Demo","齿轮传动展示"
+FINAL,12,64.5,72,7.5,hero,"Final Product","最终产品展示"

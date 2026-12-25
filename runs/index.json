@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "run_id": "p2-20261225-201808",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:18:08+08:00",
+      "verdict": "pass",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "Single gear inserted: 8.5 mm engagement, offA 0.07 mm, axis tilt 0.00 deg, hand clear"
+    },
+    {
+      "run_id": "p2-20261225-201226",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:12:26+08:00",
+      "verdict": "pass",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "Single gear inserted: 8.5 mm engagement, offA 0.07 mm, axis tilt 0.00 deg, hand clear"
+    },
+    {
+      "run_id": "p2-20261225-201224",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:12:24+08:00",
+      "verdict": "pass",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "Single gear inserted: 8.5 mm engagement, offA 0.07 mm, axis tilt 0.00 deg, hand clear"
+    },
+    {
+      "run_id": "p2-20261225-201216",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:12:16+08:00",
+      "verdict": "fail",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "FAIL / SAFE_ABORT: P2_RELEASE_RETENTION_FAILED: hand clear/seat/tilt/drift guard"
+    },
+    {
+      "run_id": "p2-20261225-201209",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:12:09+08:00",
+      "verdict": "fail",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "FAIL / SAFE_ABORT: P2_RELEASE_RETENTION_FAILED: hand clear/seat/tilt/drift guard"
+    },
+    {
+      "run_id": "p2-20261225-201152",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:11:52+08:00",
+      "verdict": "fail",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "FAIL / SAFE_ABORT: P2_TRANSPORT_ALIGNMENT_FAILED: offA/tilt/free guard"
+    },
+    {
+      "run_id": "p2-20261225-201146",
+      "mode": "p2",
+      "title": "P2 · Single-Gear Insertion",
+      "created_at": "2026-12-25T20:11:46+08:00",
+      "verdict": "fail",
+      "duration_s": 14.0,
+      "dt_ms": 1.0,
+      "headline": "FAIL / SAFE_ABORT: P2_FREE_LIFT_VERIFY_FAILED: lift/tilt/free guard"
+    },
+    {
+      "run_id": "p15-20261225-184825",
+      "mode": "p15",
+      "title": "P1.5 · Retractable Locating Pin",
+      "created_at": "2026-12-25T18:48:25+08:00",
+      "verdict": "pass",
+      "duration_s": 11.0,
+      "dt_ms": 1.0,
+      "headline": "Pin releases after verified grasp; hand-only free lift 14.8 mm; stable target hold 12.8 mm mean"
+    },
+    {
+      "run_id": "p15-20261225-184440",
+      "mode": "p15",
+      "title": "P1.5 · Retractable Locating Pin",
+      "created_at": "2026-12-25T18:44:40+08:00",
+      "verdict": "pass",
+      "duration_s": 11.0,
+      "dt_ms": 1.0,
+      "headline": "Pin releases after verified grasp; hand-only free lift 14.8 mm; stable target hold 12.8 mm mean"
+    },
+    {
+      "run_id": "hand-20261225-132200",
+      "mode": "dexterity",
+      "title": "Hand Dexterity Test · Contact Grasp & Arbor-Guided Lift",
+      "created_at": "2026-12-25T13:22:00+08:00",
+      "verdict": "partial",
+      "duration_s": 8.0,
+      "dt_ms": 1.0,
+      "headline": "Contact grasp and arbor-guided lift: peak 8.6 mm, held 6.9 mm mean; free transport not achieved"
+    },
+    {
+      "run_id": "mesh-20261225-132157",
+      "mode": "meshing",
+      "title": "Transmission Verification · 17T → 31T",
+      "created_at": "2026-12-25T13:21:57+08:00",
+      "verdict": "pass",
+      "duration_s": 11.0,
+      "dt_ms": 1.0,
+      "headline": "Measured ratio -0.548389 vs -0.548387 theoretical (0.0003% error)"
+    }
+  ]
+}

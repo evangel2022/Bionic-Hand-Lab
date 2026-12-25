@@ -1,0 +1,226 @@
+{
+  "schema": "bhl.p2_failures.v1",
+  "created_at": "2026-12-25T20:14:39+08:00",
+  "note": "Five fault-injection runs exercise the production P2 state machine. Faults alter controller/model parameters only; no object state writes. No fault run counts as a formal success.",
+  "summary": {
+    "total": 5,
+    "detected": 5,
+    "safe_exit": 5,
+    "pass": 5,
+    "all_pass": true,
+    "no_false_success": true
+  },
+  "cases": [
+    {
+      "id": "grasp_failure",
+      "label": "抓取失败 (grasp below guard)",
+      "description": "Hand gains detuned to kp=0.1; VERIFY_GRASP fails; pin command never sent.",
+      "injected_fault": {
+        "kind": "grasp_low_gain",
+        "kp": 0.1
+      },
+      "expected_code": "P2_GRASP_VERIFY_FAILED",
+      "run_id": "p2-fault-grasp_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: P2_GRASP_VERIFY_FAILED: contact/force/lift guard; pin never commanded",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": false,
+      "pin_travel_mm": 0.015,
+      "stage_travel_max_mm": 0.0,
+      "offA_at_target_mm": 99.0,
+      "insertion_depth_max_mm": 8.5,
+      "release_hand_clear_fraction": 0.0,
+      "state_path": [
+        "INITIALIZE",
+        "FIRST_GEAR_APPROACH",
+        "FIRST_GEAR_GRASP",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: P2_GRASP_VERIFY_FAILED: contact/force/lift guard; pin never commanded",
+      "frames": 275,
+      "final_pos_mm": [
+        12.0,
+        78.0,
+        25.0
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "alignment_failure",
+      "label": "对准失败 (incomplete flat transport)",
+      "description": "Transport index extension not applied; gear remains ~2.9 mm off shaft A (>1.0 mm guard); abort before stage deployment/insertion.",
+      "injected_fault": {
+        "kind": "transport_short"
+      },
+      "expected_code": "P2_TRANSPORT_ALIGNMENT_FAILED",
+      "run_id": "p2-fault-alignment_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: P2_TRANSPORT_ALIGNMENT_FAILED: offA/tilt/free guard",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "stage_travel_max_mm": 0.248,
+      "offA_at_target_mm": 2.935,
+      "insertion_depth_max_mm": 8.5,
+      "release_hand_clear_fraction": 0.0,
+      "state_path": [
+        "INITIALIZE",
+        "FIRST_GEAR_APPROACH",
+        "FIRST_GEAR_GRASP",
+        "FIRST_PIN_RETRACT",
+        "FIRST_GEAR_FREE_LIFT",
+        "FIRST_GEAR_TRANSPORT",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: P2_TRANSPORT_ALIGNMENT_FAILED: offA/tilt/free guard",
+      "frames": 518,
+      "final_pos_mm": [
+        9.62,
+        69.47,
+        36.61
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "stage_deploy_failure",
+      "label": "工装部署失败 (stage drive jam)",
+      "description": "Stage actuator force limited to 3 mN; stage stalls at ~2 mm (<29.5 mm guard); abort before insertion.",
+      "injected_fault": {
+        "kind": "stage_jam"
+      },
+      "expected_code": "P2_STAGE_DEPLOY_FAILED",
+      "run_id": "p2-fault-stage_deploy_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: P2_STAGE_DEPLOY_FAILED: stage travel/contact-free guard (travel 2.2 mm, contacts 0)",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "stage_travel_max_mm": 4.813,
+      "offA_at_target_mm": 0.062,
+      "insertion_depth_max_mm": 8.5,
+      "release_hand_clear_fraction": 0.0,
+      "state_path": [
+        "INITIALIZE",
+        "FIRST_GEAR_APPROACH",
+        "FIRST_GEAR_GRASP",
+        "FIRST_PIN_RETRACT",
+        "FIRST_GEAR_FREE_LIFT",
+        "FIRST_GEAR_TRANSPORT",
+        "FIRST_SHAFT_ALIGNMENT",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: P2_STAGE_DEPLOY_FAILED: stage travel/contact-free guard (travel 2.2 mm, contacts 0)",
+      "frames": 569,
+      "final_pos_mm": [
+        11.95,
+        67.84,
+        35.58
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "lift_failure",
+      "label": "抬升失败 (grip force collapse at lift)",
+      "description": "Hand force limit collapses at FIRST_GEAR_FREE_LIFT; flat lift guard fails; safe abort.",
+      "injected_fault": {
+        "kind": "lift_weak"
+      },
+      "expected_code": "P2_FREE_LIFT_VERIFY_FAILED",
+      "run_id": "p2-fault-lift_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: P2_FREE_LIFT_VERIFY_FAILED: lift/tilt/free guard",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "stage_travel_max_mm": 0.248,
+      "offA_at_target_mm": 99.0,
+      "insertion_depth_max_mm": 8.5,
+      "release_hand_clear_fraction": 0.0,
+      "state_path": [
+        "INITIALIZE",
+        "FIRST_GEAR_APPROACH",
+        "FIRST_GEAR_GRASP",
+        "FIRST_PIN_RETRACT",
+        "FIRST_GEAR_FREE_LIFT",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: P2_FREE_LIFT_VERIFY_FAILED: lift/tilt/free guard",
+      "frames": 428,
+      "final_pos_mm": [
+        9.8,
+        74.16,
+        26.06
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    },
+    {
+      "id": "insertion_failure",
+      "label": "插入失败 (grip force collapse at insertion)",
+      "description": "Hand force limit collapses at insertion; gear cannot be lowered onto shaft; insertion guard fails; safe abort.",
+      "injected_fault": {
+        "kind": "insertion_slip"
+      },
+      "expected_code": "P2_INSERTION_VERIFY_FAILED",
+      "run_id": "p2-fault-insertion_failure",
+      "verdict": "fail",
+      "headline": "FAIL / SAFE_ABORT: P2_INSERTION_VERIFY_FAILED: depth/axis/contact guard",
+      "detected": true,
+      "terminal_state": "SAFE_ABORT",
+      "safe_exit": true,
+      "no_false_success": true,
+      "retract_command_sent": true,
+      "pin_travel_mm": 12.015,
+      "stage_travel_max_mm": 30.077,
+      "offA_at_target_mm": 0.062,
+      "insertion_depth_max_mm": 8.5,
+      "release_hand_clear_fraction": 0.0,
+      "state_path": [
+        "INITIALIZE",
+        "FIRST_GEAR_APPROACH",
+        "FIRST_GEAR_GRASP",
+        "FIRST_PIN_RETRACT",
+        "FIRST_GEAR_FREE_LIFT",
+        "FIRST_GEAR_TRANSPORT",
+        "FIRST_SHAFT_ALIGNMENT",
+        "FIRST_GEAR_INSERTION",
+        "RECOVERY",
+        "SAFE_ABORT"
+      ],
+      "failure_reason": "FAIL / SAFE_ABORT: P2_INSERTION_VERIFY_FAILED: depth/axis/contact guard",
+      "frames": 671,
+      "final_pos_mm": [
+        12.08,
+        67.9,
+        27.28
+      ],
+      "finite": true,
+      "solver_warnings": 0,
+      "pass": true
+    }
+  ],
+  "wall_seconds": 8.89
+}

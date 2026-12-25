@@ -1,0 +1,221 @@
+{
+  "schema": "bhl.metrics.v1",
+  "run_id": "p15-20261225-184825",
+  "mode": "p15",
+  "created_at": "2026-12-25T18:48:25+08:00",
+  "physics": {
+    "engine": "MuJoCo",
+    "version": "3.8.1",
+    "dt": 0.001,
+    "dt_ms": 1.0,
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": 80,
+    "cone": "pyramidal",
+    "sample_hz": 60,
+    "gravity_m_s2": 9.81,
+    "solver_warnings": 0
+  },
+  "summary": {
+    "verdict": "pass",
+    "headline": "Pin releases after verified grasp; hand-only free lift 14.8 mm; stable target hold 12.8 mm mean",
+    "metrics": {
+      "pin_travel_mm": 12.015,
+      "pin_top_min_mm": 15.985,
+      "pin_up_force_max_n": 0.0481,
+      "pin_force_max_n": 1.452,
+      "pin_contacts_after_release": 0,
+      "gear_rise_during_retract_mm": -0.117,
+      "grasp_first_contact_s": 2.184,
+      "grasp_hand_force_mean_n": 3.011,
+      "lift_peak_mm": 14.83,
+      "lift_hold_mean_mm": 12.767,
+      "free_clearance_min_mm": 13.593,
+      "target_distance_max_mm": 3.16,
+      "horizontal_offset_at_lift_mm": 9.95,
+      "hold_contact_fraction": 1.0,
+      "hold_min_hand_force_n": 12.944,
+      "hold_max_gear_speed_m_s": 0.0009,
+      "hold_free_fraction": 1.0,
+      "final_pos_mm": [
+        20.48,
+        67.67,
+        37.26
+      ],
+      "duration_s": 11.0,
+      "finite": true,
+      "solver_warnings": 0
+    },
+    "checks": [
+      {
+        "id": "single_hand_fixed",
+        "label": "One CRAFT hand; fixed base; no arm/wrist",
+        "status": "pass",
+        "value": "15 hand actuators; mount unchanged; 0 added arm DOFs"
+      },
+      {
+        "id": "pin_real_slide",
+        "label": "Locating pin is a real slide-joint body with actuator",
+        "status": "pass",
+        "value": "slide travel 12.02 mm; pin top 28.0 -> 16.0 mm; mass 30 g"
+      },
+      {
+        "id": "grasp_before_retract",
+        "label": "Pin retract commanded only after VERIFY_GRASP",
+        "status": "pass",
+        "value": "grasp verified t=3.85 s (22 frames, contact 100%, 3.0 N); first pin motion t=3.92 s"
+      },
+      {
+        "id": "pin_stroke",
+        "label": "Pin retracts 12 mm; top 2 mm below gear hub bottom",
+        "status": "pass",
+        "value": "travel 12.02 mm; top z 15.98 mm; hub bottom at release 30.26 mm"
+      },
+      {
+        "id": "no_pin_up_force",
+        "label": "No upward pin lift force during retraction",
+        "status": "pass",
+        "value": "max upward pin force on gear 0.048 N; gear rise during retract -0.12 mm (drops as pin leaves)"
+      },
+      {
+        "id": "pin_release_clear",
+        "label": "Pin fully out of bore; zero pin contact before lift",
+        "status": "pass",
+        "value": "pin travel 12.02 mm; pin contacts after release: 0"
+      },
+      {
+        "id": "hand_only_lift",
+        "label": "Hand-only lift after pin release",
+        "status": "pass",
+        "value": "lift begins after pin release; peak 14.83 mm at t=5.62 s; hand contacts 9"
+      },
+      {
+        "id": "free_clearance",
+        "label": "Gear completely free of pin, nest and table",
+        "status": "pass",
+        "value": "24/24 verify frames free; min clearance 13.59 mm; min lift 11.58 mm"
+      },
+      {
+        "id": "free_transport",
+        "label": "Free transport to fixed target region (no fixture contact)",
+        "status": "pass",
+        "value": "hold at target 100% free; target distance max 3.16 mm; horizontal offset 9.9 mm at lift peak"
+      },
+      {
+        "id": "stable_hold",
+        "label": "1.0 s stable target hold",
+        "status": "pass",
+        "value": "contact 100%; min hand force 12.94 N; max gear speed 0.0009 m/s; mean lift 12.77 mm"
+      },
+      {
+        "id": "no_cheat",
+        "label": "No teleport / fixed grasp constraint / forced object pose",
+        "status": "pass",
+        "value": "handling gear free 6-DOF all run; no object qpos/qvel writes; 0 solver warnings"
+      }
+    ],
+    "stats": {
+      "frames": 661,
+      "steps": 11000,
+      "hand_contact_frames": 529,
+      "pin_retracted_frames": 404,
+      "wall_seconds": 1.16
+    }
+  },
+  "acceptance": {
+    "stage_scope": "P1.5 fixture geometry recovery: retractable locating pin + free hand-only lift + free transport hold (no insertion)",
+    "p15_verdict": "pass",
+    "full_v11_assembly": "not_claimed",
+    "note": "P1.5 verifies pin release, hand-only free lift and a stable free hold in a fixed transfer zone. Shaft insertion, second gear, lock and hand-driven transmission are NOT claimed.",
+    "target_region": {
+      "xy": [
+        0.0228,
+        0.0652
+      ],
+      "z_range": [
+        0.03,
+        0.041
+      ],
+      "xy_radius_mm": 8.0
+    }
+  },
+  "stages": [
+    {
+      "id": "IDLE",
+      "label": "Idle",
+      "start_s": 0.0,
+      "end_s": 0.9,
+      "status": "pass"
+    },
+    {
+      "id": "APPROACH",
+      "label": "Approach",
+      "start_s": 0.9,
+      "end_s": 2.7,
+      "status": "pass"
+    },
+    {
+      "id": "GRASP",
+      "label": "Grasp",
+      "start_s": 2.7,
+      "end_s": 3.5,
+      "status": "pass"
+    },
+    {
+      "id": "VERIFY_GRASP",
+      "label": "Verify Grasp",
+      "start_s": 3.5,
+      "end_s": 3.85,
+      "status": "pass"
+    },
+    {
+      "id": "RETRACT_LOCATING_PIN",
+      "label": "Retract Locating Pin",
+      "start_s": 3.85,
+      "end_s": 4.81,
+      "status": "pass"
+    },
+    {
+      "id": "VERIFY_PIN_RELEASE",
+      "label": "Verify Pin Release",
+      "start_s": 4.81,
+      "end_s": 4.96,
+      "status": "pass"
+    },
+    {
+      "id": "LIFT",
+      "label": "Lift",
+      "start_s": 4.96,
+      "end_s": 6.16,
+      "status": "pass"
+    },
+    {
+      "id": "VERIFY_FREE_CLEARANCE",
+      "label": "Verify Free Clearance",
+      "start_s": 6.16,
+      "end_s": 6.56,
+      "status": "pass"
+    },
+    {
+      "id": "FREE_TRANSPORT",
+      "label": "Free Transport",
+      "start_s": 6.56,
+      "end_s": 9.41,
+      "status": "pass"
+    },
+    {
+      "id": "VERIFY_TRANSPORT",
+      "label": "Verify Transport",
+      "start_s": 9.41,
+      "end_s": 10.41,
+      "status": "pass"
+    },
+    {
+      "id": "P1.5_SUCCESS",
+      "label": "P1.5 Success",
+      "start_s": 10.41,
+      "end_s": 11.0,
+      "status": "pass"
+    }
+  ]
+}

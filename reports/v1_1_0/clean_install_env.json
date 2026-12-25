@@ -1,0 +1,11 @@
+{
+ "temp_dir": "<CLEAN_TEMP>",
+ "package_dir": "<CLEAN_TEMP>\\Bionic-Hand-Lab-v1.1.0",
+ "zip_sha256": "31717303470f10fa4eb82edb9668ded4b8ca4665e1d6b072546a02c8a6108697",
+ "zip_bytes": 230005504,
+ "extracted_files": 541,
+ "extracted_mb": 272.8,
+ "dev_workspace_used": false,
+ "preinstalled_venv": false,
+ "node_modules_present": false
+}

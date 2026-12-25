@@ -1,0 +1,111 @@
+{
+ "schema": "bhl.p3r4_summary.v1",
+ "verdict": "P3-R4 BLOCKED (C)",
+ "scope": "P3-R4 final grasp/attitude campaign; R4-A geometry, R4-B reorientation, R4-C passive release, R4-D joint path",
+ "key_finding": {
+  "31T_collision_ring": "solid disc r=3.13-28.5 mm, z +/-7 mm (24 pieces); no open web/hub side",
+  "31T_teeth": "r=28.5-33.0 mm, z +/-5 mm",
+  "accessible_side_grasp": "only teeth rim band 4.5 mm radial x 10 mm height; top/bottom faces exposed but no upward support from top",
+  "17T": "ring r=2.62-14.5 mm z +/-7; teeth 14.5-19 mm z +/-5"
+ },
+ "R4A": {
+  "diametric_candidates": 75,
+  "diametric_ok": 0,
+  "strategies": [
+   "3-4 pad rim cage (R1 71 screen -> 0 usable)",
+   "diametric thumb-opposed rim pinch (75 -> 0)",
+   "hub/web/collar -> geometrically impossible (solid disc)"
+  ],
+  "gate1": "FAIL"
+ },
+ "R4B": {
+  "status": "NOT EXECUTABLE / NOT ACHIEVED",
+  "preliminary_yaw_test": {
+   "note": "pin2 retracted from start, gear ejected during close",
+   "gear_pos_mm": [
+    60.97,
+    62.96,
+    32.86
+   ],
+   "tilt_deg": 90.75,
+   "hand": 0
+  },
+  "gate2": "FAIL by precondition"
+ },
+ "R4C": {
+  "collar_invalid": {
+   "collar_radii_mm": [
+    18.599999999999998,
+    20.400000000000002
+   ],
+   "collar_contact_points": 114,
+   "collar_geoms": 32
+  },
+  "pin_engagement_sweep": [
+   {
+    "engagement_mm": 2.0,
+    "grasp_tilt": 93.34,
+    "after_retract_tilt": 93.34,
+    "lift_tilt": 93.34,
+    "lift_z": 32.86,
+    "ok": false
+   },
+   {
+    "engagement_mm": 4.0,
+    "grasp_tilt": 62.83,
+    "after_retract_tilt": 75.09,
+    "lift_tilt": 71.71,
+    "lift_z": 44.96,
+    "ok": false
+   },
+   {
+    "engagement_mm": 6.0,
+    "grasp_tilt": 5.11,
+    "after_retract_tilt": 59.68,
+    "lift_tilt": 67.9,
+    "lift_z": 45.92,
+    "ok": false
+   },
+   {
+    "engagement_mm": 8.0,
+    "grasp_tilt": 3.08,
+    "after_retract_tilt": 60.83,
+    "lift_tilt": 69.6,
+    "lift_z": 50.71,
+    "ok": false
+   },
+   {
+    "engagement_mm": 10.0,
+    "grasp_tilt": 1.9,
+    "after_retract_tilt": 60.69,
+    "lift_tilt": 69.65,
+    "lift_z": 51.34,
+    "ok": false
+   }
+  ],
+  "pin_sweep_ok": 0,
+  "gate1": "FAIL"
+ },
+ "R4D": {
+  "status": "NOT EXECUTED",
+  "reason": "Gate1 not met; no continuous path possible; transport/phase/insertion/seating/release/retention/meshing all not executed"
+ },
+ "P3R3": {
+  "executed": false,
+  "formal_20_20": "not run",
+  "formal_5_5": "not run",
+  "ui_integrated": false,
+  "video": "not produced"
+ },
+ "baseline": {
+  "P1_5": "PASS preserved",
+  "P2": "PASS preserved; formal frame hash acee4ddc...; P2 zip f1c63054... untouched"
+ },
+ "not_exhausted": [
+  "different gear feature/handling concept (not rim/tooth-tip)",
+  "slotted passive sleeve with dedicated finger channels",
+  "relaxed hardware (larger hand, wrist/arm, second hand)",
+  "actively retractable guide (extra actuator; outside current scope)",
+  "hardware experiments"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "schema": "bhl.v1_1_0.sensitive_scan.v1",
+ "generated_at": "2026-12-25T23:37:57+08:00",
+ "scope": "all files staged for the initial public v1.1.0 Git commit; >6 MB binary media not string-scanned (known provenance)",
+ "staged_files": 939,
+ "staged_total_mb": 330.6,
+ "largest_files": [
+  {
+   "file": "docs/media/p3-animation-v1.1.0.mp4",
+   "mb": 42.94
+  },
+  {
+   "file": "docs/media/p3-animation-demo.mp4",
+   "mb": 19.18
+  },
+  {
+   "file": "docs/media/v1_1_0_demo.gif",
+   "mb": 11.07
+  },
+  {
+   "file": "assets/hand/CRAFT-hand-MJCF/meshes/base.stl",
+   "mb": 8.49
+  },
+  {
+   "file": "assets/hand/web/hand_rig.glb",
+   "mb": 8.21
+  },
+  {
+   "file": "assets/hand/web/hand_rest.glb",
+   "mb": 8.21
+  },
+  {
+   "file": "assets/hand/web/hand_rest_mounted.glb",
+   "mb": 8.21
+  },
+  {
+   "file": "docs/media/p2-demo.mp4",
+   "mb": 5.62
+  }
+ ],
+ "over_100mb": [],
+ "patterns_checked": [
+  "GitHub tokens",
+  "AWS access keys",
+  "private-key blocks",
+  "secret/password assignments",
+  "user-home paths",
+  "project absolute paths",
+  "SSH key material",
+  "database connection URLs",
+  "email addresses"
+ ],
+ "pattern_hits": {
+  "github_token": 0,
+  "aws_access_key": 0,
+  "private_key_block": 0,
+  "secret_assignment": 0,
+  "user_home_path": 0,
+  "repo_abs_path": 0,
+  "ssh_private_meta": 0,
+  "db_url": 0,
+  "emails": 0
+ },
+ "findings": {},
+ "emails": {
+  "evangel2022@163.com": 104
+ },
+ "other_emails": {},
+ "forbidden_staged_files": [],
+ "gitignore_checks": {
+  "captures/": true,
+  "web/screenshots/": true,
+  "release/Bionic-Hand-Lab-v1.1.0/": true,
+  "release/Bionic-Hand-Lab-v1.1.0.zip": true,
+  "release/Bionic-Hand-Lab-v0.3.0-p2/": true,
+  "reports/p3_animation/release/": true,
+  "reports/p3_continuation/release/": true,
+  "reports/v1_1_0/video/p3-animation-v1.1.0.mp4": true,
+  "assets/hand/CRAFT-hand-MJCF/.git/": true,
+  "web/node_modules/": true,
+  ".venv/": true
+ },
+ "notes": [
+  "Scanner/audit pattern files and audit reports are excluded from self-scanning (they contain regex definitions and explanatory pattern names, not secrets).",
+  "The only email in public files is the author email evangel2022@163.com (intended publication).",
+  "8 project-absolute path occurrences were sanitized; 0 remain.",
+  "Nested CRAFT .git metadata was moved out of the committed tree to a local ignored archive; CRAFT files are committed as regular files.",
+  "No credentials, keys, env files, databases, user data, or private configuration found."
+ ],
+ "gate": "PASS"
+}

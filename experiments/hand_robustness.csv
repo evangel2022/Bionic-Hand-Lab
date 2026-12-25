@@ -1,0 +1,14 @@
+case,sweep,value,verdict,lift_peak_mm,lift_hold_mean_mm,hold_contact_fraction,pin_clearance_at_peak_mm,max_hand_contact_force_n,final_seat_offset_mm,finite
+mass-0.0202kg,gear_mass_kg,0.0202,partial,8.55,6.907,1.0,-1.45,9.899,0.141,True
+mass-0.0350kg,gear_mass_kg,0.035,partial,8.042,6.224,1.0,-1.958,10.689,0.078,True
+mass-0.0500kg,gear_mass_kg,0.05,partial,7.7,5.854,1.0,-2.3,10.962,0.103,True
+mass-0.0800kg,gear_mass_kg,0.08,partial,7.013,5.489,1.0,-2.987,10.842,0.193,True
+mass-0.1500kg,gear_mass_kg,0.15,partial,4.828,4.56,1.0,-5.172,9.726,0.195,True
+fric-0.3,hand_friction,0.3,partial,7.601,6.06,1.0,-2.399,12.803,0.098,True
+fric-0.6,hand_friction,0.6,partial,7.975,6.94,1.0,-2.025,11.4,0.084,True
+fric-1.3,hand_friction,1.3,partial,8.55,6.907,1.0,-1.45,9.899,0.141,True
+fric-1.7,hand_friction,1.7,partial,8.627,6.919,1.0,-1.373,9.252,0.186,True
+offset-+1.5-+0.0mm,initial_offset_mm,"[1.5, 0.0]",partial,8.553,6.908,1.0,-1.447,9.581,0.099,True
+offset--1.5-+0.0mm,initial_offset_mm,"[-1.5, 0.0]",partial,8.551,6.895,1.0,-1.449,10.143,0.125,True
+offset-+0.0-+1.5mm,initial_offset_mm,"[0.0, 1.5]",partial,8.516,6.837,1.0,-1.484,9.929,0.144,True
+offset-+0.0--1.5mm,initial_offset_mm,"[0.0, -1.5]",partial,8.183,6.732,1.0,-1.817,9.812,0.141,True

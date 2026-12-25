@@ -1,0 +1,307 @@
+{
+  "schema": "bhl.experimental_study.v1",
+  "created_at": "2026-12-25T18:17:38+08:00",
+  "scope_note": "Sensitivity sweeps of the fixed-centre gear transmission and the hand contact-grasp / arbor-guided lift only. No full-assembly robustness is claimed; the gear is not free-lifted, transported or inserted.",
+  "fixed_parameters": {
+    "dt_ms": 1.0,
+    "hand_kp": 3.0,
+    "hand_force_limit_nm": 1.2,
+    "hand_friction_nominal": 1.3,
+    "handling_gear_mass_nominal_kg": 0.0202,
+    "load_torque_nominal_mNm": 25.0
+  },
+  "meshing_load_sweep": [
+    {
+      "load_torque_mNm": 10.0,
+      "verdict": "pass",
+      "ratio_measured": -0.54844241,
+      "ratio_error_pct": 0.010087,
+      "ratio_residual_rms_deg": 0.03217,
+      "max_force_n": 11.708,
+      "mean_force_on_contact_n": 2.6494,
+      "contact_fraction": 0.13309,
+      "penetration_mm": 0.0019,
+      "solver_warnings": 0,
+      "stable": true
+    },
+    {
+      "load_torque_mNm": 25.0,
+      "verdict": "pass",
+      "ratio_measured": -0.54839294,
+      "ratio_error_pct": 0.001065,
+      "ratio_residual_rms_deg": 0.01268,
+      "max_force_n": 58.738,
+      "mean_force_on_contact_n": 3.7001,
+      "contact_fraction": 0.20887,
+      "penetration_mm": 0.0009,
+      "solver_warnings": 0,
+      "stable": true
+    },
+    {
+      "load_torque_mNm": 40.0,
+      "verdict": "pass",
+      "ratio_measured": -0.54839594,
+      "ratio_error_pct": 0.001612,
+      "ratio_residual_rms_deg": 0.00873,
+      "max_force_n": 31.902,
+      "mean_force_on_contact_n": 3.7716,
+      "contact_fraction": 0.2403,
+      "penetration_mm": 0.0014,
+      "solver_warnings": 0,
+      "stable": true
+    }
+  ],
+  "hand_sweeps": [
+    {
+      "case": "mass-0.0202kg",
+      "sweep": "gear_mass_kg",
+      "value": 0.0202,
+      "verdict": "partial",
+      "lift_peak_mm": 8.55,
+      "lift_hold_mean_mm": 6.907,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.45,
+      "max_hand_contact_force_n": 9.899,
+      "final_seat_offset_mm": 0.141,
+      "finite": true
+    },
+    {
+      "case": "mass-0.0350kg",
+      "sweep": "gear_mass_kg",
+      "value": 0.035,
+      "verdict": "partial",
+      "lift_peak_mm": 8.042,
+      "lift_hold_mean_mm": 6.224,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.958,
+      "max_hand_contact_force_n": 10.689,
+      "final_seat_offset_mm": 0.078,
+      "finite": true
+    },
+    {
+      "case": "mass-0.0500kg",
+      "sweep": "gear_mass_kg",
+      "value": 0.05,
+      "verdict": "partial",
+      "lift_peak_mm": 7.7,
+      "lift_hold_mean_mm": 5.854,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -2.3,
+      "max_hand_contact_force_n": 10.962,
+      "final_seat_offset_mm": 0.103,
+      "finite": true
+    },
+    {
+      "case": "mass-0.0800kg",
+      "sweep": "gear_mass_kg",
+      "value": 0.08,
+      "verdict": "partial",
+      "lift_peak_mm": 7.013,
+      "lift_hold_mean_mm": 5.489,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -2.987,
+      "max_hand_contact_force_n": 10.842,
+      "final_seat_offset_mm": 0.193,
+      "finite": true
+    },
+    {
+      "case": "mass-0.1500kg",
+      "sweep": "gear_mass_kg",
+      "value": 0.15,
+      "verdict": "partial",
+      "lift_peak_mm": 4.828,
+      "lift_hold_mean_mm": 4.56,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -5.172,
+      "max_hand_contact_force_n": 9.726,
+      "final_seat_offset_mm": 0.195,
+      "finite": true
+    },
+    {
+      "case": "fric-0.3",
+      "sweep": "hand_friction",
+      "value": 0.3,
+      "verdict": "partial",
+      "lift_peak_mm": 7.601,
+      "lift_hold_mean_mm": 6.06,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -2.399,
+      "max_hand_contact_force_n": 12.803,
+      "final_seat_offset_mm": 0.098,
+      "finite": true
+    },
+    {
+      "case": "fric-0.6",
+      "sweep": "hand_friction",
+      "value": 0.6,
+      "verdict": "partial",
+      "lift_peak_mm": 7.975,
+      "lift_hold_mean_mm": 6.94,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -2.025,
+      "max_hand_contact_force_n": 11.4,
+      "final_seat_offset_mm": 0.084,
+      "finite": true
+    },
+    {
+      "case": "fric-1.3",
+      "sweep": "hand_friction",
+      "value": 1.3,
+      "verdict": "partial",
+      "lift_peak_mm": 8.55,
+      "lift_hold_mean_mm": 6.907,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.45,
+      "max_hand_contact_force_n": 9.899,
+      "final_seat_offset_mm": 0.141,
+      "finite": true
+    },
+    {
+      "case": "fric-1.7",
+      "sweep": "hand_friction",
+      "value": 1.7,
+      "verdict": "partial",
+      "lift_peak_mm": 8.627,
+      "lift_hold_mean_mm": 6.919,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.373,
+      "max_hand_contact_force_n": 9.252,
+      "final_seat_offset_mm": 0.186,
+      "finite": true
+    },
+    {
+      "case": "offset-+1.5-+0.0mm",
+      "sweep": "initial_offset_mm",
+      "value": [
+        1.5,
+        0.0
+      ],
+      "verdict": "partial",
+      "lift_peak_mm": 8.553,
+      "lift_hold_mean_mm": 6.908,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.447,
+      "max_hand_contact_force_n": 9.581,
+      "final_seat_offset_mm": 0.099,
+      "finite": true
+    },
+    {
+      "case": "offset--1.5-+0.0mm",
+      "sweep": "initial_offset_mm",
+      "value": [
+        -1.5,
+        0.0
+      ],
+      "verdict": "partial",
+      "lift_peak_mm": 8.551,
+      "lift_hold_mean_mm": 6.895,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.449,
+      "max_hand_contact_force_n": 10.143,
+      "final_seat_offset_mm": 0.125,
+      "finite": true
+    },
+    {
+      "case": "offset-+0.0-+1.5mm",
+      "sweep": "initial_offset_mm",
+      "value": [
+        0.0,
+        1.5
+      ],
+      "verdict": "partial",
+      "lift_peak_mm": 8.516,
+      "lift_hold_mean_mm": 6.837,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.484,
+      "max_hand_contact_force_n": 9.929,
+      "final_seat_offset_mm": 0.144,
+      "finite": true
+    },
+    {
+      "case": "offset-+0.0--1.5mm",
+      "sweep": "initial_offset_mm",
+      "value": [
+        0.0,
+        -1.5
+      ],
+      "verdict": "partial",
+      "lift_peak_mm": 8.183,
+      "lift_hold_mean_mm": 6.732,
+      "hold_contact_fraction": 1.0,
+      "pin_clearance_at_peak_mm": -1.817,
+      "max_hand_contact_force_n": 9.812,
+      "final_seat_offset_mm": 0.141,
+      "finite": true
+    }
+  ],
+  "failure_and_recovery": {
+    "file": "experiments/recovery_study.json",
+    "available": true,
+    "summary": {
+      "fault": {
+        "type": "controller_gain_detune",
+        "hand_kp_nominal": 3.0,
+        "hand_kp_fault": 0.1,
+        "hand_kv": 0.2,
+        "hand_force_limit_nm": 1.2
+      },
+      "attempt_1_lift_mm": 0.002,
+      "attempt_1_contact_fraction": 0.239,
+      "detected": true,
+      "recovery_lift_mean_mm": 6.826,
+      "recovery_contact_fraction": 1.0,
+      "final_seat_offset_mm": 0.133
+    }
+  },
+  "free_lift_attempt": {
+    "file": "experiments/free_lift_attempt.json",
+    "available": true,
+    "summary": {
+      "free_lift_candidates": 0,
+      "candidate_count": 147,
+      "best_center_z_mm": 33.992,
+      "best_pin_clearance_mm": -1.008,
+      "best_hand_contact_count": 3,
+      "best_hand_contact_force_n": 0.147,
+      "best_candidate": {
+        "tag": "asymmetric",
+        "idx": [
+          0,
+          4,
+          62
+        ],
+        "mid": [
+          0,
+          12,
+          62
+        ],
+        "ring": [
+          0,
+          20,
+          62
+        ],
+        "pinky": [
+          4,
+          20,
+          62
+        ],
+        "thumb": [
+          -110,
+          65,
+          48
+        ]
+      },
+      "production_run_peak_lift_mm": 8.55,
+      "production_run_pin_clearance_mm": -1.45,
+      "conclusion": "No tested gait lifts the gear clear of the locating pin. The best candidate reaches centre z=34.0 mm (hub bottom 27.0 mm vs pin top 28.0 mm, clearance -1.0 mm) with only 3 hand contacts and 0.15 N. The production hand test therefore remains an arbor-guided lift; transport/insertion stay unimplemented."
+    }
+  },
+  "conclusions": [
+    "Gear-meshing ratio is insensitive to the 10-40 mN·m load sweep; all cases pass with ratio error well below 0.05%.",
+    "The hand lift is robust to gear mass 20-150 g, hand friction 0.3-1.7 and +/-1.5 mm initial XY offset in that it still lifts and holds, but it remains arbor-guided (pin never clears).",
+    "A detuned low-gain controller (kp=0.1) produces a real lift failure; the planner detects it and a nominal-gain retry recovers the grasp/lift (recovery_study.json).",
+    "No tested gait (147 candidates) clears the locating pin; the free-lift blocker is kinematic/contact-geometric for this fixed hand, not just a gain problem.",
+    "Full-assembly robustness, insertion and locking remain untested because those stages do not exist."
+  ],
+  "wall_seconds": 42.52
+}
