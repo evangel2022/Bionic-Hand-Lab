@@ -31,7 +31,7 @@ Release URL: https://github.com/evangel2022/Bionic-Hand-Lab/releases/tag/v1.1.0
 | `INSTALL_AND_USER_GUIDE.md` | 9,927 | install & user guide |
 | `V1_1_0_SHA256_MANIFEST.txt` | 10,454 | 98-entry manifest |
 | `HISTORICAL_ARTIFACTS_SHA256.txt` | 1,420 | hashes of preserved local archives/films |
-| `POST_RELEASE_VERIFICATION.md` (added after verification) | this report | download/runtime/link verification |
+| `V1_1_0_PUBLIC_RELEASE_VERIFICATION.md` (added after verification) | this report | download/runtime/link verification |
 
 Assets contain no `.venv`, `node_modules`, credentials or machine config. Old release ZIPs (P2, P3-R2, P3-R4, P3-Animation v1.0.0) were **not** uploaded, not modified, and remain in the local research archive; their SHA-256 values are listed in `HISTORICAL_ARTIFACTS_SHA256.txt` and the release notes.
 
